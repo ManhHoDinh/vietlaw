@@ -128,3 +128,18 @@ class CongBaoClient:
         """Newest documents in a listing, e.g. '/van-ban-dang-cong-bao/luat-l13.htm' (used by monitoring)."""
         page = self.fetcher.get(urljoin(BASE_URL, listing_path))
         return parse_listing(page.content.decode("utf-8", "replace"))
+
+
+_LISTING_ENTRY = re.compile(r'<a[^>]+href="(/van-ban/[^"#?]+\.htm)"[^>]*>(.*?)</a>', re.DOTALL)
+LISTING_PATHS = {"luat": "/van-ban-dang-cong-bao/luat-l13.htm", "nghi_dinh": "/van-ban-dang-cong-bao/nghi-dinh-l1.htm"}
+
+
+def parse_listing_entries(page_html: str) -> list[tuple[str, str]]:
+    """(url, title) for each document on a listing page, first non-empty title per url, in page order."""
+    titles: dict[str, str] = {}
+    for href, inner in _LISTING_ENTRY.findall(page_html):
+        title = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", inner)).split())
+        url = urljoin(BASE_URL, href)
+        if title and url not in titles:
+            titles[url] = title
+    return list(titles.items())

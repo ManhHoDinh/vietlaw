@@ -78,3 +78,50 @@ def test_paths_overlap_is_segment_aware() -> None:
     assert paths_overlap("dieu-113/khoan-1", "dieu-113/khoan-1")
     assert not paths_overlap("dieu-113/khoan-10", "dieu-113/khoan-1")
     assert not paths_overlap("dieu-11", "dieu-113")
+
+
+def test_official_listing_titles_and_keyword_ranking() -> None:
+    from vietlaw.agent.official import rank_entries
+    from vietlaw.sources.congbao import parse_listing_entries
+
+    page = (
+        '<a href="/van-ban/a-1.htm">Luật số 1/2026/QH16 luật <b>Bảo hiểm</b> xã hội</a>'
+        '<a href="/van-ban/a-1.htm#print">In</a>'
+        '<a href="/van-ban/b-2.htm">Luật số 2/2026/QH16 luật Đất đai</a>'
+    )
+    entries = parse_listing_entries(page)
+    assert entries == [
+        ("https://congbao.chinhphu.vn/van-ban/a-1.htm", "Luật số 1/2026/QH16 luật Bảo hiểm xã hội"),
+        ("https://congbao.chinhphu.vn/van-ban/b-2.htm", "Luật số 2/2026/QH16 luật Đất đai"),
+    ]
+    assert [t for _, t in rank_entries(entries, ["bao hiem xa hoi"])] == ["Luật số 1/2026/QH16 luật Bảo hiểm xã hội"]
+    assert rank_entries(entries, ["thuế"]) == []
+
+
+def test_anthropic_settings_add_fallbacks_only_where_supported() -> None:
+    from vietlaw.agent.research import model_settings_for
+    from vietlaw.config import Settings
+
+    settings = Settings(_env_file=None)  # pyright: ignore[reportCallIssue]
+    sonnet = dict(model_settings_for(settings, "anthropic:claude-sonnet-5-5"))
+    assert sonnet["extra_body"] == {"fallbacks": "default"}
+    assert sonnet["anthropic_betas"] == ["server-side-fallback-2026-07-01"]
+    assert sonnet["anthropic_effort"] == "medium"
+    haiku = dict(model_settings_for(settings, "anthropic:claude-haiku-5-5"))
+    assert "extra_body" not in haiku  # no server-side fallback for Haiku
+    other = dict(model_settings_for(settings, "openai:some-model"))
+    assert set(other) == {"max_tokens"}
+
+
+def test_explicit_anthropic_key_builds_a_provider_model(monkeypatch: pytest.MonkeyPatch) -> None:
+    from pydantic_ai.models.anthropic import AnthropicModel
+
+    from vietlaw.agent.research import resolve_model
+    from vietlaw.config import Settings
+
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    assert resolve_model(Settings(_env_file=None)) == "anthropic:claude-sonnet-5-5"  # pyright: ignore[reportCallIssue]
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-real")
+    model = resolve_model(Settings(_env_file=None))  # pyright: ignore[reportCallIssue]
+    assert isinstance(model, AnthropicModel) and model.model_name == "claude-sonnet-5-5"
+    assert "test-key-not-real" not in repr(Settings(_env_file=None))  # pyright: ignore[reportCallIssue]

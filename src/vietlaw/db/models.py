@@ -384,3 +384,40 @@ class AuditLog(Base):
     entity_id: Mapped[str] = mapped_column(sa.String(255))
     update_job_id: Mapped[uuid.UUID | None] = mapped_column(sa.ForeignKey("update_jobs.id"))
     details: Mapped[dict[str, Any]] = mapped_column(server_default=sa.text("'{}'::jsonb"))
+
+
+class AgentRun(Base):
+    """One research-agent run: question, outcome, verification, usage (FR-22). Its steps are in agent_steps."""
+
+    __tablename__ = "agent_runs"
+    __table_args__ = (sa.Index("ix_agent_runs_created_at", "created_at"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    created_at: Mapped[dt.datetime] = mapped_column(server_default=sa.func.now())
+    actor: Mapped[str] = mapped_column(sa.String(255))
+    question: Mapped[str] = mapped_column(sa.Text)
+    as_of: Mapped[dt.date | None]
+    status: Mapped[str] = mapped_column(sa.String(40))
+    model: Mapped[str] = mapped_column(sa.String(255))
+    prompt_version: Mapped[str] = mapped_column(sa.String(50))
+    index_version_id: Mapped[str | None] = mapped_column(sa.String(255))
+    answer: Mapped[dict[str, Any] | None]
+    verification: Mapped[list[Any]] = mapped_column(server_default=sa.text("'[]'::jsonb"))
+    usage: Mapped[dict[str, Any]] = mapped_column(server_default=sa.text("'{}'::jsonb"))
+    duration_ms: Mapped[float | None]
+    error: Mapped[str | None] = mapped_column(sa.Text)
+
+
+class AgentStep(Base):
+    """One tool call within an agent run, with a compact summary of its result."""
+
+    __tablename__ = "agent_steps"
+
+    id: Mapped[int] = mapped_column(sa.BigInteger, sa.Identity(), primary_key=True)
+    run_id: Mapped[uuid.UUID] = mapped_column(sa.ForeignKey("agent_runs.id", ondelete="CASCADE"), index=True)
+    seq: Mapped[int]
+    tool: Mapped[str] = mapped_column(sa.String(100))
+    args: Mapped[dict[str, Any]] = mapped_column(server_default=sa.text("'{}'::jsonb"))
+    summary: Mapped[dict[str, Any]] = mapped_column(server_default=sa.text("'{}'::jsonb"))
+    duration_ms: Mapped[float]
+    error: Mapped[str | None] = mapped_column(sa.Text)

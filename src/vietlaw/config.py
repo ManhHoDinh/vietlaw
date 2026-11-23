@@ -68,9 +68,18 @@ class Settings(BaseSettings):
     # Research agent (§10.1). Model strings use PydanticAI's "<provider>:<model>" form.
     llm_model: str = "anthropic:claude-sonnet-5-5"
     llm_fast_model: str = "anthropic:claude-haiku-5-5"
+    # Read from ANTHROPIC_API_KEY (also in .env). Unset: the Anthropic SDK's own credential lookup applies.
+    anthropic_api_key: SecretStr | None = Field(default=None, validation_alias="ANTHROPIC_API_KEY")
     agent_max_tool_calls: int = Field(default=8, ge=1, le=32)
     agent_max_consecutive_web_calls: int = Field(default=3, ge=0, le=10)
-    agent_timeout_seconds: float = Field(default=60.0, gt=0)
+    agent_timeout_seconds: float = Field(default=120.0, gt=0)
+    # Effort controls thinking depth and token spend; medium is a good start for multi-step tool use.
+    agent_effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
+    agent_max_output_tokens: int = Field(default=16000, ge=1024, le=128000)
+    agent_max_total_tokens: int = Field(default=400_000, ge=10_000)  # per-run cost ceiling
+    agent_output_repairs: int = Field(default=1, ge=0, le=3)  # verifier-driven repair attempts before abstaining
+    # On a safety decline, let the API re-run the request on a fallback model (server-side, "default" routing).
+    agent_refusal_fallbacks: bool = True
 
     # Required for administrative update/release endpoints (FR-25).
     admin_api_token: SecretStr | None = None

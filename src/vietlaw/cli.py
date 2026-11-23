@@ -13,9 +13,12 @@ from typing import Any
 
 import sqlalchemy as sa
 
+from vietlaw.agent.official import congbao_official_search
+from vietlaw.agent.research import run_research
 from vietlaw.config import Settings, get_settings
 from vietlaw.db import models as m
 from vietlaw.db.session import session_scope
+from vietlaw.eval.agent import load_cases, run_cases
 from vietlaw.eval.retrieval import load_queries, run_mode, summarize
 from vietlaw.ingest.extract import media_type_for
 from vietlaw.ingest.raw_store import RawStore
@@ -112,9 +115,14 @@ def main(argv: list[str] | None = None) -> int:
     search.add_argument("--top-k", type=int, default=5)
     search.add_argument("--index", default=None)
 
+    ask = commands.add_parser("ask", help="ask the research agent a legal question")
+    ask.add_argument("question")
+    ask.add_argument("--as-of", type=dt.date.fromisoformat, default=None)
+    ask.add_argument("--json", action="store_true", help="print the full structured answer")
+
     evaluate = commands.add_parser("eval", help="run evaluations")
-    evaluate.add_argument("kind", choices=["retrieval"])
-    evaluate.add_argument("--queries", type=Path, default=Path("eval/retrieval_smoke_v0.jsonl"))
+    evaluate.add_argument("kind", choices=["retrieval", "agent"])
+    evaluate.add_argument("--queries", type=Path, default=None, help="query/case file (default per kind)")
     evaluate.add_argument("--index", default=None)
     evaluate.add_argument("--out", type=Path, default=Path("eval/results"))
     evaluate.add_argument(
@@ -128,6 +136,8 @@ def main(argv: list[str] | None = None) -> int:
         return _search_command(args, settings)
     if args.command == "eval":
         return _eval_command(args, settings)
+    if args.command == "ask":
+        return _ask_command(args, settings)
     if args.command == "sources":
         with session_scope() as session:
             print("registered:", ensure_default_sources(session) or "nothing new")
@@ -202,8 +212,62 @@ def _search_command(args: argparse.Namespace, settings: Settings) -> int:
     return 0
 
 
+def _ask_command(args: argparse.Namespace, settings: Settings) -> int:
+    with session_scope() as session, congbao.CongBaoClient() as gazette:
+        retriever = Retriever(session, qdrant=get_qdrant(settings), embedder=get_embedder(settings),
+                              rrf_k=settings.rrf_k, candidates=settings.retrieval_candidates)  # fmt: skip
+        outcome = run_research(
+            session, args.question, settings=settings, retriever=retriever, actor=CLI_ACTOR, as_of=args.as_of,
+            official_search=congbao_official_search(session, gazette),
+        )  # fmt: skip
+    answer = outcome.answer
+    if args.json:
+        print(answer.model_dump_json(indent=2))
+    else:
+        print(f"[{outcome.status}] run {outcome.run_id} · {outcome.duration_ms / 1000:.1f}s · {outcome.usage}")
+        print(f"\n{answer.conclusion}\n")
+        for point in answer.key_points:
+            marker = " (diễn giải)" if point.is_interpretation else ""
+            cited = [answer.legal_basis[i].citation for i in point.basis if i < len(answer.legal_basis)]
+            print(f"- {point.statement}{marker} {cited}")
+        if answer.legal_basis:
+            print("\nCăn cứ:")
+            for basis in answer.legal_basis:
+                print(f"  • {basis.citation} [{basis.role.value}]: “{basis.evidence_text[:160]}”")
+        for label, items in (("Giả định", answer.assumptions), ("Chưa chắc chắn", answer.uncertainties)):
+            if items:
+                print(f"\n{label}: " + "; ".join(items))
+        if outcome.error:
+            print(f"\n! {outcome.error[:300]}")
+    return 0 if outcome.status not in {"error"} else 1
+
+
+def _eval_agent(args: argparse.Namespace, settings: Settings) -> int:
+    cases = load_cases(args.queries or Path("eval/agent_demo_v0.jsonl"))
+    with session_scope() as session, congbao.CongBaoClient() as gazette:
+        retriever = Retriever(session, qdrant=get_qdrant(settings), embedder=get_embedder(settings),
+                              rrf_k=settings.rrf_k, candidates=settings.retrieval_candidates)  # fmt: skip
+        results = run_cases(session, cases, settings=settings, retriever=retriever,
+                            official_search=congbao_official_search(session, gazette))  # fmt: skip
+    args.out.mkdir(parents=True, exist_ok=True)
+    stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%S")
+    out = args.out / f"agent_{stamp}.json"
+    meta = {"model": settings.llm_model, "effort": settings.agent_effort, "evaluated_at": stamp}
+    out.write_text(json.dumps({"meta": meta, "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
+    for result in results:
+        failed = [name for name, ok in result["checks"].items() if not ok]
+        mark = "PASS" if result["passed"] else "FAIL " + ",".join(failed)
+        seconds = result["duration_ms"] / 1000
+        print(f"{result['id']:<24} {result['status']:<22} {seconds:>6.1f}s  {mark}")
+    passed = sum(r["passed"] for r in results)
+    print(f"{passed}/{len(results)} passed; written {out}")
+    return 0 if passed == len(results) else 1
+
+
 def _eval_command(args: argparse.Namespace, settings: Settings) -> int:
-    queries = load_queries(args.queries)
+    if args.kind == "agent":
+        return _eval_agent(args, settings)
+    queries = load_queries(args.queries or Path("eval/retrieval_smoke_v0.jsonl"))
     runs = [
         ("lexical", SearchMode.LEXICAL, False),
         ("vector", SearchMode.VECTOR, False),

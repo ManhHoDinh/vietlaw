@@ -1,0 +1,287 @@
+"""The research agent end to end, driven by a scripted model (no API calls): tools, verification, repairs,
+abstention, limits, refusals, and persisted traces. Uses the synthetic test laws from test_ingestion."""
+
+from __future__ import annotations
+
+import datetime as dt
+from collections.abc import Callable, Iterator
+from pathlib import Path
+from typing import Any
+
+import pytest
+import sqlalchemy as sa
+from pydantic_ai.messages import ModelMessage, ModelResponse, TextPart, ToolCallPart
+from pydantic_ai.models.function import AgentInfo, FunctionModel
+from qdrant_client import QdrantClient
+from sqlalchemy.orm import Session
+
+from tests.integration.test_ingestion import NEW_LAW, OLD_LAW, TODAY, raw_input
+from vietlaw.agent.deps import OfficialDocumentRef
+from vietlaw.agent.research import ResearchOutcome, run_research
+from vietlaw.config import Settings
+from vietlaw.db import models as m
+from vietlaw.ingest.raw_store import RawStore
+from vietlaw.ingest.service import IngestionService
+from vietlaw.retrieval.embedding import HashingEmbedder
+from vietlaw.retrieval.index import build_index, release_index
+from vietlaw.retrieval.lexical import clear_stats_cache
+from vietlaw.retrieval.search import Retriever
+from vietlaw.sources.registry import ensure_default_sources
+
+pytestmark = pytest.mark.integration
+
+NEW_ARTICLE = "ver:2-2020-qh14:2021-01-01#dieu-1"
+NEW_CLAUSE = "ver:2-2020-qh14:2021-01-01#dieu-1/khoan-1"
+OLD_ARTICLE = "ver:1-2010-qh12:2011-01-01#dieu-1"
+QUOTE = "Người lao động được nghỉ 14 ngày"
+
+Turn = Callable[[list[ModelMessage], AgentInfo], ModelResponse]
+
+
+@pytest.fixture
+def settings() -> Settings:
+    return Settings(
+        _env_file=None,  # pyright: ignore[reportCallIssue]
+        qdrant_collection_prefix="agent_chunks",
+        qdrant_production_alias="agent_prod",
+        agent_timeout_seconds=30,
+    )
+
+
+@pytest.fixture
+def retriever(db_session: Session, tmp_path: Path, settings: Settings) -> Iterator[Retriever]:
+    ensure_default_sources(db_session)
+    service = IngestionService(db_session, RawStore(tmp_path / "raw"), today=TODAY)
+    service.ingest(raw_input(OLD_LAW), actor="test")
+    service.ingest(raw_input(NEW_LAW), actor="test")
+    db_session.commit()
+    clear_stats_cache()
+    qdrant = QdrantClient(":memory:")
+    report = build_index(db_session, qdrant, HashingEmbedder(), settings, actor="test")
+    release_index(db_session, qdrant, settings, report.index_version_id, actor="test")
+    db_session.commit()
+    yield Retriever(db_session, qdrant=qdrant, embedder=HashingEmbedder(), today=TODAY)
+    qdrant.close()
+
+
+def _answer(**overrides: Any) -> dict[str, Any]:
+    answer: dict[str, Any] = {
+        "status": "answered",
+        "conclusion": "Người lao động được nghỉ 14 ngày.",
+        "applicable_date": TODAY.isoformat(),
+        "key_points": [{"statement": "Thời gian nghỉ là 14 ngày.", "basis": [0]}],
+        "legal_basis": [
+            {
+                "provision_id": NEW_CLAUSE,
+                "citation": "Khoản 1 Điều 1 Luật Thử nghiệm (2/2020/QH14)",
+                "evidence_text": QUOTE,
+                "role": "applicable",
+            }
+        ],
+        "confidence": "high",
+    }
+    answer.update(overrides)
+    return answer
+
+
+def _search_call(query: str = "thời gian nghỉ ngày", **extra: Any) -> ModelResponse:
+    return ModelResponse(parts=[ToolCallPart("hybrid_search", {"query": query, **extra})])
+
+
+def _final(info: AgentInfo, answer: dict[str, Any]) -> ModelResponse:
+    return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, answer)])
+
+
+def scripted(*turns: Turn | ModelResponse) -> FunctionModel:
+    """Each model request takes the next turn; a turn is a fixed response or a function of the conversation."""
+    queue = list(turns)
+
+    def respond(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
+        turn = queue.pop(0) if len(queue) > 1 else queue[0]
+        return turn(messages, info) if callable(turn) else turn
+
+    return FunctionModel(respond, model_name="scripted")
+
+
+def _run(
+    session: Session, retriever: Retriever, settings: Settings, model: FunctionModel, **kw: Any
+) -> ResearchOutcome:
+    outcome = run_research(
+        session, "Người lao động được nghỉ bao nhiêu ngày?", settings=settings, retriever=retriever, actor="test",
+        today=TODAY, model=model, **kw,
+    )  # fmt: skip
+    session.commit()
+    return outcome
+
+
+def test_verified_answer_is_returned_and_traced(db_session: Session, retriever: Retriever, settings: Settings) -> None:
+    model = scripted(_search_call(), lambda _m, info: _final(info, _answer()))
+    outcome = _run(db_session, retriever, settings, model)
+
+    assert outcome.status == "answered"
+    assert outcome.answer.legal_basis[0].provision_id == NEW_CLAUSE
+    run = db_session.get(m.AgentRun, outcome.run_id)
+    assert run is not None and run.status == "answered" and run.prompt_version == "research-v1"
+    assert run.verification == []
+    steps = db_session.scalars(sa.select(m.AgentStep).where(m.AgentStep.run_id == run.id)).all()
+    assert [(s.seq, s.tool) for s in steps] == [(1, "hybrid_search")]
+    assert NEW_ARTICLE in steps[0].summary["hits"]
+
+
+def test_fabricated_quote_is_repaired_after_verifier_feedback(
+    db_session: Session, retriever: Retriever, settings: Settings
+) -> None:
+    seen_feedback: list[str] = []
+
+    def repaired(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
+        seen_feedback.append(str(messages[-1]))
+        return _final(info, _answer())
+
+    bad = _answer(legal_basis=[{**_answer()["legal_basis"][0], "evidence_text": "Người lao động được nghỉ 30 ngày"}])
+    model = scripted(_search_call(), lambda _m, info: _final(info, bad), repaired)
+    outcome = _run(db_session, retriever, settings, model)
+
+    assert outcome.status == "answered"
+    assert "quote_not_found" in seen_feedback[0]
+
+
+def test_unrepaired_answer_becomes_an_abstention(db_session: Session, retriever: Retriever, settings: Settings) -> None:
+    bad = _answer(legal_basis=[{**_answer()["legal_basis"][0], "evidence_text": "Người lao động được nghỉ 30 ngày"}])
+    model = scripted(_search_call(), lambda _m, info: _final(info, bad))  # repeats the same bad answer
+    outcome = _run(db_session, retriever, settings, model)
+
+    assert outcome.status == "abstained_unverified"
+    assert outcome.answer.status.value == "abstained"
+    assert outcome.answer.legal_basis == []  # the unverified citation is never returned
+    assert any(issue.code.value == "quote_not_found" for issue in outcome.issues)
+
+
+def test_citing_unretrieved_or_out_of_force_provisions_fails_verification(
+    db_session: Session, retriever: Retriever, settings: Settings
+) -> None:
+    never_retrieved = _answer()
+    model = scripted(lambda _m, info: _final(info, never_retrieved))  # answers without calling any tool
+    outcome = _run(db_session, retriever, settings, model)
+    assert outcome.status == "abstained_unverified"
+    assert {i.code.value for i in outcome.issues} >= {"not_retrieved"}
+
+    old_as_applicable = _answer(
+        legal_basis=[{"provision_id": OLD_ARTICLE, "citation": "Điều 1 Luật Thử nghiệm (1/2010/QH12)",
+                      "evidence_text": "Người lao động được nghỉ 12 ngày", "role": "applicable"}],
+    )  # fmt: skip
+    model = scripted(_search_call(include_history=True), lambda _m, info: _final(info, old_as_applicable))
+    outcome = _run(db_session, retriever, settings, model)
+    assert outcome.status == "abstained_unverified"
+    assert "version_not_in_force_on_date" in {i.code.value for i in outcome.issues}
+
+
+def test_explicit_abstention_passes(db_session: Session, retriever: Retriever, settings: Settings) -> None:
+    abstain = _answer(status="abstained", conclusion="Không tìm thấy quy định.", key_points=[], legal_basis=[])
+    model = scripted(_search_call("thuế thu nhập doanh nghiệp"), lambda _m, info: _final(info, abstain))
+    outcome = _run(db_session, retriever, settings, model)
+    assert outcome.status == "abstained"
+
+
+def test_tool_call_limit_stops_the_loop(db_session: Session, retriever: Retriever, settings: Settings) -> None:
+    limited = settings.model_copy(update={"agent_max_tool_calls": 3})
+    model = scripted(_search_call())  # would search forever
+    outcome = _run(db_session, retriever, limited, model)
+    assert outcome.status == "limit_exceeded"
+    assert outcome.answer.status.value == "abstained"
+    run = db_session.get(m.AgentRun, outcome.run_id)
+    assert run is not None
+    steps = db_session.scalars(sa.select(m.AgentStep).where(m.AgentStep.run_id == run.id)).all()
+    assert len(steps) <= 3
+
+
+def test_consecutive_web_calls_are_capped(db_session: Session, retriever: Retriever, settings: Settings) -> None:
+    calls: list[list[str]] = []
+
+    def fake_search(keywords: list[str], category: str) -> list[OfficialDocumentRef]:
+        calls.append(keywords)
+        return [
+            OfficialDocumentRef(
+                title="Luật Thử nghiệm mới", url="https://congbao.chinhphu.vn/x", in_verified_store=False
+            )
+        ]
+
+    web = ModelResponse(parts=[ToolCallPart("search_official_sources", {"keywords": ["thử nghiệm"]})])
+    abstain = _answer(status="abstained", key_points=[], legal_basis=[])
+    model = scripted(web, web, web, web, lambda _m, info: _final(info, abstain))
+    outcome = _run(db_session, retriever, settings, model, official_search=fake_search)
+
+    assert outcome.status == "abstained"
+    assert len(calls) == 3  # the fourth consecutive call is refused without touching the source
+    run = db_session.get(m.AgentRun, outcome.run_id)
+    assert run is not None
+    steps = db_session.scalars(sa.select(m.AgentStep).where(m.AgentStep.run_id == run.id).order_by(m.AgentStep.seq))
+    assert [s.summary.get("allowed") for s in steps] == [True, True, True, False]
+
+
+def test_refusal_is_reported_not_raised(db_session: Session, retriever: Retriever, settings: Settings) -> None:
+    refusal = ModelResponse(parts=[TextPart("")], finish_reason="content_filter")
+    outcome = _run(db_session, retriever, settings, scripted(refusal))
+    assert outcome.status == "refused"
+    assert outcome.answer.status.value == "abstained"
+
+
+def test_tool_error_is_returned_to_the_model(db_session: Session, retriever: Retriever, settings: Settings) -> None:
+    lookup = ModelResponse(parts=[ToolCallPart("get_provision", {"provision_id": "ver:none#dieu-1"})])
+    abstain = _answer(status="abstained", key_points=[], legal_basis=[])
+    outcome = _run(db_session, retriever, settings, scripted(lookup, lambda _m, info: _final(info, abstain)))
+    assert outcome.status == "abstained"
+    run = db_session.get(m.AgentRun, outcome.run_id)
+    assert run is not None
+    [step] = db_session.scalars(sa.select(m.AgentStep).where(m.AgentStep.run_id == run.id)).all()
+    assert step.tool == "get_provision" and step.error and "no provision" in step.error
+    assert dt.date.fromisoformat(run.answer["applicable_date"]) == TODAY  # type: ignore[index]
+
+
+def test_missing_credentials_are_reported_as_an_error_run(
+    db_session: Session, retriever: Retriever, settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    configured = settings.model_copy(update={"llm_model": "anthropic:claude-sonnet-5-5", "anthropic_api_key": None})
+    outcome = run_research(db_session, "Câu hỏi", settings=configured, retriever=retriever, actor="test", today=TODAY)
+    db_session.commit()
+    assert outcome.status == "error"
+    assert outcome.error is not None and "ANTHROPIC_API_KEY" in outcome.error
+    assert outcome.answer.status.value == "abstained"
+    run = db_session.get(m.AgentRun, outcome.run_id)
+    assert run is not None and run.status == "error"
+
+
+def test_partial_answer_needs_a_verified_applicable_basis(
+    db_session: Session, retriever: Retriever, settings: Settings
+) -> None:
+    old_basis = {"provision_id": OLD_ARTICLE, "citation": "Điều 1 Luật Thử nghiệm (1/2010/QH12)",
+                 "evidence_text": "Người lao động được nghỉ 12 ngày.", "role": "historical"}  # fmt: skip
+    only_history = _answer(
+        status="partial",
+        key_points=[{"statement": "Trước đây được nghỉ 12 ngày.", "basis": [0]}],
+        legal_basis=[old_basis],
+    )
+    model = scripted(_search_call(include_history=True), lambda _m, info: _final(info, only_history))
+    outcome = _run(db_session, retriever, settings, model)
+    assert outcome.status == "abstained_unverified"
+    assert "answered_without_applicable_basis" in {i.code.value for i in outcome.issues}
+
+    # The same history plus the law in force today is a valid partial answer.
+    with_current = _answer(
+        status="partial",
+        key_points=[
+            {"statement": "Hiện nay được nghỉ 14 ngày.", "basis": [0]},
+            {"statement": "Trước đây được nghỉ 12 ngày.", "basis": [1]},
+        ],
+        legal_basis=[_answer()["legal_basis"][0], old_basis],
+    )
+    model = scripted(_search_call(include_history=True), lambda _m, info: _final(info, with_current))
+    assert _run(db_session, retriever, settings, model).status == "partial"
+
+
+def test_boilerplate_quote_is_too_short(db_session: Session, retriever: Retriever, settings: Settings) -> None:
+    boilerplate = _answer(legal_basis=[{**_answer()["legal_basis"][0], "evidence_text": "Người lao động"}])
+    model = scripted(_search_call(), lambda _m, info: _final(info, boilerplate))
+    outcome = _run(db_session, retriever, settings, model)
+    assert outcome.status == "abstained_unverified"
+    assert "quote_too_short" in {i.code.value for i in outcome.issues}

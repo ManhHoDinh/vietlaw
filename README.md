@@ -2,7 +2,7 @@
 
 Vietnamese legal research agent with temporal, version-aware retrieval: it answers questions with citations to the exact Điều / Khoản / Điểm, resolves which version of a law applied on a given date, and keeps its index current through an auditable, incremental update pipeline.
 
-> Status: **M3 (retrieval)**. Official-gazette ingestion, temporal versions, and hybrid as-of-date search with citation resolution work on a five-document seed corpus. The agent and the update workflow land in later milestones. See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
+> Status: **M4 (research agent)**. Official-gazette ingestion, temporal versions, hybrid as-of-date search, and a research agent whose citations are verified before they are returned work on a five-document seed corpus. Version comparison and the update workflow land in later milestones. See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
 >
 > Not legal advice. The system shows its evidence and its uncertainty; consult a qualified lawyer for consequential decisions.
 
@@ -11,6 +11,7 @@ Vietnamese legal research agent with temporal, version-aware retrieval: it answe
 - [Architecture](docs/ARCHITECTURE.md)
 - [Legal data pipeline](docs/INGESTION.md): rules, source-data findings, seed corpus
 - [Retrieval](docs/RETRIEVAL.md) and its [baseline metrics](docs/eval/M3_retrieval_baseline.md)
+- [Research agent](docs/AGENT.md): tools, limits, citation verifier, traces
 - [Project plan](docs/PROJECT_PLAN.md)
 - [M0 repository audit](docs/M0_REPOSITORY_AUDIT.md)
 
@@ -51,6 +52,16 @@ uv run vietlaw search "Tuổi nghỉ hưu" --as-of 2015-01-01
 ```
 
 Without the `embed` extra (for example in the Docker image), search runs lexical-only and says so in `degraded`.
+
+## Ask the agent
+
+```bash
+# needs ANTHROPIC_API_KEY (environment or .env) or an `ant auth login` profile
+uv sync --extra embed --extra agent
+uv run vietlaw ask "Người lao động làm việc đủ một năm được nghỉ phép bao nhiêu ngày?"
+```
+
+HTTP: `POST /chat`, trace at `GET /runs/{run_id}`. Details in [docs/AGENT.md](docs/AGENT.md).
 
 ## Load the seed corpus
 
