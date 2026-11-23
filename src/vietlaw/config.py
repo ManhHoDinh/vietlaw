@@ -44,6 +44,9 @@ class Settings(BaseSettings):
     qdrant_api_key: SecretStr | None = None
     qdrant_collection_prefix: str = "vietlaw_chunks"
 
+    # Original source bytes, content-addressed (FR-2: the raw document stays inspectable).
+    raw_store_dir: Path = Path("data/raw")
+
     # Embedding (FR-7). Prompt names must match the checkpoint's config_sentence_transformers.json.
     embedding_backend: EmbeddingBackend = EmbeddingBackend.HUB
     embedding_model_id: str = "google/embeddinggemma-2"

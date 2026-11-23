@@ -30,9 +30,7 @@ def _ddl(table: str) -> str:
 
 def _check_names(table: str) -> set[str]:
     return {
-        str(c.name)
-        for c in Base.metadata.tables[table].constraints
-        if isinstance(c, sa.CheckConstraint) and c.name
+        str(c.name) for c in Base.metadata.tables[table].constraints if isinstance(c, sa.CheckConstraint) and c.name
     }
 
 

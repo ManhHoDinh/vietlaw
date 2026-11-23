@@ -115,9 +115,7 @@ async def readiness(
     timeout_seconds: Annotated[float, Depends(get_health_timeout)],
 ) -> ReadinessResponse:
     components = list(await asyncio.gather(*(_run_check(check, timeout_seconds) for check in checks)))
-    overall = (
-        ComponentState.OK if all(c.status is ComponentState.OK for c in components) else ComponentState.DOWN
-    )
+    overall = ComponentState.OK if all(c.status is ComponentState.OK for c in components) else ComponentState.DOWN
     if overall is not ComponentState.OK:
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     return ReadinessResponse(status=overall, version=__version__, components=components)

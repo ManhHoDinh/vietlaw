@@ -2,13 +2,14 @@
 
 Vietnamese legal research agent with temporal, version-aware retrieval: it answers questions with citations to the exact Điều / Khoản / Điểm, resolves which version of a law applied on a given date, and keeps its index current through an auditable, incremental update pipeline.
 
-> Status: **M1 (foundation)**. Retrieval, the agent and the update pipeline land in later milestones. See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
+> Status: **M2 (legal data pipeline)**. Official-gazette ingestion, structural parsing and temporal versions work on a five-document seed corpus. Retrieval, the agent and the update workflow land in later milestones. See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
 >
 > Not legal advice. The system shows its evidence and its uncertainty; consult a qualified lawyer for consequential decisions.
 
 ## Docs
 
 - [Architecture](docs/ARCHITECTURE.md)
+- [Legal data pipeline](docs/INGESTION.md): rules, source-data findings, seed corpus
 - [Project plan](docs/PROJECT_PLAN.md)
 - [M0 repository audit](docs/M0_REPOSITORY_AUDIT.md)
 
@@ -37,6 +38,15 @@ uv run pyright
 uv run pytest                       # unit tests; integration tests skip without the stack
 uv run pytest -m integration        # needs `docker compose up -d postgres qdrant`
 ```
+
+## Load the seed corpus
+
+```bash
+uv run vietlaw seed                 # 5 documents from congbao.chinhphu.vn; re-running is a no-op
+curl http://localhost:8000/documents
+```
+
+Details in [docs/INGESTION.md](docs/INGESTION.md).
 
 ## Embedding model
 

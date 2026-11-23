@@ -57,9 +57,7 @@ def test_readiness_times_out_slow_component() -> None:
 
 def test_request_id_is_echoed_or_generated() -> None:
     client = _client()
-    assert (
-        client.get("/health", headers={REQUEST_ID_HEADER: "abc-123"}).headers[REQUEST_ID_HEADER] == "abc-123"
-    )
+    assert client.get("/health", headers={REQUEST_ID_HEADER: "abc-123"}).headers[REQUEST_ID_HEADER] == "abc-123"
     generated = client.get("/health").headers[REQUEST_ID_HEADER]
     assert len(generated) == 32
 

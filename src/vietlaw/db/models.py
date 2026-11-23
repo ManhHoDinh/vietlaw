@@ -113,9 +113,7 @@ class LegalDocument(TimestampMixin, Base):
     publication_date: Mapped[dt.date | None]
     effective_date: Mapped[dt.date | None]
     expiration_date: Mapped[dt.date | None]
-    status: Mapped[LegalStatus] = mapped_column(
-        str_enum(LegalStatus), server_default=LegalStatus.UNKNOWN.value
-    )
+    status: Mapped[LegalStatus] = mapped_column(str_enum(LegalStatus), server_default=LegalStatus.UNKNOWN.value)
 
     # Provenance.
     source_id: Mapped[str] = mapped_column(sa.ForeignKey("legal_sources.id"))
@@ -148,9 +146,7 @@ class LegalVersion(TimestampMixin, Base):
     version_label: Mapped[str | None] = mapped_column(sa.String(255))
     valid_from: Mapped[dt.date]
     valid_to: Mapped[dt.date | None]  # exclusive; NULL = open-ended
-    status: Mapped[VersionStatus] = mapped_column(
-        str_enum(VersionStatus), server_default=VersionStatus.DRAFT.value
-    )
+    status: Mapped[VersionStatus] = mapped_column(str_enum(VersionStatus), server_default=VersionStatus.DRAFT.value)
     version_evidence: Mapped[list[Any]] = mapped_column(server_default=sa.text("'[]'::jsonb"))
     resolution_confidence: Mapped[float] = mapped_column(server_default="1.0")
 
@@ -226,14 +222,10 @@ class LegalRelationship(TimestampMixin, Base):
     )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
-    source_entity_type: Mapped[EntityType] = mapped_column(
-        str_enum(EntityType, constraint_name="source_entity_type")
-    )
+    source_entity_type: Mapped[EntityType] = mapped_column(str_enum(EntityType, constraint_name="source_entity_type"))
     source_entity_id: Mapped[str] = mapped_column(ID)
     relationship_type: Mapped[RelationshipType] = mapped_column(str_enum(RelationshipType))
-    target_entity_type: Mapped[EntityType] = mapped_column(
-        str_enum(EntityType, constraint_name="target_entity_type")
-    )
+    target_entity_type: Mapped[EntityType] = mapped_column(str_enum(EntityType, constraint_name="target_entity_type"))
     target_entity_id: Mapped[str] = mapped_column(ID)
     effective_date: Mapped[dt.date | None]
     # The document that establishes this relationship (e.g. the amending law).
@@ -241,9 +233,7 @@ class LegalRelationship(TimestampMixin, Base):
     evidence: Mapped[dict[str, Any]] = mapped_column(server_default=sa.text("'{}'::jsonb"))
     confidence: Mapped[float] = mapped_column(server_default="1.0")
     needs_review: Mapped[bool] = mapped_column(server_default=sa.false())
-    extracted_by: Mapped[str] = mapped_column(
-        sa.String(100), server_default="manual"
-    )  # parser|llm:<model>|manual
+    extracted_by: Mapped[str] = mapped_column(sa.String(100), server_default="manual")  # parser|llm:<model>|manual
 
 
 class Citation(TimestampMixin, Base):
@@ -303,9 +293,7 @@ class IndexVersion(TimestampMixin, Base):
 
     id: Mapped[str] = mapped_column(ID, primary_key=True)
     collection_name: Mapped[str] = mapped_column(sa.String(255), unique=True)
-    status: Mapped[IndexStatus] = mapped_column(
-        str_enum(IndexStatus), server_default=IndexStatus.BUILDING.value
-    )
+    status: Mapped[IndexStatus] = mapped_column(str_enum(IndexStatus), server_default=IndexStatus.BUILDING.value)
     parent_index_version_id: Mapped[str | None] = mapped_column(sa.ForeignKey("index_versions.id"))
     embedding_model_version: Mapped[str] = mapped_column(sa.String(255))
     chunking_version: Mapped[str] = mapped_column(sa.String(50))

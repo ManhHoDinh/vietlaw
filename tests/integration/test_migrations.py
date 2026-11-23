@@ -19,9 +19,7 @@ from vietlaw.db import Base
 
 pytestmark = pytest.mark.integration
 
-ADMIN_URL = os.environ.get(
-    "VIETLAW_TEST_DATABASE_URL", "postgresql+psycopg://vietlaw:vietlaw@127.0.0.1:5433/vietlaw"
-)
+ADMIN_URL = os.environ.get("VIETLAW_TEST_DATABASE_URL", "postgresql+psycopg://vietlaw:vietlaw@127.0.0.1:5433/vietlaw")
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -95,9 +93,7 @@ def test_constraints_reject_invalid_temporal_data(database_url: str) -> None:
             )
         with pytest.raises(sa_exc.IntegrityError, match="documenttype"), engine.begin() as connection:
             connection.execute(
-                sa.text(
-                    "INSERT INTO legal_works (id, canonical_title, document_type) VALUES ('w2', 'x', 'bogus')"
-                )
+                sa.text("INSERT INTO legal_works (id, canonical_title, document_type) VALUES ('w2', 'x', 'bogus')")
             )
     finally:
         engine.dispose()
@@ -131,9 +127,7 @@ def test_duplicate_edges_rejected_and_raw_updates_bump_updated_at(database_url: 
                 )
             )
             connection.execute(sa.text("UPDATE legal_works SET legal_area = 'lao_dong' WHERE id = 'w1'"))
-            updated_at = connection.execute(
-                sa.text("SELECT updated_at FROM legal_works WHERE id = 'w1'")
-            ).scalar_one()
+            updated_at = connection.execute(sa.text("SELECT updated_at FROM legal_works WHERE id = 'w1'")).scalar_one()
         assert updated_at.year > 2000
     finally:
         engine.dispose()

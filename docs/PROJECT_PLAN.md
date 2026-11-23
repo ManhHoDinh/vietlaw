@@ -21,7 +21,7 @@ Documents are loaded from official portals (vbpl.vn / congbao.chinhphu.vn) or ma
 | --- | --- | --- |
 | M0 | Audit, architecture, plan | Done: `docs/M0_REPOSITORY_AUDIT.md`, `docs/ARCHITECTURE.md`, this file. |
 | M1 | Repo skeleton: `uv` project, config (pydantic-settings), structured logging, SQLAlchemy models + Alembic migration for the §9 data model, Docker Compose (Postgres, Qdrant, API), health endpoint, CI-style `make check` (ruff, pyright, pytest). | `docker compose up` gives healthy API/PG/Qdrant; migration applies; tests green. |
-| M2 | Parser for Vietnamese legal structure (Chương/Mục/Điều/Khoản/Điểm), metadata extraction, hashing, provenance, work/document/version builder, manual upload + one source adapter. | Seed corpus ingested; golden-file tests on parsed structure; re-ingest is a no-op by hash. |
+| M2 | Parser for Vietnamese legal structure (Chương/Mục/Điều/Khoản/Điểm), metadata extraction, hashing, provenance, work/document/version builder, manual upload + one source adapter. | Done: seed corpus ingested (5 documents, 5,016 provisions); golden tests on real text; re-ingest is a no-op. See `docs/INGESTION.md`. |
 | M3 | EmbeddingService, Qdrant indexer with embedding cache, PG FTS, RRF hybrid, citation resolver, as-of temporal filter, `/search` API. | Retrieval smoke set passes; exact-citation tests pass; base retrieval metrics recorded. |
 | M4 | PydanticAI research agent, 12 tools, `LegalAnswer` schema, verifier, abstention, traces persisted, `/chat` API. | UC1, UC2, UC5 demo queries answered with valid citations; insufficient-evidence query abstains. |
 | M5 | Version resolver evidence, provision alignment across versions, diff + change classification, `/compare` API. | UC3, UC4 demo queries correct on seed corpus. |

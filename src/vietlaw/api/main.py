@@ -11,7 +11,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from vietlaw import __version__
-from vietlaw.api import health
+from vietlaw.api import documents, health
 from vietlaw.config import Settings, get_settings
 from vietlaw.logs import configure_logging, get_logger
 
@@ -40,9 +40,7 @@ def create_app(
         description="Vietnamese legal research with temporal, version-aware retrieval. Not legal advice.",
     )
     app.state.settings = settings
-    app.state.health_checks = (
-        list(health_checks) if health_checks is not None else default_health_checks(settings)
-    )
+    app.state.health_checks = list(health_checks) if health_checks is not None else default_health_checks(settings)
 
     app.add_middleware(
         CORSMiddleware,
@@ -52,9 +50,7 @@ def create_app(
     )
 
     @app.middleware("http")
-    async def request_context(
-        request: Request, call_next: Callable[[Request], Awaitable[Response]]
-    ) -> Response:
+    async def request_context(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
         incoming = request.headers.get(REQUEST_ID_HEADER, "")
         request_id = incoming if 0 < len(incoming) <= 64 and incoming.isprintable() else uuid.uuid4().hex
         structlog.contextvars.bind_contextvars(request_id=request_id)
@@ -66,6 +62,7 @@ def create_app(
         return response
 
     app.include_router(health.router)
+    app.include_router(documents.router)
     return app
 
 
