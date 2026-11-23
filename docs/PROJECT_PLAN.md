@@ -1,0 +1,36 @@
+# VietLaw Agent — Project Plan
+
+Built from the PRD milestones M0–M8 and the M0 audit. Each milestone ends with tests passing and a short verification note.
+
+## Seed corpus (proposed)
+
+Start narrow so temporal features can be tested end-to-end on real amendment chains:
+
+| Legal work | Why |
+| --- | --- |
+| Bộ luật Lao động 2012 (10/2012/QH13) → 2019 (45/2019/QH14) | UC1 (annual leave) and UC3/UC4 old-vs-new; clean replacement at 01/01/2021. |
+| Luật Bảo hiểm xã hội 2014 (58/2014/QH13) → 2024 (41/2024/QH15) | UC2 latest-law; future-effective-date trap (promulgated 2024, effective 01/07/2025). |
+| One decree implementing the Labour Code (e.g. Nghị định 145/2020/NĐ-CP) | IMPLEMENTS relationship, multi-document answers. |
+| One amending law with partial amendments | AMENDS at Khoản/Điểm level, consolidated-version building. |
+
+Documents are loaded from official portals (vbpl.vn / congbao.chinhphu.vn) or manual upload, keeping the raw file and source URL.
+
+## Milestones
+
+| # | Deliverable | Exit criteria |
+| --- | --- | --- |
+| M0 | Audit, architecture, plan | Done: `docs/M0_REPOSITORY_AUDIT.md`, `docs/ARCHITECTURE.md`, this file. |
+| M1 | Repo skeleton: `uv` project, config (pydantic-settings), structured logging, SQLAlchemy models + Alembic migration for the §9 data model, Docker Compose (Postgres, Qdrant, API), health endpoint, CI-style `make check` (ruff, pyright, pytest). | `docker compose up` gives healthy API/PG/Qdrant; migration applies; tests green. |
+| M2 | Parser for Vietnamese legal structure (Chương/Mục/Điều/Khoản/Điểm), metadata extraction, hashing, provenance, work/document/version builder, manual upload + one source adapter. | Seed corpus ingested; golden-file tests on parsed structure; re-ingest is a no-op by hash. |
+| M3 | EmbeddingService, Qdrant indexer with embedding cache, PG FTS, RRF hybrid, citation resolver, as-of temporal filter, `/search` API. | Retrieval smoke set passes; exact-citation tests pass; base retrieval metrics recorded. |
+| M4 | PydanticAI research agent, 12 tools, `LegalAnswer` schema, verifier, abstention, traces persisted, `/chat` API. | UC1, UC2, UC5 demo queries answered with valid citations; insufficient-evidence query abstains. |
+| M5 | Version resolver evidence, provision alignment across versions, diff + change classification, `/compare` API. | UC3, UC4 demo queries correct on seed corpus. |
+| M6 | Source monitor, change detection, update job state machine, impact analysis, staged index, regression gates, approval, alias release/rollback. | Simulated new amendment flows end-to-end; only changed chunks re-embedded (asserted); rollback restores prior alias. |
+| M7 | Versioned eval dataset (12 categories, dev/test split), retrieval/agent/update benchmarks, ablations: lexical vs dense vs hybrid; base vs fine-tuned embedding (if a real checkpoint exists). | Report with measured numbers and latency on this hardware. |
+| M8 | Next.js UI (10 pages), README, diagrams, demo scripts, known limitations, security notes. | Fresh-clone setup works from README. |
+
+## Working rules
+
+- `D:\Meddies\meddies-embedding` is read-only for this project (AC-1).
+- No performance or quality claims without measurements (NFR-3).
+- Production index release always goes through staging + gates + human approval (AC-4, AC-5).

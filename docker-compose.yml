@@ -1,0 +1,61 @@
+name: vietlaw
+
+services:
+  postgres:
+    image: postgres:16.6-bookworm
+    environment:
+      POSTGRES_USER: vietlaw
+      POSTGRES_PASSWORD: vietlaw  # local development only
+      POSTGRES_DB: vietlaw
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vietlaw -d vietlaw"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.0
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+      - qdrant_snapshots:/qdrant/snapshots
+
+  migrate:
+    build: .
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      VIETLAW_DATABASE_URL: postgresql+psycopg://vietlaw:vietlaw@postgres:5432/vietlaw
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      VIETLAW_DATABASE_URL: postgresql+psycopg://vietlaw:vietlaw@postgres:5432/vietlaw
+      VIETLAW_QDRANT_URL: http://qdrant:6333
+      VIETLAW_API_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  postgres_data:
+  qdrant_data:
+  qdrant_snapshots:
