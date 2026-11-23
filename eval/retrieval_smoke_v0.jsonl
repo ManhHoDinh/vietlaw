@@ -1,0 +1,30 @@
+{"id": "lookup-01", "category": "lookup", "query": "Người lao động làm việc đủ 12 tháng được nghỉ hằng năm bao nhiêu ngày?", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-113": 2, "ver:45-2019-qh14:2021-01-01#dieu-114": 1}}
+{"id": "lookup-02", "category": "lookup", "query": "Thời gian thử việc tối đa là bao lâu?", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-25": 2}}
+{"id": "lookup-03", "category": "lookup", "query": "Tuổi nghỉ hưu của người lao động trong điều kiện lao động bình thường", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-169": 2}}
+{"id": "lookup-04", "category": "lookup", "query": "Các ngày nghỉ lễ, tết người lao động được nghỉ hưởng nguyên lương", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-112": 2}}
+{"id": "lookup-05", "category": "lookup", "query": "Trợ cấp thôi việc được tính như thế nào?", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-46": 2}}
+{"id": "lookup-06", "category": "lookup", "query": "Mức lương tối thiểu được xác lập theo vùng như thế nào", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-91": 2}}
+{"id": "lookup-07", "category": "lookup", "query": "Giờ làm việc ban đêm được tính từ mấy giờ đến mấy giờ?", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-106": 2}}
+{"id": "lookup-08", "category": "lookup", "query": "Người lao động muốn đơn phương chấm dứt hợp đồng lao động thì phải báo trước bao nhiêu ngày?", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-35": 2, "ver:145-2020-nd-cp:2021-02-01#dieu-7": 1}}
+{"id": "lookup-09", "category": "lookup", "query": "Các hình thức xử lý kỷ luật lao động", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-124": 2, "ver:45-2019-qh14:2021-01-01#dieu-127": 1}}
+{"id": "lookup-10", "category": "lookup", "query": "Thời hiệu yêu cầu giải quyết tranh chấp lao động cá nhân", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-190": 2}}
+{"id": "lookup-11", "category": "lookup", "query": "Lao động nữ được nghỉ thai sản trước và sau khi sinh con bao lâu?", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-139": 2}}
+{"id": "lookup-12", "category": "lookup", "query": "Điều kiện để người nước ngoài làm việc tại Việt Nam", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-151": 2}}
+{"id": "lookup-13", "category": "lookup", "query": "Kết hôn thì người lao động được nghỉ việc riêng mấy ngày có hưởng lương?", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-115": 2}}
+{"id": "lookup-14", "category": "lookup", "query": "Tiền lương làm thêm giờ vào ban đêm được trả như thế nào", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-98": 2, "ver:145-2020-nd-cp:2021-02-01#dieu-57": 2, "ver:145-2020-nd-cp:2021-02-01#dieu-55": 1}}
+{"id": "lookup-15", "category": "lookup", "query": "Kỳ hạn trả lương đối với người hưởng lương theo tháng", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-97": 2}}
+{"id": "latest-01", "category": "latest_law", "query": "Điều kiện hưởng lương hưu theo quy định hiện nay", "relevant": {"ver:41-2024-qh15:2025-07-01#dieu-64": 2, "ver:41-2024-qh15:2025-07-01#dieu-98": 1, "ver:41-2024-qh15:2025-07-01#dieu-65": 1}}
+{"id": "latest-02", "category": "latest_law", "query": "Trợ cấp mai táng bảo hiểm xã hội", "relevant": {"ver:41-2024-qh15:2025-07-01#dieu-85": 2, "ver:41-2024-qh15:2025-07-01#dieu-109": 2}}
+{"id": "latest-03", "category": "latest_law", "query": "Thời gian hưởng chế độ ốm đau tối đa trong một năm", "relevant": {"ver:41-2024-qh15:2025-07-01#dieu-43": 2}}
+{"id": "latest-04", "category": "latest_law", "query": "Những trường hợp nào được hưởng bảo hiểm xã hội một lần?", "relevant": {"ver:41-2024-qh15:2025-07-01#dieu-70": 2}}
+{"id": "latest-05", "category": "latest_law", "query": "Mức tham chiếu dùng để tính mức đóng, mức hưởng bảo hiểm xã hội là gì", "relevant": {"ver:41-2024-qh15:2025-07-01#dieu-7": 2}}
+{"id": "historical-01", "category": "historical", "as_of": "2019-06-01", "query": "Người lao động làm việc đủ 12 tháng được nghỉ hằng năm bao nhiêu ngày?", "relevant": {"ver:10-2012-qh13:2013-05-01#dieu-111": 2, "ver:10-2012-qh13:2013-05-01#dieu-112": 1}}
+{"id": "historical-02", "category": "historical", "as_of": "2015-01-01", "query": "Tuổi nghỉ hưu của người lao động", "relevant": {"ver:10-2012-qh13:2013-05-01#dieu-187": 2}}
+{"id": "historical-03", "category": "historical", "as_of": "2020-01-01", "query": "Điều kiện hưởng lương hưu", "relevant": {"ver:58-2014-qh13:2016-01-01#dieu-54": 2, "ver:58-2014-qh13:2016-01-01#dieu-73": 1, "ver:58-2014-qh13:2016-01-01#dieu-55": 1}}
+{"id": "historical-04", "category": "historical", "as_of": "2020-01-01", "query": "Trợ cấp mai táng", "relevant": {"ver:58-2014-qh13:2016-01-01#dieu-66": 2, "ver:58-2014-qh13:2016-01-01#dieu-80": 2}}
+{"id": "citation-01", "category": "exact_citation", "query": "Điều 113 Bộ luật Lao động", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-113": 2}}
+{"id": "citation-02", "category": "exact_citation", "query": "khoản 1 Điều 35 Bộ luật Lao động 2019 quy định gì", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-35": 2}}
+{"id": "citation-03", "category": "exact_citation", "query": "Điều 64 Luật Bảo hiểm xã hội 2024", "relevant": {"ver:41-2024-qh15:2025-07-01#dieu-64": 2}}
+{"id": "citation-04", "category": "exact_citation", "query": "Điều 7 Nghị định 145/2020/NĐ-CP", "relevant": {"ver:145-2020-nd-cp:2021-02-01#dieu-7": 2}}
+{"id": "noaccent-01", "category": "no_diacritics", "query": "thoi gian thu viec toi da bao lau", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-25": 2}}
+{"id": "noaccent-02", "category": "no_diacritics", "query": "nghi hang nam bao nhieu ngay", "relevant": {"ver:45-2019-qh14:2021-01-01#dieu-113": 2, "ver:45-2019-qh14:2021-01-01#dieu-114": 1}}

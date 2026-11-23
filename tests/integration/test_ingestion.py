@@ -53,7 +53,7 @@ Luật này đã được Quốc hội thông qua ngày 20 tháng 11 năm 2020.
 TODAY = dt.date(2026, 11, 23)
 
 
-def _raw(text: str, *, hints: dict[str, str] | None = None) -> RawInput:
+def raw_input(text: str, *, hints: dict[str, str] | None = None) -> RawInput:
     part = RawPart(text.encode(), MediaType.TEXT, "law.txt")
     return RawInput(MANUAL_SOURCE_ID, [part], hints=hints or {})
 
@@ -71,7 +71,7 @@ def _version(session: Session, version_id: str) -> m.LegalVersion:
 
 def test_ingest_creates_document_version_and_provisions(db_session: Session, tmp_path: Path) -> None:
     service = _service(db_session, tmp_path)
-    result = service.ingest(_raw(OLD_LAW), actor="test")
+    result = service.ingest(raw_input(OLD_LAW), actor="test")
     db_session.commit()
 
     assert result.outcome is IngestOutcome.CREATED
@@ -93,11 +93,11 @@ def test_ingest_creates_document_version_and_provisions(db_session: Session, tmp
 
 def test_reingesting_identical_content_is_a_no_op(db_session: Session, tmp_path: Path) -> None:
     service = _service(db_session, tmp_path)
-    service.ingest(_raw(OLD_LAW), actor="test")
+    service.ingest(raw_input(OLD_LAW), actor="test")
     db_session.commit()
     before = db_session.scalar(sa.select(sa.func.count()).select_from(m.LegalProvision))
 
-    again = service.ingest(_raw(OLD_LAW.replace("\n", "\r\n")), actor="test")  # line endings don't matter
+    again = service.ingest(raw_input(OLD_LAW.replace("\n", "\r\n")), actor="test")  # line endings don't matter
     db_session.commit()
     assert again.outcome is IngestOutcome.UNCHANGED
     assert db_session.scalar(sa.select(sa.func.count()).select_from(m.LegalProvision)) == before
@@ -105,10 +105,10 @@ def test_reingesting_identical_content_is_a_no_op(db_session: Session, tmp_path:
 
 def test_changed_text_under_known_number_is_a_conflict_not_an_overwrite(db_session: Session, tmp_path: Path) -> None:
     service = _service(db_session, tmp_path)
-    service.ingest(_raw(OLD_LAW), actor="test")
+    service.ingest(raw_input(OLD_LAW), actor="test")
     db_session.commit()
 
-    changed = service.ingest(_raw(OLD_LAW.replace("12 ngày", "13 ngày")), actor="test")
+    changed = service.ingest(raw_input(OLD_LAW.replace("12 ngày", "13 ngày")), actor="test")
     db_session.commit()
     assert changed.outcome is IngestOutcome.CONFLICT
     provision = db_session.get(m.LegalProvision, "ver:1-2010-qh12:2011-01-01#dieu-1")
@@ -120,7 +120,7 @@ def test_replacement_closes_the_old_version_in_either_order(db_session: Session,
     service = _service(db_session, tmp_path)
     texts = [OLD_LAW, NEW_LAW] if order == "old_first" else [NEW_LAW, OLD_LAW]
     for text in texts:
-        service.ingest(_raw(text), actor="test")
+        service.ingest(raw_input(text), actor="test")
         db_session.commit()
 
     old = _version(db_session, "ver:1-2010-qh12:2011-01-01")
@@ -141,8 +141,8 @@ def test_replacement_closes_the_old_version_in_either_order(db_session: Session,
 
 def test_citations_resolve_against_known_documents(db_session: Session, tmp_path: Path) -> None:
     service = _service(db_session, tmp_path)
-    service.ingest(_raw(OLD_LAW), actor="test")
-    result = service.ingest(_raw(NEW_LAW), actor="test")
+    service.ingest(raw_input(OLD_LAW), actor="test")
+    result = service.ingest(raw_input(NEW_LAW), actor="test")
     db_session.commit()
     citations = db_session.scalars(sa.select(m.Citation).order_by(m.Citation.from_provision_id)).all()
     assert [(c.from_provision_id.split("#")[1], c.target_document_id, c.status.value) for c in citations] == [
@@ -155,7 +155,7 @@ def test_citations_resolve_against_known_documents(db_session: Session, tmp_path
 def test_missing_effective_date_is_flagged_without_guessing(db_session: Session, tmp_path: Path) -> None:
     service = _service(db_session, tmp_path)
     text = OLD_LAW.replace("Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2011.", "Chính phủ hướng dẫn.")
-    result = service.ingest(_raw(text), actor="test")
+    result = service.ingest(raw_input(text), actor="test")
     db_session.commit()
     assert result.outcome is IngestOutcome.NEEDS_REVIEW
     assert result.version_id is None
@@ -169,7 +169,7 @@ def test_missing_effective_date_is_flagged_without_guessing(db_session: Session,
 def test_source_hint_conflicts_are_recorded_and_text_wins(db_session: Session, tmp_path: Path) -> None:
     service = _service(db_session, tmp_path)
     hints = {"document_type": "Nghị quyết", "effective_date": "20/06/2010", "document_number": "1/2010/QH12"}
-    result = service.ingest(_raw(OLD_LAW, hints=hints), actor="test")
+    result = service.ingest(raw_input(OLD_LAW, hints=hints), actor="test")
     db_session.commit()
     document = db_session.get(m.LegalDocument, result.document_id)
     assert document is not None
@@ -183,7 +183,7 @@ def test_source_hint_conflicts_are_recorded_and_text_wins(db_session: Session, t
 
 def test_unidentified_document_is_kept_for_review(db_session: Session, tmp_path: Path) -> None:
     service = _service(db_session, tmp_path)
-    result = service.ingest(_raw("Một văn bản không có số hiệu.\nĐiều 1. Nội dung\nVăn bản."), actor="test")
+    result = service.ingest(raw_input("Một văn bản không có số hiệu.\nĐiều 1. Nội dung\nVăn bản."), actor="test")
     db_session.commit()
     assert result.outcome is IngestOutcome.NEEDS_REVIEW
     assert result.document_id is not None and ":unidentified:" in result.document_id
@@ -193,15 +193,15 @@ def test_unidentified_document_is_kept_for_review(db_session: Session, tmp_path:
 
 def test_conflicting_closure_dates_are_flagged_not_overwritten(db_session: Session, tmp_path: Path) -> None:
     service = _service(db_session, tmp_path)
-    service.ingest(_raw(OLD_LAW), actor="test")
-    service.ingest(_raw(NEW_LAW), actor="test")  # closes the old version on 2021-01-01
+    service.ingest(raw_input(OLD_LAW), actor="test")
+    service.ingest(raw_input(NEW_LAW), actor="test")  # closes the old version on 2021-01-01
     # A third (synthetic) document claims the old law ended earlier, in 2019.
     other = (
         NEW_LAW.replace("2/2020/QH14", "3/2018/QH14")
         .replace("LUẬT\nTHỬ NGHIỆM", "LUẬT\nKHÁC")
         .replace("01 tháng 01 năm 2021", "01 tháng 01 năm 2019")
     )
-    service.ingest(_raw(other), actor="test")
+    service.ingest(raw_input(other), actor="test")
     db_session.commit()
 
     old = _version(db_session, "ver:1-2010-qh12:2011-01-01")

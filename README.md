@@ -2,7 +2,7 @@
 
 Vietnamese legal research agent with temporal, version-aware retrieval: it answers questions with citations to the exact Điều / Khoản / Điểm, resolves which version of a law applied on a given date, and keeps its index current through an auditable, incremental update pipeline.
 
-> Status: **M2 (legal data pipeline)**. Official-gazette ingestion, structural parsing and temporal versions work on a five-document seed corpus. Retrieval, the agent and the update workflow land in later milestones. See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
+> Status: **M3 (retrieval)**. Official-gazette ingestion, temporal versions, and hybrid as-of-date search with citation resolution work on a five-document seed corpus. The agent and the update workflow land in later milestones. See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
 >
 > Not legal advice. The system shows its evidence and its uncertainty; consult a qualified lawyer for consequential decisions.
 
@@ -10,6 +10,7 @@ Vietnamese legal research agent with temporal, version-aware retrieval: it answe
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Legal data pipeline](docs/INGESTION.md): rules, source-data findings, seed corpus
+- [Retrieval](docs/RETRIEVAL.md) and its [baseline metrics](docs/eval/M3_retrieval_baseline.md)
 - [Project plan](docs/PROJECT_PLAN.md)
 - [M0 repository audit](docs/M0_REPOSITORY_AUDIT.md)
 
@@ -38,6 +39,18 @@ uv run pyright
 uv run pytest                       # unit tests; integration tests skip without the stack
 uv run pytest -m integration        # needs `docker compose up -d postgres qdrant`
 ```
+
+## Search
+
+```bash
+uv sync --extra embed                 # embedding model runtime (CPU torch)
+uv run vietlaw index build            # first build ~20 min on CPU; later builds reuse embeddings
+uv run vietlaw index release <index-id>
+uv run vietlaw search "Người lao động làm việc đủ 12 tháng được nghỉ hằng năm bao nhiêu ngày?"
+uv run vietlaw search "Tuổi nghỉ hưu" --as-of 2015-01-01
+```
+
+Without the `embed` extra (for example in the Docker image), search runs lexical-only and says so in `degraded`.
 
 ## Load the seed corpus
 

@@ -24,7 +24,8 @@ dependencies = [
 
 [project.optional-dependencies]
 # Embedding inference (M3). Kept optional so the API image and CI stay light.
-embed = ["sentence-transformers>=5.1", "torch>=2.5"]
+# EmbeddingGemma 2 is multimodal: loading it builds image and video processors, hence Pillow + torchvision.
+embed = ["pillow>=11", "sentence-transformers>=6.1", "torch>=2.5", "torchvision>=0.20"]
 # Research agent (M4).
 agent = ["pydantic-ai-slim[anthropic,openai]>=1.0"]
 
@@ -75,3 +76,4 @@ testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 markers = ["integration: needs the docker compose stack (Postgres, Qdrant)"]
+filterwarnings = ["ignore:Payload indexes have no effect in the local Qdrant:UserWarning"]

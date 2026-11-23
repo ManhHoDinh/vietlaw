@@ -5,6 +5,7 @@ from __future__ import annotations
 from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -55,6 +56,14 @@ class Settings(BaseSettings):
     embedding_document_prompt_name: str = "document"
     embedding_device: str = "cpu"
     embedding_batch_size: int = Field(default=16, ge=1, le=1024)
+    # The checkpoint loads in bfloat16, which is slow on many CPUs; float32 is the safe CPU default.
+    embedding_dtype: Literal["float32", "bfloat16", "float16"] = "float32"
+    embedding_max_seq_length: int = Field(default=1024, ge=32, le=8192)
+
+    # Retrieval (FR-10). Production reads the collection behind this alias; staged builds get their own.
+    qdrant_production_alias: str = "vietlaw_chunks_prod"
+    rrf_k: int = Field(default=60, ge=1)
+    retrieval_candidates: int = Field(default=100, ge=10, le=1000)
 
     # Research agent (§10.1). Model strings use PydanticAI's "<provider>:<model>" form.
     llm_model: str = "anthropic:claude-sonnet-5-5"

@@ -46,3 +46,11 @@ def slugify(text: str) -> str:
     """ASCII slug: '45/2019/QH14' -> '45-2019-qh14', 'Chương IV' -> 'chuong-iv'."""
     ascii_text = strip_accents(text).lower()
     return re.sub(r"[^a-z0-9]+", "-", ascii_text).strip("-")
+
+
+_WORD = re.compile(r"\w+")
+
+
+def word_tokens(text: str) -> list[str]:
+    """Lower-cased word tokens; the single tokenizer shared by BM25 scoring and stored chunk lengths."""
+    return _WORD.findall(text.lower())

@@ -13,6 +13,7 @@ import uuid
 from typing import Any
 
 import sqlalchemy as sa
+from sqlalchemy.dialects import postgresql
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from vietlaw.db.base import ID, Base, TimestampMixin, str_enum
@@ -271,7 +272,10 @@ class LegalChunk(TimestampMixin, Base):
     """A retrieval unit derived deterministically from a provision under one chunking configuration."""
 
     __tablename__ = "legal_chunks"
-    __table_args__ = (sa.UniqueConstraint("provision_id", "chunking_version", "chunk_index"),)
+    __table_args__ = (
+        sa.UniqueConstraint("provision_id", "chunking_version", "chunk_index"),
+        sa.Index("ix_legal_chunks_search_vector", "search_vector", postgresql_using="gin"),
+    )
 
     id: Mapped[str] = mapped_column(ID, primary_key=True)
     provision_id: Mapped[str] = mapped_column(sa.ForeignKey("legal_provisions.id"), index=True)
@@ -284,6 +288,28 @@ class LegalChunk(TimestampMixin, Base):
     char_start: Mapped[int | None]
     char_end: Mapped[int | None]
     token_count: Mapped[int | None]
+    # Paths of the provisions whose text this chunk contains, e.g. ["dieu-113/khoan-1", "dieu-113/khoan-2"].
+    provision_paths: Mapped[list[str]] = mapped_column(server_default=sa.text("'[]'::jsonb"))
+    # Accent-stripped, lower-cased embedding_text, so "nghi phep" finds "nghỉ phép".
+    search_ascii: Mapped[str] = mapped_column(sa.Text, server_default="")
+    # Lexical index over both forms (FR-9). 'simple' config: no stemming or stopwords, which Vietnamese lacks.
+    search_vector: Mapped[str] = mapped_column(
+        postgresql.TSVECTOR,
+        sa.Computed("to_tsvector('simple'::regconfig, embedding_text || ' ' || search_ascii)", persisted=True),
+    )
+
+
+class EmbeddingCache(Base):
+    """Embeddings keyed by exact input, model, and prompt: unchanged text is never re-encoded (FR-20)."""
+
+    __tablename__ = "embedding_cache"
+
+    content_hash: Mapped[str] = mapped_column(HASH, primary_key=True)
+    embedding_model_version: Mapped[str] = mapped_column(sa.String(255), primary_key=True)
+    prompt_name: Mapped[str] = mapped_column(sa.String(64), primary_key=True)
+    dimension: Mapped[int]
+    vector: Mapped[list[float]] = mapped_column(postgresql.ARRAY(sa.REAL))
+    created_at: Mapped[dt.datetime] = mapped_column(server_default=sa.func.now())
 
 
 class IndexVersion(TimestampMixin, Base):

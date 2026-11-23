@@ -3,17 +3,28 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import io
 import json
 import sys
+from dataclasses import asdict
 from pathlib import Path
+from typing import Any
 
-from vietlaw.config import get_settings
+import sqlalchemy as sa
+
+from vietlaw.config import Settings, get_settings
+from vietlaw.db import models as m
 from vietlaw.db.session import session_scope
+from vietlaw.eval.retrieval import load_queries, run_mode, summarize
 from vietlaw.ingest.extract import media_type_for
 from vietlaw.ingest.raw_store import RawStore
 from vietlaw.ingest.service import IngestionService, IngestResult, RawInput, RawPart
 from vietlaw.logs import configure_logging
+from vietlaw.retrieval.embedding import Embedder
+from vietlaw.retrieval.index import build_index, release_index, released_index
+from vietlaw.retrieval.runtime import get_embedder, get_qdrant
+from vietlaw.retrieval.search import Retriever, SearchMode, SearchRequest
 from vietlaw.sources import congbao
 from vietlaw.sources.registry import MANUAL_SOURCE_ID, ensure_default_sources
 
@@ -86,7 +97,37 @@ def main(argv: list[str] | None = None) -> int:
     seed = commands.add_parser("seed", help="ingest the seed corpus")
     seed.add_argument("--file", type=Path, default=Path("data/seed/congbao_seed.json"))
 
+    index = commands.add_parser("index", help="build, release, or list retrieval indexes")
+    index_actions = index.add_subparsers(dest="action", required=True)
+    index_actions.add_parser("build", help="build a new staged index from every stored version")
+    release = index_actions.add_parser("release", help="point the production alias at an index")
+    release.add_argument("index_version_id")
+    index_actions.add_parser("list")
+
+    search = commands.add_parser("search", help="search the released (or given) index")
+    search.add_argument("query")
+    search.add_argument("--as-of", type=dt.date.fromisoformat, default=None)
+    search.add_argument("--history", action="store_true", help="search every version")
+    search.add_argument("--mode", choices=[m.value for m in SearchMode], default=SearchMode.HYBRID.value)
+    search.add_argument("--top-k", type=int, default=5)
+    search.add_argument("--index", default=None)
+
+    evaluate = commands.add_parser("eval", help="run evaluations")
+    evaluate.add_argument("kind", choices=["retrieval"])
+    evaluate.add_argument("--queries", type=Path, default=Path("eval/retrieval_smoke_v0.jsonl"))
+    evaluate.add_argument("--index", default=None)
+    evaluate.add_argument("--out", type=Path, default=Path("eval/results"))
+    evaluate.add_argument(
+        "--min-hit-at-5", type=float, default=None, help="exit non-zero if hybrid+citations hit@5 is below this"
+    )
+
     args = parser.parse_args(argv)
+    if args.command == "index":
+        return _index_command(args, settings)
+    if args.command == "search":
+        return _search_command(args, settings)
+    if args.command == "eval":
+        return _eval_command(args, settings)
     if args.command == "sources":
         with session_scope() as session:
             print("registered:", ensure_default_sources(session) or "nothing new")
@@ -111,6 +152,94 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if failures else 0
     parser.error("unknown command")
     return 2
+
+
+def _require_embedder(settings: Settings) -> Embedder:
+    embedder = get_embedder(settings)
+    if embedder is None:
+        raise SystemExit("the embedding model needs the 'embed' extra: uv sync --extra embed")
+    return embedder
+
+
+def _index_command(args: argparse.Namespace, settings: Settings) -> int:
+    client = get_qdrant(settings)
+    if args.action == "build":
+        embedder = _require_embedder(settings)
+        with session_scope() as session:
+            parent = released_index(session)
+            report = build_index(session, client, embedder, settings, actor=CLI_ACTOR,
+                                 parent_index_version_id=parent.id if parent else None)  # fmt: skip
+        print(json.dumps(asdict(report), indent=2))
+        return 0
+    if args.action == "release":
+        with session_scope() as session:
+            index = release_index(session, client, settings, args.index_version_id, actor=CLI_ACTOR)
+            print(f"released {index.id} -> alias {settings.qdrant_production_alias}")
+        return 0
+    with session_scope() as session:
+        for row in session.scalars(sa.select(m.IndexVersion).order_by(m.IndexVersion.created_at)).all():
+            print(row.id, row.status.value, row.embedding_model_version, json.dumps(row.build_stats))
+    return 0
+
+
+def _search_command(args: argparse.Namespace, settings: Settings) -> int:
+    with session_scope() as session:
+        retriever = Retriever(session, qdrant=get_qdrant(settings), embedder=get_embedder(settings),
+                              rrf_k=settings.rrf_k, candidates=settings.retrieval_candidates)  # fmt: skip
+        response = retriever.search(
+            SearchRequest(args.query, as_of=args.as_of, include_history=args.history, top_k=args.top_k,
+                          mode=SearchMode(args.mode), index_version_id=args.index)
+        )  # fmt: skip
+    print(f"index {response.index_version_id} | as of {response.as_of or 'any date'} | {response.mode.value}")
+    for note in response.degraded:
+        print(f"  ! {note}")
+    for citation in response.citations:
+        print(f"  citation {citation.raw!r}: {citation.status.value} {[c.label for c in citation.candidates]}")
+    for hit in response.hits:
+        validity = f"{hit.valid_from} → {hit.valid_to or 'nay'}"
+        print(f"{hit.rank:>2}. {hit.label}  [{validity}]  {sorted(hit.sources)}")
+        print("    " + hit.text.replace("\n", " ")[:220])
+    return 0
+
+
+def _eval_command(args: argparse.Namespace, settings: Settings) -> int:
+    queries = load_queries(args.queries)
+    runs = [
+        ("lexical", SearchMode.LEXICAL, False),
+        ("vector", SearchMode.VECTOR, False),
+        ("hybrid", SearchMode.HYBRID, False),
+        ("hybrid+citations", SearchMode.HYBRID, True),
+    ]
+    summaries: list[dict[str, Any]] = []
+    with session_scope() as session:
+        retriever = Retriever(session, qdrant=get_qdrant(settings), embedder=get_embedder(settings),
+                              rrf_k=settings.rrf_k, candidates=settings.retrieval_candidates)  # fmt: skip
+        index = retriever.resolve_index(args.index)
+        retriever.search(SearchRequest("khởi động", top_k=1, index_version_id=index.id))  # warm-up: model load
+        for name, mode, citations in runs:
+            result = run_mode(retriever, queries, name=name, mode=mode, use_citations=citations,
+                              index_version_id=index.id)  # fmt: skip
+            summaries.append(summarize(result, queries))
+        meta = {"index_version_id": index.id, "embedding_model_version": index.embedding_model_version,
+                "chunking_version": index.chunking_version, "queries": str(args.queries), "query_count": len(queries),
+                "evaluated_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds")}  # fmt: skip
+    args.out.mkdir(parents=True, exist_ok=True)
+    out = args.out / f"retrieval_{index.id}.json"
+    out.write_text(json.dumps({"meta": meta, "runs": summaries}, ensure_ascii=False, indent=2), encoding="utf-8")
+    keys = ["hit@1", "hit@5", "recall@10", "mrr@10", "ndcg@10", "version@1"]
+    print(f"{'mode':<18}" + "".join(f"{k:>11}" for k in keys) + f"{'p95 ms':>9}")
+    for summary in summaries:
+        overall = summary["overall"]
+        latency = summary["latency_ms"]
+        print(f"{summary['mode']!s:<18}" + "".join(f"{overall[k]:>11.3f}" for k in keys) + f"{latency['p95']:>9.0f}")
+    print(f"written {out}")
+    if args.min_hit_at_5 is not None:
+        gated = next(s for s in summaries if s["mode"] == "hybrid+citations")["overall"]["hit@5"]
+        if gated < args.min_hit_at_5:
+            print(f"FAIL: hybrid+citations hit@5 {gated:.3f} < {args.min_hit_at_5:.3f}")
+            return 1
+        print(f"PASS: hybrid+citations hit@5 {gated:.3f} >= {args.min_hit_at_5:.3f}")
+    return 0
 
 
 if __name__ == "__main__":
