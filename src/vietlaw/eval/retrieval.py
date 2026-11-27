@@ -36,8 +36,11 @@ def load_queries(path: Path) -> list[EvalQuery]:
         if not line.strip():
             continue
         row = json.loads(line)
+        relevant = dict(row.get("relevant") or {})
+        if not relevant:
+            continue
         as_of = dt.date.fromisoformat(row["as_of"]) if row.get("as_of") else None
-        queries.append(EvalQuery(row["id"], row["category"], row["query"], dict(row["relevant"]), as_of))
+        queries.append(EvalQuery(row["id"], row["category"], row["query"], relevant, as_of))
     return queries
 
 

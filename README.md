@@ -2,7 +2,7 @@
 
 Vietnamese legal research agent with temporal, version-aware retrieval: it answers questions with citations to the exact Điều / Khoản / Điểm, resolves which version of a law applied on a given date, and keeps its index current through an auditable, incremental update pipeline.
 
-> Status: **M6 (legal update pipeline)**. Official-gazette ingestion, temporal versions, hybrid as-of-date search, a research agent whose citations are verified before they are returned, old/new provision comparison, and an auditable update pipeline (monitor, propose in savepoint, release gates, approve/rollback) work on a five-document seed corpus and synthetic update tests. Full evaluation (M7) and the web UI (M8) land in later milestones. See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
+> Status: **M8 (MVP complete)**. Official-gazette ingestion, temporal versions, hybrid as-of-date search, a research agent whose citations are verified before they are returned, old/new provision comparison, an auditable update pipeline, 12-category benchmarks, and a 10-page Next.js UI are implemented. See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
 >
 > Not legal advice. The system shows its evidence and its uncertainty; consult a qualified lawyer for consequential decisions.
 
@@ -14,6 +14,7 @@ Vietnamese legal research agent with temporal, version-aware retrieval: it answe
 - [Research agent](docs/AGENT.md): tools, limits, citation verifier, traces
 - [Version resolution and comparison](docs/COMPARISON.md): resolver evidence, provision alignment, diff, measurements
 - [Legal update pipeline](docs/UPDATE.md): source monitor, update proposals, release gates, approval & rollback
+- [Evaluation report (M7)](docs/eval/M7_evaluation_report.md): 12-category dev/test benchmarks and ablations
 - [Project plan](docs/PROJECT_PLAN.md)
 - [M0 repository audit](docs/M0_REPOSITORY_AUDIT.md)
 
@@ -95,6 +96,16 @@ VIETLAW_EMBEDDING_MODEL_PATH=/path/to/checkpoint
 ```
 
 VietLaw loads the model read-only and uses the checkpoint's own `query` / `document` prompts.
+
+## Web UI (Next.js)
+
+```bash
+cd web
+npm install
+npm run dev                         # http://localhost:3000 (expects API at http://localhost:8000)
+```
+
+Pages: Chat (`/`), Search (`/search`), Documents (`/documents`), Provision Detail (`/provisions/[id]`), Version Compare (`/compare`), Sources (`/sources`), Updates (`/updates`), Proposal Detail (`/updates/[id]`), Agent Traces (`/runs`), and Evaluation Dashboard (`/eval`).
 
 ## License
 

@@ -1,0 +1,42 @@
+{
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "pass_rate": 1.0
+  },
+  "cases": [
+    {
+      "name": "new_document_propose_and_approve",
+      "passed": true,
+      "detail": "change_kind=new_document, embedded_chunks=1990"
+    },
+    {
+      "name": "duplicate_detection_zero_reembed",
+      "passed": true,
+      "detail": "status=skipped_duplicate, new_embeddings=0"
+    },
+    {
+      "name": "metadata_only_zero_reembed",
+      "passed": true,
+      "detail": "change_kind=metadata_only, new_embeddings=0"
+    },
+    {
+      "name": "changed_provision_detection",
+      "passed": true,
+      "detail": "changed=['dieu-2', 'dieu-2/khoan-2']"
+    },
+    {
+      "name": "incremental_index_and_version_resolution",
+      "passed": true,
+      "detail": "added_v2_embeddings=3, 2022=in_force, 2026=in_force"
+    },
+    {
+      "name": "rollback_restores_state",
+      "passed": true,
+      "detail": "v2_status=draft"
+    }
+  ],
+  "meta": {
+    "evaluated_at": "20261127T034134"
+  }
+}

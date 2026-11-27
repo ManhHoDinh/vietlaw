@@ -1,0 +1,350 @@
+{
+  "total": 30,
+  "correct": 30,
+  "by_category": {
+    "changed_heading": {
+      "correct": 11,
+      "total": 11
+    },
+    "no_counterpart": {
+      "correct": 4,
+      "total": 4
+    },
+    "same_heading": {
+      "correct": 15,
+      "total": 15
+    }
+  },
+  "wrong_flagged": 0,
+  "wrong_silent": 0,
+  "version_pairs": [
+    {
+      "old_version": "ver:10-2012-qh13:2013-05-01",
+      "new_version": "ver:45-2019-qh14:2021-01-01",
+      "counts": {
+        "identical": 4,
+        "modified": 201,
+        "added": 15,
+        "removed": 37,
+        "needs_review": 21
+      }
+    },
+    {
+      "old_version": "ver:58-2014-qh13:2016-01-01",
+      "new_version": "ver:41-2024-qh15:2025-07-01",
+      "counts": {
+        "identical": 0,
+        "modified": 110,
+        "added": 31,
+        "removed": 15,
+        "needs_review": 24
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "blld-3",
+      "category": "same_heading",
+      "old": "dieu-3",
+      "expected": "dieu-3",
+      "predicted": "dieu-3",
+      "correct": true,
+      "score": 0.8078,
+      "needs_review": false
+    },
+    {
+      "id": "blld-15",
+      "category": "same_heading",
+      "old": "dieu-15",
+      "expected": "dieu-13",
+      "predicted": "dieu-13",
+      "correct": true,
+      "score": 0.8754,
+      "needs_review": false
+    },
+    {
+      "id": "blld-22",
+      "category": "same_heading",
+      "old": "dieu-22",
+      "expected": "dieu-20",
+      "predicted": "dieu-20",
+      "correct": true,
+      "score": 0.9283,
+      "needs_review": false
+    },
+    {
+      "id": "blld-26",
+      "category": "same_heading",
+      "old": "dieu-26",
+      "expected": "dieu-24",
+      "predicted": "dieu-24",
+      "correct": true,
+      "score": 0.8685,
+      "needs_review": false
+    },
+    {
+      "id": "blld-37",
+      "category": "same_heading",
+      "old": "dieu-37",
+      "expected": "dieu-35",
+      "predicted": "dieu-35",
+      "correct": true,
+      "score": 0.8784,
+      "needs_review": false
+    },
+    {
+      "id": "blld-38",
+      "category": "same_heading",
+      "old": "dieu-38",
+      "expected": "dieu-36",
+      "predicted": "dieu-36",
+      "correct": true,
+      "score": 0.9305,
+      "needs_review": false
+    },
+    {
+      "id": "blld-48",
+      "category": "same_heading",
+      "old": "dieu-48",
+      "expected": "dieu-46",
+      "predicted": "dieu-46",
+      "correct": true,
+      "score": 0.9585,
+      "needs_review": false
+    },
+    {
+      "id": "blld-90",
+      "category": "same_heading",
+      "old": "dieu-90",
+      "expected": "dieu-90",
+      "predicted": "dieu-90",
+      "correct": true,
+      "score": 0.945,
+      "needs_review": false
+    },
+    {
+      "id": "blld-104",
+      "category": "same_heading",
+      "old": "dieu-104",
+      "expected": "dieu-105",
+      "predicted": "dieu-105",
+      "correct": true,
+      "score": 0.9299,
+      "needs_review": false
+    },
+    {
+      "id": "blld-106",
+      "category": "same_heading",
+      "old": "dieu-106",
+      "expected": "dieu-107",
+      "predicted": "dieu-107",
+      "correct": true,
+      "score": 0.8516,
+      "needs_review": false
+    },
+    {
+      "id": "blld-111",
+      "category": "same_heading",
+      "old": "dieu-111",
+      "expected": "dieu-113",
+      "predicted": "dieu-113",
+      "correct": true,
+      "score": 0.8954,
+      "needs_review": false
+    },
+    {
+      "id": "blld-112",
+      "category": "same_heading",
+      "old": "dieu-112",
+      "expected": "dieu-114",
+      "predicted": "dieu-114",
+      "correct": true,
+      "score": 0.9348,
+      "needs_review": false
+    },
+    {
+      "id": "blld-115",
+      "category": "same_heading",
+      "old": "dieu-115",
+      "expected": "dieu-112",
+      "predicted": "dieu-112",
+      "correct": true,
+      "score": 0.9815,
+      "needs_review": false
+    },
+    {
+      "id": "blld-126",
+      "category": "same_heading",
+      "old": "dieu-126",
+      "expected": "dieu-125",
+      "predicted": "dieu-125",
+      "correct": true,
+      "score": 0.9504,
+      "needs_review": false
+    },
+    {
+      "id": "blld-187",
+      "category": "same_heading",
+      "old": "dieu-187",
+      "expected": "dieu-169",
+      "predicted": "dieu-169",
+      "correct": true,
+      "score": 0.859,
+      "needs_review": false
+    },
+    {
+      "id": "blld-19",
+      "category": "changed_heading",
+      "old": "dieu-19",
+      "expected": "dieu-16",
+      "predicted": "dieu-16",
+      "correct": true,
+      "score": 0.9477,
+      "needs_review": false
+    },
+    {
+      "id": "blld-20",
+      "category": "changed_heading",
+      "old": "dieu-20",
+      "expected": "dieu-17",
+      "predicted": "dieu-17",
+      "correct": true,
+      "score": 0.9317,
+      "needs_review": false
+    },
+    {
+      "id": "blld-28",
+      "category": "changed_heading",
+      "old": "dieu-28",
+      "expected": "dieu-26",
+      "predicted": "dieu-26",
+      "correct": true,
+      "score": 0.8765,
+      "needs_review": false
+    },
+    {
+      "id": "blld-31",
+      "category": "changed_heading",
+      "old": "dieu-31",
+      "expected": "dieu-29",
+      "predicted": "dieu-29",
+      "correct": true,
+      "score": 0.8902,
+      "needs_review": false
+    },
+    {
+      "id": "blld-34",
+      "category": "changed_heading",
+      "old": "dieu-34",
+      "expected": "dieu-32",
+      "predicted": "dieu-32",
+      "correct": true,
+      "score": 0.8932,
+      "needs_review": false
+    },
+    {
+      "id": "blld-103",
+      "category": "changed_heading",
+      "old": "dieu-103",
+      "expected": "dieu-104",
+      "predicted": "dieu-104",
+      "correct": true,
+      "score": 0.7815,
+      "needs_review": false
+    },
+    {
+      "id": "blld-110",
+      "category": "changed_heading",
+      "old": "dieu-110",
+      "expected": "dieu-111",
+      "predicted": "dieu-111",
+      "correct": true,
+      "score": 0.9476,
+      "needs_review": false
+    },
+    {
+      "id": "blld-160",
+      "category": "changed_heading",
+      "old": "dieu-160",
+      "expected": "dieu-142",
+      "predicted": "dieu-142",
+      "correct": true,
+      "score": 0.4256,
+      "needs_review": true
+    },
+    {
+      "id": "blld-186",
+      "category": "changed_heading",
+      "old": "dieu-186",
+      "expected": "dieu-168",
+      "predicted": "dieu-168",
+      "correct": true,
+      "score": 0.9213,
+      "needs_review": false
+    },
+    {
+      "id": "blld-240",
+      "category": "changed_heading",
+      "old": "dieu-240",
+      "expected": "dieu-220",
+      "predicted": "dieu-220",
+      "correct": true,
+      "score": 0.6288,
+      "needs_review": false
+    },
+    {
+      "id": "blld-113",
+      "category": "no_counterpart",
+      "old": "dieu-113",
+      "expected": null,
+      "predicted": null,
+      "correct": true,
+      "score": null,
+      "needs_review": false
+    },
+    {
+      "id": "blld-114",
+      "category": "no_counterpart",
+      "old": "dieu-114",
+      "expected": null,
+      "predicted": null,
+      "correct": true,
+      "score": null,
+      "needs_review": false
+    },
+    {
+      "id": "blld-142",
+      "category": "no_counterpart",
+      "old": "dieu-142",
+      "expected": null,
+      "predicted": null,
+      "correct": true,
+      "score": null,
+      "needs_review": false
+    },
+    {
+      "id": "blld-242",
+      "category": "no_counterpart",
+      "old": "dieu-242",
+      "expected": null,
+      "predicted": null,
+      "correct": true,
+      "score": null,
+      "needs_review": false
+    },
+    {
+      "id": "bhxh-54",
+      "category": "changed_heading",
+      "old": "dieu-54",
+      "expected": "dieu-64",
+      "predicted": "dieu-64",
+      "correct": true,
+      "score": 0.7108,
+      "needs_review": false
+    }
+  ],
+  "meta": {
+    "gold": "eval\\alignment_gold_v0.jsonl",
+    "evaluated_at": "20261127T034138"
+  }
+}

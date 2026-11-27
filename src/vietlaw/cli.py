@@ -24,6 +24,7 @@ from vietlaw.db.session import session_scope
 from vietlaw.eval.agent import load_cases, run_cases
 from vietlaw.eval.alignment import evaluate, load_gold
 from vietlaw.eval.retrieval import load_queries, run_mode, summarize
+from vietlaw.eval.update import run_update_benchmark
 from vietlaw.ingest.extract import media_type_for
 from vietlaw.ingest.raw_store import RawStore
 from vietlaw.ingest.service import IngestionService, IngestResult, RawInput, RawPart
@@ -147,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
         decision.add_argument("--note", default=None)
 
     evaluation = commands.add_parser("eval", help="run evaluations")
-    evaluation.add_argument("kind", choices=["retrieval", "agent", "alignment"])
+    evaluation.add_argument("kind", choices=["retrieval", "agent", "alignment", "update"])
     evaluation.add_argument("--queries", type=Path, default=None, help="query/case file (default per kind)")
     evaluation.add_argument("--index", default=None)
     evaluation.add_argument("--out", type=Path, default=Path("eval/results"))
@@ -478,12 +479,31 @@ def _eval_alignment(args: argparse.Namespace) -> int:
     return 0 if report["wrong_silent"] == 0 else 1
 
 
+def _eval_update(args: argparse.Namespace, settings: Settings) -> int:
+    with session_scope() as session:
+        report = run_update_benchmark(session, settings)
+    args.out.mkdir(parents=True, exist_ok=True)
+    stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%S")
+    out = args.out / f"update_{stamp}.json"
+    report["meta"] = {"evaluated_at": stamp}
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    for case in report["cases"]:
+        mark = "PASS" if case["passed"] else "FAIL"
+        print(f"  {mark} {case['name']}: {case['detail']}")
+    s = report["summary"]
+    print(f"{s['passed']}/{s['total']} passed; written {out}")
+    return 0 if s["passed"] == s["total"] else 1
+
+
 def _eval_command(args: argparse.Namespace, settings: Settings) -> int:
     if args.kind == "agent":
         return _eval_agent(args, settings)
     if args.kind == "alignment":
         return _eval_alignment(args)
-    queries = load_queries(args.queries or Path("eval/retrieval_smoke_v0.jsonl"))
+    if args.kind == "update":
+        return _eval_update(args, settings)
+    query_path = args.queries or Path("eval/retrieval_smoke_v0.jsonl")
+    queries = load_queries(query_path)
     runs = [
         ("lexical", SearchMode.LEXICAL, False),
         ("vector", SearchMode.VECTOR, False),
@@ -501,10 +521,11 @@ def _eval_command(args: argparse.Namespace, settings: Settings) -> int:
                               index_version_id=index.id)  # fmt: skip
             summaries.append(summarize(result, queries))
         meta = {"index_version_id": index.id, "embedding_model_version": index.embedding_model_version,
-                "chunking_version": index.chunking_version, "queries": str(args.queries), "query_count": len(queries),
+                "chunking_version": index.chunking_version, "queries": str(query_path), "query_count": len(queries),
                 "evaluated_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds")}  # fmt: skip
     args.out.mkdir(parents=True, exist_ok=True)
-    out = args.out / f"retrieval_{index.id}.json"
+    stem = f"{query_path.stem}_" if args.queries else ""
+    out = args.out / f"retrieval_{stem}{index.id}.json"
     out.write_text(json.dumps({"meta": meta, "runs": summaries}, ensure_ascii=False, indent=2), encoding="utf-8")
     keys = ["hit@1", "hit@5", "recall@10", "mrr@10", "ndcg@10", "version@1"]
     print(f"{'mode':<18}" + "".join(f"{k:>11}" for k in keys) + f"{'p95 ms':>9}")

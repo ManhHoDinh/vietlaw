@@ -39,8 +39,18 @@ def load_cases(path: Path) -> list[AgentCase]:
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.strip():
             row = json.loads(line)
-            row["as_of"] = dt.date.fromisoformat(row["as_of"]) if row.get("as_of") else None
-            cases.append(AgentCase(**row))
+            cases.append(
+                AgentCase(
+                    id=row["id"],
+                    use_case=row.get("use_case") or row.get("category", "unknown"),
+                    question=row.get("question") or row["query"],
+                    expect_status=list(row["expect_status"]),
+                    expect_cited=list(row.get("expect_cited") or []),
+                    expect_in_conclusion=list(row.get("expect_in_conclusion") or []),
+                    expect_not_cited_as_applicable=list(row.get("expect_not_cited_as_applicable") or []),
+                    as_of=dt.date.fromisoformat(row["as_of"]) if row.get("as_of") else None,
+                )
+            )
     return cases
 
 

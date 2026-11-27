@@ -12,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from vietlaw import __version__
 from vietlaw.api import chat, compare, documents, health, search, updates
+from vietlaw.api import eval as eval_api
 from vietlaw.config import Settings, get_settings
 from vietlaw.logs import configure_logging, get_logger
 
@@ -67,6 +68,7 @@ def create_app(
     app.include_router(search.router)
     app.include_router(chat.router)
     app.include_router(updates.router)
+    app.include_router(eval_api.router)
     return app
 
 
