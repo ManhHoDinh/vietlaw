@@ -2,7 +2,7 @@
 
 Vietnamese legal research agent with temporal, version-aware retrieval: it answers questions with citations to the exact Điều / Khoản / Điểm, resolves which version of a law applied on a given date, and keeps its index current through an auditable, incremental update pipeline.
 
-> Status: **M4 (research agent)**. Official-gazette ingestion, temporal versions, hybrid as-of-date search, and a research agent whose citations are verified before they are returned work on a five-document seed corpus. Version comparison and the update workflow land in later milestones. See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
+> Status: **M6 (legal update pipeline)**. Official-gazette ingestion, temporal versions, hybrid as-of-date search, a research agent whose citations are verified before they are returned, old/new provision comparison, and an auditable update pipeline (monitor, propose in savepoint, release gates, approve/rollback) work on a five-document seed corpus and synthetic update tests. Full evaluation (M7) and the web UI (M8) land in later milestones. See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
 >
 > Not legal advice. The system shows its evidence and its uncertainty; consult a qualified lawyer for consequential decisions.
 
@@ -12,6 +12,8 @@ Vietnamese legal research agent with temporal, version-aware retrieval: it answe
 - [Legal data pipeline](docs/INGESTION.md): rules, source-data findings, seed corpus
 - [Retrieval](docs/RETRIEVAL.md) and its [baseline metrics](docs/eval/M3_retrieval_baseline.md)
 - [Research agent](docs/AGENT.md): tools, limits, citation verifier, traces
+- [Version resolution and comparison](docs/COMPARISON.md): resolver evidence, provision alignment, diff, measurements
+- [Legal update pipeline](docs/UPDATE.md): source monitor, update proposals, release gates, approval & rollback
 - [Project plan](docs/PROJECT_PLAN.md)
 - [M0 repository audit](docs/M0_REPOSITORY_AUDIT.md)
 
@@ -62,6 +64,17 @@ uv run vietlaw ask "Người lao động làm việc đủ một năm được n
 ```
 
 HTTP: `POST /chat`, trace at `GET /runs/{run_id}`. Details in [docs/AGENT.md](docs/AGENT.md).
+
+## Compare versions
+
+```bash
+uv run vietlaw resolve 45/2019/QH14 --as-of 2020-06-01          # not yet effective; the 2012 code applied
+uv run vietlaw compare counterpart "ver:45-2019-qh14:2021-01-01#dieu-113"
+uv run vietlaw compare provisions "ver:10-2012-qh13:2013-05-01#dieu-111" "ver:45-2019-qh14:2021-01-01#dieu-113"
+uv run vietlaw eval alignment
+```
+
+HTTP: `GET /versions/resolve`, `GET /compare/counterpart`, `GET /compare/provisions`, `GET /compare/versions`. Details and measurements in [docs/COMPARISON.md](docs/COMPARISON.md).
 
 ## Load the seed corpus
 

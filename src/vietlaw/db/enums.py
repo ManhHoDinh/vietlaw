@@ -64,7 +64,7 @@ class LegalStatus(StrEnum):
 
 
 class VersionStatus(StrEnum):
-    DRAFT = "draft"  # built but not yet reviewed
+    DRAFT = "draft"  # not released (or rolled back): ignored when resolving which law applies
     ACTIVE = "active"  # usable for retrieval
     SUPERSEDED = "superseded"
     NEEDS_REVIEW = "needs_review"

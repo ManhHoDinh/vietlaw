@@ -1,4 +1,4 @@
-"""Command-line entry point: ``vietlaw sources init``, ``vietlaw ingest url|file``, ``vietlaw seed``."""
+"""Command-line entry point: sources, ingestion, index, search, ask, resolve, compare, and evaluations."""
 
 from __future__ import annotations
 
@@ -7,29 +7,38 @@ import datetime as dt
 import io
 import json
 import sys
+import uuid
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
 import sqlalchemy as sa
+from sqlalchemy.orm import Session
 
 from vietlaw.agent.official import congbao_official_search
 from vietlaw.agent.research import run_research
 from vietlaw.config import Settings, get_settings
 from vietlaw.db import models as m
+from vietlaw.db.enums import UpdateJobStatus
 from vietlaw.db.session import session_scope
 from vietlaw.eval.agent import load_cases, run_cases
+from vietlaw.eval.alignment import evaluate, load_gold
 from vietlaw.eval.retrieval import load_queries, run_mode, summarize
 from vietlaw.ingest.extract import media_type_for
 from vietlaw.ingest.raw_store import RawStore
 from vietlaw.ingest.service import IngestionService, IngestResult, RawInput, RawPart
+from vietlaw.legal import compare as comparison
+from vietlaw.legal.versions import find_work, resolve_version
 from vietlaw.logs import configure_logging
 from vietlaw.retrieval.embedding import Embedder
 from vietlaw.retrieval.index import build_index, release_index, released_index
 from vietlaw.retrieval.runtime import get_embedder, get_qdrant
 from vietlaw.retrieval.search import Retriever, SearchMode, SearchRequest
 from vietlaw.sources import congbao
+from vietlaw.sources.fetch import NoParseableFileError, fetch_congbao
 from vietlaw.sources.registry import MANUAL_SOURCE_ID, ensure_default_sources
+from vietlaw.update import monitor
+from vietlaw.update.service import UpdateError, UpdateService
 
 CLI_ACTOR = "cli"
 
@@ -39,20 +48,6 @@ def _service_run(raw: RawInput) -> IngestResult:
     with session_scope() as session:
         ensure_default_sources(session)
         return IngestionService(session, RawStore(settings.raw_store_dir)).ingest(raw, actor=CLI_ACTOR)
-
-
-def fetch_congbao(url: str, client: congbao.CongBaoClient) -> RawInput:
-    page = client.document_page(url)
-    files = page.best_files()
-    if not files:
-        raise SystemExit(f"no parseable file (DOCX/PDF) on {url}")
-    parts: list[RawPart] = []
-    for file in files:
-        if file.media_type is None:  # best_files() only returns parseable formats; be defensive anyway
-            continue
-        resource = client.download(file)
-        parts.append(RawPart(resource.content, file.media_type, file.filename, file.url))
-    return RawInput(congbao.SOURCE_ID, parts, source_url=page.url, hints=page.hints)
 
 
 def _print(result: IngestResult) -> None:
@@ -120,12 +115,43 @@ def main(argv: list[str] | None = None) -> int:
     ask.add_argument("--as-of", type=dt.date.fromisoformat, default=None)
     ask.add_argument("--json", action="store_true", help="print the full structured answer")
 
-    evaluate = commands.add_parser("eval", help="run evaluations")
-    evaluate.add_argument("kind", choices=["retrieval", "agent"])
-    evaluate.add_argument("--queries", type=Path, default=None, help="query/case file (default per kind)")
-    evaluate.add_argument("--index", default=None)
-    evaluate.add_argument("--out", type=Path, default=Path("eval/results"))
-    evaluate.add_argument(
+    resolve = commands.add_parser("resolve", help="which version of a law applied on a date, with evidence")
+    resolve.add_argument("work", help="work id, document id, or document number such as 45/2019/QH14")
+    resolve.add_argument("--as-of", type=dt.date.fromisoformat, default=None)
+
+    compare = commands.add_parser("compare", help="compare provisions or versions")
+    compare_actions = compare.add_subparsers(dest="action", required=True)
+    counterpart = compare_actions.add_parser("counterpart", help="the same provision in the previous/next version")
+    counterpart.add_argument("provision_id")
+    counterpart.add_argument("--direction", choices=["previous", "next"], default="previous")
+    provisions = compare_actions.add_parser("provisions", help="diff two provisions, clause by clause")
+    provisions.add_argument("old")
+    provisions.add_argument("new")
+    versions = compare_actions.add_parser("versions", help="pair every article of two versions")
+    versions.add_argument("old")
+    versions.add_argument("new")
+
+    update = commands.add_parser("update", help="monitor sources and review update proposals")
+    update_actions = update.add_subparsers(dest="action", required=True)
+    check = update_actions.add_parser("check", help="look for new documents on a source and propose them")
+    check.add_argument("--source", default=congbao.SOURCE_ID)
+    check.add_argument("--limit", type=int, default=None, help="new documents to fetch this pass")
+    propose = update_actions.add_parser("propose", help="propose an update from a local file or a gazette URL")
+    propose.add_argument("target", help="a file path, or a congbao.chinhphu.vn document page URL")
+    update_actions.add_parser("list", help="recent update jobs")
+    show = update_actions.add_parser("show", help="a proposal's diff, impact and gate results")
+    show.add_argument("job_id", type=uuid.UUID)
+    for name in ("approve", "reject", "rollback"):
+        decision = update_actions.add_parser(name)
+        decision.add_argument("job_id", type=uuid.UUID)
+        decision.add_argument("--note", default=None)
+
+    evaluation = commands.add_parser("eval", help="run evaluations")
+    evaluation.add_argument("kind", choices=["retrieval", "agent", "alignment"])
+    evaluation.add_argument("--queries", type=Path, default=None, help="query/case file (default per kind)")
+    evaluation.add_argument("--index", default=None)
+    evaluation.add_argument("--out", type=Path, default=Path("eval/results"))
+    evaluation.add_argument(
         "--min-hit-at-5", type=float, default=None, help="exit non-zero if hybrid+citations hit@5 is below this"
     )
 
@@ -138,13 +164,22 @@ def main(argv: list[str] | None = None) -> int:
         return _eval_command(args, settings)
     if args.command == "ask":
         return _ask_command(args, settings)
+    if args.command == "update":
+        return _update_command(args, settings)
+    if args.command == "resolve":
+        return _resolve_command(args)
+    if args.command == "compare":
+        return _compare_command(args)
     if args.command == "sources":
         with session_scope() as session:
             print("registered:", ensure_default_sources(session) or "nothing new")
         return 0
     if args.command == "ingest" and args.kind == "url":
         with congbao.CongBaoClient() as client:
-            _print(_service_run(fetch_congbao(args.url, client)))
+            try:
+                _print(_service_run(fetch_congbao(args.url, client)))
+            except NoParseableFileError as exc:
+                raise SystemExit(str(exc)) from exc
         return 0
     if args.command == "ingest" and args.kind == "file":
         path: Path = args.path
@@ -264,9 +299,190 @@ def _eval_agent(args: argparse.Namespace, settings: Settings) -> int:
     return 0 if passed == len(results) else 1
 
 
+def _update_service(session: Session, settings: Settings) -> UpdateService:
+    return UpdateService(session, RawStore(settings.raw_store_dir), get_qdrant(settings), _require_embedder(settings),
+                         settings)  # fmt: skip
+
+
+def _print_job(job: m.UpdateJob) -> None:
+    kind = job.change_kind.value if job.change_kind else "-"
+    print(f"update {job.id}: {job.status.value} ({kind})")
+    if job.error:
+        print(f"  ! {job.error[:300]}")
+    impact = job.impact_report or {}
+    if "index" in impact:
+        print(f"  index: {json.dumps(impact['index'])}")
+    for closed in impact.get("closed_versions", []):
+        print(f"  ends {closed['version_id']} on {closed['valid_to']} ({closed['provisions']} provisions)")
+    for diff in impact.get("provision_diff", []):
+        print(f"  articles {diff.get('old_version')} → {diff.get('new_version')}: {diff.get('counts')}")
+    if job.diff and "counts" in job.diff:
+        print(f"  provisions changed/added/removed: {job.diff['counts']}")
+    for name, value in (
+        ("evaluation queries to update", impact.get("evaluation_queries_to_update")),
+        ("answers possibly outdated", impact.get("saved_answers_possibly_outdated")),
+        ("partial changes not consolidated", impact.get("partial_changes_not_consolidated")),
+    ):
+        if value:
+            print(f"  {name}: {json.dumps(value, ensure_ascii=False)[:300]}")
+    for gate in (job.validation_report or {}).get("gates", []):
+        print(f"  gate {gate['name']:<22} {gate['status']:<8} {gate['detail'][:160]}")
+    if job.validation_report and "note" in job.validation_report:
+        print(f"  {job.validation_report['note']}")
+
+
+def _update_command(args: argparse.Namespace, settings: Settings) -> int:
+    with session_scope() as session:
+        if args.action == "list":
+            jobs = session.scalars(sa.select(m.UpdateJob).order_by(m.UpdateJob.discovered_at.desc()).limit(30)).all()
+            for job in jobs:
+                kind = job.change_kind.value if job.change_kind else "-"
+                print(f"{job.id}  {job.discovered_at:%Y-%m-%d %H:%M}  {job.status.value:<18} {kind:<20} "
+                      f"{job.discovered_url or ''}")  # fmt: skip
+            return 0
+        if args.action == "show":
+            job = session.get(m.UpdateJob, args.job_id)
+            if job is None:
+                raise SystemExit(f"no update job {args.job_id}")
+            _print_job(job)
+            return 0
+        service = _update_service(session, settings)
+        ensure_default_sources(session)
+        try:
+            if args.action == "check":
+                limit = args.limit or settings.update_max_new_per_check
+                with congbao.CongBaoClient() as client:
+                    report = monitor.check_source(session, args.source, client, service, actor=CLI_ACTOR,
+                                                  limit=limit)  # fmt: skip
+                print(json.dumps(asdict(report), indent=2))
+                return 1 if report.errors and not report.proposed else 0
+            if args.action == "propose":
+                target: str = args.target
+                if target.startswith(("http://", "https://")):
+                    with congbao.CongBaoClient() as client:
+                        raw = fetch_congbao(target, client)
+                else:
+                    path = Path(target)
+                    raw = RawInput(MANUAL_SOURCE_ID, [RawPart(path.read_bytes(), media_type_for(path.name), path.name)])
+                job = service.propose(raw, actor=CLI_ACTOR, discovered_url=target)
+            elif args.action == "approve":
+                job = service.approve(args.job_id, actor=CLI_ACTOR, note=args.note)
+            elif args.action == "reject":
+                job = service.reject(args.job_id, actor=CLI_ACTOR, note=args.note)
+            else:
+                job = service.rollback(args.job_id, actor=CLI_ACTOR, note=args.note)
+        except (UpdateError, monitor.MonitorError, NoParseableFileError) as exc:
+            raise SystemExit(str(exc)) from exc
+        _print_job(job)
+        return 0 if job.status not in {UpdateJobStatus.FAILED, UpdateJobStatus.REJECTED} else 1
+
+
+def _resolve_command(args: argparse.Namespace) -> int:
+    day = args.as_of or dt.date.today()
+    with session_scope() as session:
+        work = find_work(session, args.work)
+        if work is None:
+            raise SystemExit(f"no legal work {args.work!r} in the store")
+        resolution = resolve_version(session, work, day)
+        print(f"{work.canonical_title} ({work.id}) on {day}: {resolution.status.value}")
+        print(f"  {resolution.explanation}")
+        for item in resolution.evidence:
+            print(f"  evidence [{item.kind}] {item.document_id} {item.location or ''}: {item.text[:200]}")
+        for related in resolution.related:
+            applied = related.version_in_force.id if related.version_in_force else "nothing stored"
+            print(
+                f"  {related.relation}: {related.work_id} ({related.relationship} from {related.effective_date});"
+                f" applied on {day}: {applied}"
+            )
+        for note in resolution.uncertainties:
+            print(f"  ! {note}")
+    return 0
+
+
+def _print_comparison(item: comparison.ProvisionComparison, indent: int = 0) -> None:
+    pad = " " * indent
+    old = item.old.citation if item.old else "—"
+    new = item.new.citation if item.new else "—"
+    pairing = ""
+    if item.pairing:
+        review = ", CHECK" if item.pairing.needs_review else ""
+        pairing = f"  [{item.pairing.method.value} {item.pairing.score:.2f}{review}]"
+    print(f"{pad}{item.status.value.upper()}: {old}  →  {new}{pairing}")
+    for signal in item.classification.signals:
+        print(f"{pad}  signal {signal.category.value}: {signal.basis}")
+    if item.closest:
+        print(f"{pad}  closest candidate: {item.closest[0].citation} ({item.closest[1]:.2f})")
+    if indent == 0 or not item.children:  # the full diff for what was asked and for each leaf
+        for segment in item.segments:
+            if segment.kind.value == "unchanged":
+                continue
+            print(f"{pad}  - {segment.old}" if segment.old else f"{pad}  -")
+            print(f"{pad}  + {segment.new}" if segment.new else f"{pad}  +")
+    for child in item.children:
+        _print_comparison(child, indent + 2)
+
+
+def _compare_command(args: argparse.Namespace) -> int:
+    with session_scope() as session:
+        try:
+            if args.action == "counterpart":
+                found = comparison.find_counterpart(session, args.provision_id, args.direction)
+                print(f"{found.source.citation} [{found.source.provision_id}]")
+                target = found.target_version.id if found.target_version else "none"
+                print(f"  {found.direction} version: {target}")
+                if found.match and found.pairing:
+                    review = ", CHECK" if found.pairing.needs_review else ""
+                    print(f"  match: {found.match.citation} [{found.match.provision_id}]")
+                    print(f"         {found.pairing.method.value} {found.pairing.score:.2f}{review}")
+                for ref, score in found.alternatives:
+                    print(f"  candidate: {ref.citation} [{ref.provision_id}] ({score:.2f})")
+                for note in found.notes:
+                    print(f"  ! {note}")
+            elif args.action == "provisions":
+                _print_comparison(comparison.compare_provisions(session, args.old, args.new))
+                print("Signals are keyword hints about the kind of change, not legal conclusions.")
+            else:
+                alignment = comparison.align_versions(session, args.old, args.new)
+                print(f"{alignment.old_version.id} → {alignment.new_version.id}: {alignment.counts()}")
+                for pair in alignment.pairs:
+                    old = pair.old.path if pair.old else "—"
+                    new = pair.new.path if pair.new else "—"
+                    detail = ""
+                    if pair.pairing:
+                        review = " CHECK" if pair.pairing.needs_review else ""
+                        detail = f"{pair.pairing.method.value} {pair.pairing.score:.2f}{review}"
+                    elif pair.closest:
+                        detail = f"closest {pair.closest[0].path} {pair.closest[1]:.2f}"
+                    print(f"  {pair.status.value:<9} {old:<10} → {new:<10} {detail}")
+        except comparison.ComparisonError as exc:
+            raise SystemExit(str(exc)) from exc
+    return 0
+
+
+def _eval_alignment(args: argparse.Namespace) -> int:
+    gold_path = args.queries or Path("eval/alignment_gold_v0.jsonl")
+    with session_scope() as session:
+        report = evaluate(session, load_gold(gold_path))
+    args.out.mkdir(parents=True, exist_ok=True)
+    stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%S")
+    out = args.out / f"alignment_{stamp}.json"
+    report["meta"] = {"gold": str(gold_path), "evaluated_at": stamp}
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    for name, tally in report["by_category"].items():
+        print(f"{name:<16} {tally['correct']}/{tally['total']}")
+    for row in report["rows"]:
+        if not row["correct"]:
+            flag = "flagged for review" if row.get("needs_review") else "not flagged"
+            print(f"  WRONG {row['id']}: expected {row.get('expected')}, got {row.get('predicted')} ({flag})")
+    print(f"{report['correct']}/{report['total']} correct; written {out}")
+    return 0 if report["wrong_silent"] == 0 else 1
+
+
 def _eval_command(args: argparse.Namespace, settings: Settings) -> int:
     if args.kind == "agent":
         return _eval_agent(args, settings)
+    if args.kind == "alignment":
+        return _eval_alignment(args)
     queries = load_queries(args.queries or Path("eval/retrieval_smoke_v0.jsonl"))
     runs = [
         ("lexical", SearchMode.LEXICAL, False),

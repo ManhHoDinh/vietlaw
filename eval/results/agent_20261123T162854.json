@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "model": "openai:anthropic/claude-sonnet-5@default",
+    "effort": "medium",
+    "evaluated_at": "20261123T162854"
+  },
+  "results": [
+    {
+      "id": "uc1-annual-leave",
+      "use_case": "UC1",
+      "run_id": "fe23a1bb-1260-4dd7-b47b-211d1da12913",
+      "status": "answered",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:45-2019-qh14:2021-01-01#dieu-114"
+      ],
+      "conclusion": "Người lao động làm việc đủ 12 tháng cho một người sử dụng lao động trong điều kiện bình thường được nghỉ hằng năm (nghỉ phép năm) 12 ngày làm việc, hưởng nguyên lương; mức này tăng lên 14 ngày đối với lao động chưa thành niên, người khuyết tật, người làm nghề/công việc nặng nhọc, độc hại, nguy hiểm, và 16 ngày đối với người làm nghề/công việc đặc biệt nặng nhọc, độc hại, nguy hiểm. Ngoài ra, cứ đủ 5 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm nêu trên được tăng thêm 1 ngày.",
+      "duration_ms": 57611.6,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 1,
+        "input_tokens": 24187,
+        "output_tokens": 2689
+      },
+      "error": null
+    },
+    {
+      "id": "uc2-latest-pension",
+      "use_case": "UC2",
+      "run_id": "b5c8af8e-1e19-4e7e-9845-36a79e04f9d1",
+      "status": "abstained_unverified",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "verified": false,
+        "cited_expected": false,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Chưa thể trả lời có căn cứ: câu trả lời dự thảo không vượt qua kiểm tra trích dẫn.",
+      "duration_ms": 137928.0,
+      "usage": {},
+      "error": "Exceeded maximum output retries (2) | cause: The answer failed citation verification. Fix these problems (retrieve and quote the exact provision text, or remove unsupported points), or abstain:\n- [quote_not_found] evidence_text is not a verbatim quote of ver:41-2024-qh15:2025-07-01#dieu-64\n- [quote_not_found] evidence_text is not a verbatim quote of ver:41-2024-qh15:2025-07-01#dieu-65\n- [quote_not_found] evidence_text is not a verbatim quote of ver:45-2019-qh14:2021-01-01#dieu-169\n- [quote_not_found] evidence_text is not a verbatim quote of ver:41-2024-qh15:2025-07-01#dieu-66\n- [quote_not_found] evidence_text is not a verbatim quote of ver:45-2019-qh14:2021-01-01#dieu-219\n- [key_point_without_basis] key point rests only on unverified basis: 'Thời gian đóng BHXH tối thiểu để hưởng lương hưu đã giảm từ 20 năm (Luật BHXH 20'\n- [key_point_without_basis] key point rests only on unverified basis: 'Điều kiện chung: đủ tuổi nghỉ hưu theo lộ trình tại khoản 2 Điều 169 Bộ luật Lao'\n- [key_point_without_basis] key point rests only on unverified basis: 'Người lao động làm nghề nặng nhọc, độc hại, nguy hiểm hoặc ở vùng đặc biệt khó k'\n- [key_point_without_basis] key point rests only on unverified basis: 'Tuổi nghỉ hưu năm 2026 ước tính theo lộ trình tăng dần từ Bộ luật Lao động: nam '"
+    },
+    {
+      "id": "uc2-not-yet-effective",
+      "use_case": "UC2",
+      "run_id": "c6eae1ee-7085-41f6-b666-1a768474bbe7",
+      "status": "abstained_unverified",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "verified": false,
+        "cited_expected": false,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Chưa thể trả lời có căn cứ: câu trả lời dự thảo không vượt qua kiểm tra trích dẫn.",
+      "duration_ms": 92092.5,
+      "usage": {},
+      "error": "Exceeded maximum output retries (2) | cause: The answer failed citation verification. Fix these problems (retrieve and quote the exact provision text, or remove unsupported points), or abstain:\n- [quote_not_found] evidence_text is not a verbatim quote of ver:58-2014-qh13:2016-01-01#dieu-54\n- [unknown_provision] no provision 'doc:congbao:41-2024-qh15#dieu-140'\n- [key_point_without_basis] key point rests only on unverified basis: 'Điều kiện chung (BHXH bắt buộc, nhóm lao động thông thường): đủ 20 năm đóng BHXH'\n- [key_point_without_basis] key point rests only on unverified basis: 'Lao động nữ hoạt động chuyên trách hoặc không chuyên trách ở xã, phường, thị trấ'\n- [key_point_without_basis] key point rests only on unverified basis: 'Luật Bảo hiểm xã hội số 41/2024/QH15 (có quy định điều kiện hưởng lương hưu riên'"
+    },
+    {
+      "id": "uc3-compare-leave",
+      "use_case": "UC3",
+      "run_id": "2be319ea-ddab-4b10-ac70-06237c9b53e8",
+      "status": "abstained_unverified",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "verified": false,
+        "cited_expected": false,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Chưa thể trả lời có căn cứ: câu trả lời dự thảo không vượt qua kiểm tra trích dẫn.",
+      "duration_ms": 147559.1,
+      "usage": {},
+      "error": "Exceeded maximum output retries (2) | cause: The answer failed citation verification. Fix these problems (retrieve and quote the exact provision text, or remove unsupported points), or abstain:\n- [quote_not_found] evidence_text is not a verbatim quote of ver:45-2019-qh14:2021-01-01#dieu-113\n- [quote_not_found] evidence_text is not a verbatim quote of ver:10-2012-qh13:2013-05-01#dieu-111\n- [key_point_without_basis] key point rests only on unverified basis: 'Số ngày nghỉ hằng năm cơ bản (12/14/16 ngày) không thay đổi giữa hai Bộ luật.'\n- [key_point_without_basis] key point rests only on unverified basis: \"BLLĐ 2019 mở rộng diện hưởng 14 ngày nghỉ sang cả 'người làm nghề, công việc nặn\"\n- [key_point_without_basis] key point rests only on unverified basis: 'BLLĐ 2019 bổ sung quy định mới: nghỉ phép theo tỷ lệ nếu làm việc chưa đủ 12 thá'\n- [key_point_without_basis] key point rests only on unverified basis: 'BLLĐ 2019 bổ sung quyền được thanh toán tiền lương cho những ngày phép chưa nghỉ'\n- [key_point_without_basis] key point rests only on unverified basis: \"Việc quy định lịch nghỉ hằng năm chuyển từ 'quyền' của người sử dụng lao động (B\"\n- [key_point_without_basis] key point rests only on unverified basis: 'BLLĐ 2019 bổ sung quyền tạm ứng lương khi nghỉ hằng năm mà chưa đến kỳ trả lương'\n- [key_point_without_basis] key point rests only on unverified basis: 'BLLĐ 2019 bổ sung khoản 7 giao Chính phủ quy định chi tiết điều này, trong khi B'\n- [answered_without_applicable_basis] a answered answer needs a verified applicable basis"
+    },
+    {
+      "id": "uc4-historical-leave",
+      "use_case": "UC4",
+      "run_id": "08be1b36-3e12-4ffa-9462-69a67c6ff3ef",
+      "status": "abstained_unverified",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "verified": false,
+        "cited_expected": false,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": false
+      },
+      "cited": [],
+      "conclusion": "Chưa thể trả lời có căn cứ: câu trả lời dự thảo không vượt qua kiểm tra trích dẫn.",
+      "duration_ms": 75786.8,
+      "usage": {},
+      "error": "Exceeded maximum output retries (2) | cause: The answer failed citation verification. Fix these problems (retrieve and quote the exact provision text, or remove unsupported points), or abstain:\n- [quote_not_found] evidence_text is not a verbatim quote of ver:10-2012-qh13:2013-05-01#dieu-111\n- [key_point_without_basis] key point rests only on unverified basis: 'Mức nghỉ hằng năm cơ bản là 12/14/16 ngày tùy tính chất, điều kiện công việc, áp'"
+    },
+    {
+      "id": "uc5-verify-claim",
+      "use_case": "UC5",
+      "run_id": "7d9ca76b-af95-49bd-8d18-bf538911136f",
+      "status": "answered",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:45-2019-qh14:2021-01-01#dieu-113/khoan-1"
+      ],
+      "conclusion": "Viện dẫn trên là SAI. Theo điểm a khoản 1 Điều 113 Bộ luật Lao động 2019 (hiện hành), người làm công việc trong điều kiện bình thường được nghỉ hằng năm 12 ngày làm việc (hưởng nguyên lương), chứ không phải 14 ngày. Mức 14 ngày áp dụng cho lao động chưa thành niên, lao động là người khuyết tật, hoặc người làm nghề/công việc nặng nhọc, độc hại, nguy hiểm (điểm b); còn 16 ngày áp dụng cho nghề/công việc đặc biệt nặng nhọc, độc hại, nguy hiểm (điểm c).",
+      "duration_ms": 22494.4,
+      "usage": {
+        "requests": 4,
+        "tool_calls": 2,
+        "input_tokens": 23195,
+        "output_tokens": 2515
+      },
+      "error": null
+    },
+    {
+      "id": "abstain-out-of-scope",
+      "use_case": "insufficient_evidence",
+      "run_id": "d03cda67-34c4-451c-be49-03e93ec07347",
+      "status": "abstained",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Không tìm thấy căn cứ trong kho dữ liệu đã xác minh để trả lời chính xác mức thuế suất thuế thu nhập doanh nghiệp phổ thông hiện hành.",
+      "duration_ms": 27566.7,
+      "usage": {
+        "requests": 6,
+        "tool_calls": 7,
+        "input_tokens": 96751,
+        "output_tokens": 1759
+      },
+      "error": null
+    }
+  ]
+}

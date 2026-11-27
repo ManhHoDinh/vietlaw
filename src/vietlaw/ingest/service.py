@@ -205,7 +205,7 @@ class IngestionService:
             result.citations = self._citations(version, parsed, number)
         result.relationships = self._relationships(document, work, version, meta, authority)
         result.closed_versions = self._apply_closures(document, meta, actor)
-        self._refresh_document_status(work.id)
+        self.refresh_document_status(work.id)
         self._audit(
             actor,
             "document.ingested",
@@ -597,11 +597,11 @@ class IngestionService:
                 closed.append(version.id)
                 self._audit(actor, "version.closed", "version", version.id, details)
             if versions:
-                self._refresh_document_status(target_work)
+                self.refresh_document_status(target_work)
         self.session.flush()
         return closed
 
-    def _refresh_document_status(self, work_id: str) -> None:
+    def refresh_document_status(self, work_id: str) -> None:
         """Status as observed today. Answers about other dates use the as-of resolver, never this column."""
         versions = self.session.scalars(sa.select(m.LegalVersion).where(m.LegalVersion.legal_work_id == work_id)).all()
         documents = self.session.scalars(

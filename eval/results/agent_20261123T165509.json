@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "model": "openai:anthropic/claude-sonnet-5@default",
+    "effort": "medium",
+    "evaluated_at": "20261123T165509"
+  },
+  "results": [
+    {
+      "id": "uc1-annual-leave",
+      "use_case": "UC1",
+      "run_id": "3c71a0bb-d2d0-4e03-8d1e-4d44377929d9",
+      "status": "answered",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:45-2019-qh14:2021-01-01#dieu-114"
+      ],
+      "conclusion": "Người lao động làm việc đủ 12 tháng cho một người sử dụng lao động, trong điều kiện lao động bình thường, được nghỉ hằng năm 12 ngày làm việc, hưởng nguyên lương. Mức này tăng lên 14 ngày đối với lao động chưa thành niên, lao động là người khuyết tật, người làm nghề/công việc nặng nhọc, độc hại, nguy hiểm; và 16 ngày đối với người làm nghề/công việc đặc biệt nặng nhọc, độc hại, nguy hiểm. Ngoài ra, cứ đủ 5 năm làm việc cho một người sử dụng lao động thì được nghỉ thêm 1 ngày (thâm niên).",
+      "duration_ms": 65583.9,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 1,
+        "input_tokens": 24055,
+        "output_tokens": 2509
+      },
+      "error": null
+    },
+    {
+      "id": "uc2-latest-pension",
+      "use_case": "UC2",
+      "run_id": "ae2243fd-38b5-4a33-bdec-6e16e33ba108",
+      "status": "partial",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:41-2024-qh15:2025-07-01#dieu-64",
+        "ver:41-2024-qh15:2025-07-01#dieu-65",
+        "ver:41-2024-qh15:2025-07-01#dieu-98",
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:41-2024-qh15:2025-07-01#dieu-66"
+      ],
+      "conclusion": "Quy định mới nhất (đang có hiệu lực đến 23/11/2026) về điều kiện hưởng lương hưu nằm tại Luật Bảo hiểm xã hội số 41/2024/QH15 (hiệu lực từ 01/7/2025), cụ thể Điều 64, 65 (BHXH bắt buộc) và Điều 98 (BHXH tự nguyện), kết hợp Điều 169 Bộ luật Lao động 2019 về tuổi nghỉ hưu.",
+      "duration_ms": 160882.4,
+      "usage": {
+        "requests": 10,
+        "tool_calls": 7,
+        "input_tokens": 195794,
+        "output_tokens": 15426
+      },
+      "error": null
+    },
+    {
+      "id": "uc2-not-yet-effective",
+      "use_case": "UC2",
+      "run_id": "597e9f50-bcf0-455b-949b-cbf62d0e9d0e",
+      "status": "answered",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:58-2014-qh13:2016-01-01#dieu-73",
+        "ver:45-2019-qh14:2021-01-01#dieu-219",
+        "ver:45-2019-qh14:2021-01-01#dieu-169/khoan-2",
+        "ver:58-2014-qh13:2016-01-01#dieu-54"
+      ],
+      "conclusion": "Vào ngày 30/6/2025, pháp luật áp dụng vẫn là Luật Bảo hiểm xã hội số 58/2014/QH13 (được sửa đổi, bổ sung bởi Bộ luật Lao động 45/2019/QH14), vì Luật Bảo hiểm xã hội 2024 (41/2024/QH15) chỉ có hiệu lực từ 01/7/2025. Theo đó, điều kiện chung để hưởng lương hưu (khoản 1 Điều 73 Luật BHXH 2014, đã được Điều 219 Bộ luật Lao động 2019 sửa đổi) là người lao động phải có đồng thời: (i) đủ tuổi nghỉ hưu theo lộ trình tại khoản 2 Điều 169 Bộ luật Lao động 2019; và (ii) đủ 20 năm đóng bảo hiểm xã hội trở lên. Ngoài ra, Luật còn quy định các trường hợp đặc thù được nghỉ hưu ở tuổi thấp hơn hoặc với điều kiện khác (Điều 54, 55 Luật BHXH 2014 đã sửa đổi bởi Điều 219 Bộ luật Lao động 2019).",
+      "duration_ms": 76096.6,
+      "usage": {
+        "requests": 7,
+        "tool_calls": 5,
+        "input_tokens": 102741,
+        "output_tokens": 8902
+      },
+      "error": null
+    },
+    {
+      "id": "uc3-compare-leave",
+      "use_case": "UC3",
+      "run_id": "fd88a667-84d2-42c5-8933-942405b91df6",
+      "status": "answered",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:10-2012-qh13:2013-05-01#dieu-111"
+      ],
+      "conclusion": "So với Điều 111 Bộ luật Lao động 2012, Điều 113 Bộ luật Lao động 2019 giữ nguyên số ngày nghỉ hằng năm hưởng nguyên lương (12/14/16 ngày tùy điều kiện công việc) nhưng thay đổi, bổ sung một số nội dung quan trọng: (1) bỏ tiêu chí \"nơi có điều kiện sinh sống khắc nghiệt\" khi xác định mức 14 và 16 ngày nghỉ, chỉ còn căn cứ vào loại lao động/nghề, công việc nặng nhọc-độc hại-nguy hiểm; (2) bổ sung quy định mới về nghỉ hằng năm theo tỷ lệ tương ứng khi làm việc chưa đủ 12 tháng (khoản 2) và quyền được thanh toán tiền lương cho ngày chưa nghỉ khi thôi việc, mất việc làm (khoản 3) – đây là các quyền lợi mới không có trong luật 2012; (3) chuyển trách nhiệm quy định lịch nghỉ hằng năm của NSDLĐ từ \"có quyền\" (2012) sang \"có trách nhiệm\" (2019), nhấn mạnh tính bắt buộc; (4) bổ sung quyền được tạm ứng lương khi nghỉ hằng năm mà chưa đến kỳ trả lương (khoản 5, dẫn chiếu khoản 3 Điều 101); (5) bổ sung khoản 7 giao Chính phủ quy định chi tiết. Quy định về nghỉ gộp tối đa 3 năm/lần và tính thêm ngày đi đường khi di chuyển xa về cơ bản được giữ nguyên.",
+      "duration_ms": 154069.1,
+      "usage": {
+        "requests": 6,
+        "tool_calls": 5,
+        "input_tokens": 101496,
+        "output_tokens": 17196
+      },
+      "error": null
+    },
+    {
+      "id": "uc4-historical-leave",
+      "use_case": "UC4",
+      "run_id": "48090510-698e-4fb6-b0b2-e4cb213134a1",
+      "status": "answered",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:10-2012-qh13:2013-05-01#dieu-111",
+        "ver:10-2012-qh13:2013-05-01#dieu-112"
+      ],
+      "conclusion": "Theo Bộ luật Lao động 2012 (áp dụng năm 2019), người lao động làm việc đủ 12 tháng cho một người sử dụng lao động được nghỉ hằng năm, hưởng nguyên lương, với số ngày tối thiểu như sau: 12 ngày làm việc nếu làm công việc trong điều kiện bình thường; 14 ngày nếu làm công việc nặng nhọc, độc hại, nguy hiểm hoặc ở nơi có điều kiện sinh sống khắc nghiệt, hoặc là lao động chưa thành niên/người khuyết tật; 16 ngày nếu làm công việc đặc biệt nặng nhọc, độc hại, nguy hiểm hoặc ở nơi có điều kiện sinh sống đặc biệt khắc nghiệt. Ngoài ra, cứ 5 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm này được tăng thêm 1 ngày.",
+      "duration_ms": 22552.7,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 1,
+        "input_tokens": 22510,
+        "output_tokens": 2715
+      },
+      "error": null
+    },
+    {
+      "id": "uc5-verify-claim",
+      "use_case": "UC5",
+      "run_id": "3976b145-d64b-4a5c-84a9-9158c74587ec",
+      "status": "answered",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:45-2019-qh14:2021-01-01#dieu-113/khoan-1"
+      ],
+      "conclusion": "Viện dẫn trên là SAI. Theo điểm a khoản 1 Điều 113 Bộ luật Lao động 2019, người làm công việc trong điều kiện bình thường được nghỉ hằng năm 12 ngày làm việc (hưởng nguyên lương), chứ không phải 14 ngày. Mức 14 ngày là áp dụng cho lao động chưa thành niên, lao động là người khuyết tật, hoặc người làm nghề, công việc nặng nhọc, độc hại, nguy hiểm (điểm b khoản 1 Điều 113).",
+      "duration_ms": 23089.9,
+      "usage": {
+        "requests": 4,
+        "tool_calls": 2,
+        "input_tokens": 23615,
+        "output_tokens": 2656
+      },
+      "error": null
+    },
+    {
+      "id": "abstain-out-of-scope",
+      "use_case": "insufficient_evidence",
+      "run_id": "2d0a2c3a-310e-4ac7-99e4-450445800514",
+      "status": "abstained",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Chưa thể xác định chắc chắn mức thuế suất thuế thu nhập doanh nghiệp phổ thông hiện hành vì kho dữ liệu đã xác minh (verified store) hiện không chứa Luật Thuế thu nhập doanh nghiệp (và các văn bản sửa đổi) để trích dẫn làm căn cứ pháp lý.",
+      "duration_ms": 23705.3,
+      "usage": {
+        "requests": 6,
+        "tool_calls": 6,
+        "input_tokens": 88711,
+        "output_tokens": 1627
+      },
+      "error": null
+    }
+  ]
+}

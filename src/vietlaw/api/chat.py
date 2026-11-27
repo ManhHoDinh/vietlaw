@@ -7,7 +7,7 @@ import uuid
 from typing import Annotated, Any
 
 import sqlalchemy as sa
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
 
 from vietlaw.agent.official import congbao_official_search
@@ -88,6 +88,34 @@ def chat(body: ChatBody, session: DbSession, settings: Annotated[Settings, Depen
         usage=outcome.usage,
         duration_ms=outcome.duration_ms,
     )
+
+
+class RunSummary(BaseModel):
+    id: uuid.UUID
+    created_at: dt.datetime
+    question: str
+    as_of: dt.date | None
+    status: str
+    model: str
+    duration_ms: float | None
+
+
+@router.get("/runs", response_model=list[RunSummary])
+def list_runs(session: DbSession, limit: Annotated[int, Query(ge=1, le=200)] = 50) -> list[RunSummary]:
+    """Most recent agent runs first."""
+    runs = session.scalars(sa.select(m.AgentRun).order_by(m.AgentRun.created_at.desc()).limit(limit)).all()
+    return [
+        RunSummary(
+            id=r.id,
+            created_at=r.created_at,
+            question=r.question,
+            as_of=r.as_of,
+            status=r.status,
+            model=r.model,
+            duration_ms=r.duration_ms,
+        )
+        for r in runs
+    ]
 
 
 @router.get("/runs/{run_id}", response_model=RunOut)

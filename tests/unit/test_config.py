@@ -55,3 +55,15 @@ def test_agent_tool_budget_is_bounded() -> None:
         _settings(agent_max_tool_calls=0)
     with pytest.raises(ValidationError):
         _settings(agent_max_tool_calls=1000)
+
+
+def test_llm_key_falls_back_to_the_kaggle_proxy_variable(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("VIETLAW_LLM_API_KEY", raising=False)
+    monkeypatch.setenv("MODEL_PROXY_API_KEY", "proxy-key-not-real")
+    settings = Settings(_env_file=None)  # pyright: ignore[reportCallIssue]
+    assert settings.llm_api_key is not None and settings.llm_api_key.get_secret_value() == "proxy-key-not-real"
+    assert "proxy-key-not-real" not in repr(settings)
+
+    monkeypatch.setenv("VIETLAW_LLM_API_KEY", "explicit-key-not-real")
+    explicit = Settings(_env_file=None)  # pyright: ignore[reportCallIssue]
+    assert explicit.llm_api_key is not None and explicit.llm_api_key.get_secret_value() == "explicit-key-not-real"

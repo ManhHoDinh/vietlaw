@@ -8,7 +8,6 @@ which the verifier later checks citations against.
 from __future__ import annotations
 
 import datetime as dt
-import difflib
 import functools
 import time
 from collections.abc import Callable, Sequence
@@ -21,9 +20,12 @@ from pydantic_ai import ModelRetry, RunContext, Tool
 from vietlaw.agent.deps import AgentDeps, OfficialDocumentRef
 from vietlaw.agent.ledger import EvidenceRecord
 from vietlaw.db import models as m
-from vietlaw.db.enums import EntityType, RelationshipType
+from vietlaw.db.enums import RelationshipType
+from vietlaw.legal import compare as comparison
 from vietlaw.legal.citations import path_label, resolve_citations
-from vietlaw.legal.temporal import version_in_force, versions_of
+from vietlaw.legal.temporal import versions_of
+from vietlaw.legal.textdiff import SegmentKind
+from vietlaw.legal.versions import VersionResolution, find_work, resolve_version
 from vietlaw.retrieval.search import SearchMode, SearchRequest
 
 P = ParamSpec("P")
@@ -31,6 +33,8 @@ R = TypeVar("R")
 
 _SEARCH_TEXT_CHARS = 1500
 _PROVISION_TEXT_CHARS = 8000
+_UNCHANGED_WORDS = 24  # longer unchanged runs in a diff are shortened to their first and last words
+_MAX_SEGMENTS = 120
 
 
 # --- result models ---------------------------------------------------------------------------------------------
@@ -81,21 +85,41 @@ class DocumentResult(BaseModel):
     notes: list[str]
 
 
+class RelatedVersion(BaseModel):
+    relation: Literal["predecessor", "successor"]
+    work_id: str
+    title: str | None
+    relationship: str
+    effective_date: dt.date | None
+    version_in_force: VersionInfo | None
+
+
+ResolvedStatus = Literal["not_yet_effective", "in_force", "no_longer_in_force", "unknown"]
+
+
 class VersionResult(BaseModel):
     work_id: str
     title: str
     as_of: dt.date
+    status: ResolvedStatus
+    explanation: str
     in_force: VersionInfo | None
     all_versions: list[VersionInfo]
+    evidence: list[str]
+    uncertainties: list[str]
+    # Laws this one replaced or was replaced by, with the version of each that applied on as_of.
+    related: list[RelatedVersion]
 
 
 class StatusResult(BaseModel):
     work_id: str
     title: str
     as_of: dt.date
-    status: Literal["not_yet_effective", "in_force", "no_longer_in_force", "unknown"]
+    status: ResolvedStatus
     explanation: str
     replaced_or_repealed_by: list[str]
+    uncertainties: list[str]
+    related: list[RelatedVersion]
 
 
 class Relationship(BaseModel):
@@ -130,8 +154,23 @@ class CitationResult(BaseModel):
 
 
 class DiffSegment(BaseModel):
-    kind: Literal["unchanged", "added", "removed"]
-    text: str
+    kind: Literal["unchanged", "added", "removed", "modified"]
+    old: str
+    new: str
+
+
+class ChangeSignalResult(BaseModel):
+    category: str
+    basis: str
+
+
+class ChildChange(BaseModel):
+    status: Literal["identical", "modified", "added", "removed"]
+    old_provision_id: str | None
+    new_provision_id: str | None
+    signals: list[ChangeSignalResult]
+    pairing_needs_review: bool
+    closest_provision_id: str | None
 
 
 class ComparisonResult(BaseModel):
@@ -139,8 +178,34 @@ class ComparisonResult(BaseModel):
     new_provision_id: str
     old_citation: str
     new_citation: str
+    old_valid_from: dt.date
+    new_valid_from: dt.date
     identical: bool
+    similarity: float | None
     segments: list[DiffSegment]
+    signals: list[ChangeSignalResult]
+    children: list[ChildChange]
+    notes: list[str]
+
+
+class CounterpartCandidate(BaseModel):
+    provision_id: str
+    citation: str
+    score: float
+
+
+class CounterpartResult(BaseModel):
+    provision_id: str
+    direction: Literal["previous", "next"]
+    target_version: VersionInfo | None
+    match_provision_id: str | None
+    match_citation: str | None
+    match_text: str | None
+    method: str | None
+    score: float | None
+    needs_review: bool
+    alternatives: list[CounterpartCandidate]
+    notes: list[str]
 
 
 class HistoryResult(BaseModel):
@@ -205,19 +270,47 @@ def _version_info(version: m.LegalVersion) -> VersionInfo:
     )
 
 
-def _resolve_work(deps: AgentDeps, work: str) -> m.LegalWork | None:
-    """Accept a work id ('work:45-2019-qh14'), a document id, or a document number ('45/2019/QH14')."""
-    session = deps.session
-    found = session.get(m.LegalWork, work)
-    if found is None and work.startswith("doc:"):
-        document = session.get(m.LegalDocument, work)
-        found = session.get(m.LegalWork, document.legal_work_id) if document and document.legal_work_id else None
-    if found is None:
-        document = session.scalars(
-            sa.select(m.LegalDocument).where(sa.func.upper(m.LegalDocument.document_number) == work.strip().upper())
-        ).first()
-        found = session.get(m.LegalWork, document.legal_work_id) if document and document.legal_work_id else None
-    return found
+def _require_work(deps: AgentDeps, work: str) -> m.LegalWork:
+    found = find_work(deps.session, work)
+    if found is not None:
+        return found
+    same_title = deps.session.scalars(
+        sa.select(m.LegalWork)
+        .where(sa.func.lower(m.LegalWork.canonical_title) == work.strip().lower())
+        .order_by(m.LegalWork.id)
+    ).all()
+    hint = "pass a work id or a document number such as '45/2019/QH14'"
+    if same_title:
+        hint += "; works with that title: " + ", ".join(_work_label(w) + f" [{w.id}]" for w in same_title)
+    raise ModelRetry(f"no legal work {work!r} in the verified store; {hint}")
+
+
+def _resolve(deps: AgentDeps, work: str, as_of: dt.date | None) -> VersionResolution:
+    return resolve_version(deps.session, _require_work(deps, work), as_of or deps.today)
+
+
+def _related(resolution: VersionResolution) -> list[RelatedVersion]:
+    return [
+        RelatedVersion(
+            relation=r.relation,
+            work_id=r.work_id,
+            title=r.title,
+            relationship=r.relationship,
+            effective_date=r.effective_date,
+            version_in_force=_version_info(r.version_in_force) if r.version_in_force else None,
+        )
+        for r in resolution.related
+    ]
+
+
+def _signals(classification: comparison.Classification) -> list[ChangeSignalResult]:
+    return [ChangeSignalResult(category=s.category.value, basis=s.basis) for s in classification.signals]
+
+
+def _remember(deps: AgentDeps, ref: comparison.ProvisionRef, tool: str) -> None:
+    deps.ledger.add(
+        EvidenceRecord(ref.provision_id, ref.version_id, ref.text, ref.citation, ref.valid_from, ref.valid_to, tool)
+    )
 
 
 def _relationship(edge: m.LegalRelationship) -> Relationship:
@@ -415,24 +508,27 @@ def get_document(ctx: RunContext[AgentDeps], document: str) -> DocumentResult:
 
 @traced("get_legal_version")
 def get_legal_version(ctx: RunContext[AgentDeps], work: str, as_of: dt.date | None = None) -> VersionResult:
-    """Which version of a legal work applied on a date (default today), plus all its versions.
+    """Which version of a legal work applied on a date (default today), with the evidence for it.
+
+    Also lists the laws it replaced or was replaced by and which version of those applied on that date: when
+    this work was not in force then, that is where the applicable law is.
 
     Args:
         work: Work id, document id, or document number such as '41/2024/QH15'.
         as_of: The date to resolve. Omit for today.
     """
-    deps = ctx.deps
-    found = _resolve_work(deps, work)
-    if found is None:
-        raise ModelRetry(f"no legal work {work!r} in the verified store")
-    day = as_of or deps.today
-    current = version_in_force(deps.session, found.id, day)
+    resolution = _resolve(ctx.deps, work, as_of)
     return VersionResult(
-        work_id=found.id,
-        title=_work_label(found),
-        as_of=day,
-        in_force=_version_info(current) if current else None,
-        all_versions=[_version_info(v) for v in versions_of(deps.session, found.id)],
+        work_id=resolution.work.id,
+        title=_work_label(resolution.work),
+        as_of=resolution.as_of,
+        status=resolution.status.value,
+        explanation=resolution.explanation,
+        in_force=_version_info(resolution.version) if resolution.version else None,
+        all_versions=[_version_info(v) for v in resolution.candidates],
+        evidence=[f"[{e.kind}] {e.document_id or ''} {e.location or ''}: {e.text}" for e in resolution.evidence],
+        uncertainties=resolution.uncertainties,
+        related=_related(resolution),
     )
 
 
@@ -444,35 +540,20 @@ def check_legal_status(ctx: RunContext[AgentDeps], work: str, as_of: dt.date | N
         work: Work id, document id, or document number.
         as_of: The date to check. Omit for today.
     """
-    deps = ctx.deps
-    found = _resolve_work(deps, work)
-    if found is None:
-        raise ModelRetry(f"no legal work {work!r} in the verified store")
-    day = as_of or deps.today
-    versions = list(versions_of(deps.session, found.id))
-    current = version_in_force(deps.session, found.id, day)
-    closers = deps.session.scalars(
-        sa.select(m.LegalRelationship).where(
-            m.LegalRelationship.target_entity_type == EntityType.WORK,
-            m.LegalRelationship.target_entity_id == found.id,
-            m.LegalRelationship.relationship_type.in_([RelationshipType.REPLACES, RelationshipType.REPEALS]),
-        )
-    ).all()
-    replaced_by = [f"{c.source_entity_id} ({c.relationship_type.value}, from {c.effective_date})" for c in closers]
-    if current is not None:
-        status, explanation = "in_force", f"Version {current.id} applies on {day} (from {current.valid_from})."
-    elif versions and all(v.valid_from > day for v in versions):
-        first = min(v.valid_from for v in versions)
-        status, explanation = "not_yet_effective", f"Not yet effective on {day}; takes effect on {first}."
-    elif versions:
-        last_end = max((v.valid_to for v in versions if v.valid_to), default=None)
-        status, explanation = "no_longer_in_force", f"No version applies on {day}; last version ended {last_end}."
-    else:
-        status, explanation = "unknown", "No version with known validity dates is stored."
+    resolution = _resolve(ctx.deps, work, as_of)
+    related = _related(resolution)
     return StatusResult(
-        work_id=found.id, title=_work_label(found), as_of=day, status=status, explanation=explanation,
-        replaced_or_repealed_by=replaced_by,
-    )  # fmt: skip
+        work_id=resolution.work.id,
+        title=_work_label(resolution.work),
+        as_of=resolution.as_of,
+        status=resolution.status.value,
+        explanation=resolution.explanation,
+        replaced_or_repealed_by=[
+            f"{r.work_id} ({r.relationship}, from {r.effective_date})" for r in related if r.relation == "successor"
+        ],
+        uncertainties=resolution.uncertainties,
+        related=related,
+    )
 
 
 @traced("resolve_citation")
@@ -512,9 +593,7 @@ def find_amendments(ctx: RunContext[AgentDeps], work: str) -> AmendmentsResult:
         work: Work id, document id, or document number.
     """
     deps = ctx.deps
-    found = _resolve_work(deps, work)
-    if found is None:
-        raise ModelRetry(f"no legal work {work!r} in the verified store")
+    found = _require_work(deps, work)
     document_ids = list(
         deps.session.scalars(sa.select(m.LegalDocument.id).where(m.LegalDocument.legal_work_id == found.id)).all()
     )
@@ -538,48 +617,113 @@ def find_amendments(ctx: RunContext[AgentDeps], work: str) -> AmendmentsResult:
     )
 
 
+def _diff_segment(segment: comparison.Segment) -> DiffSegment:
+    if segment.kind is not SegmentKind.UNCHANGED:
+        return DiffSegment(
+            kind=segment.kind.value, old=segment.old[:_PROVISION_TEXT_CHARS], new=segment.new[:_PROVISION_TEXT_CHARS]
+        )
+    words = segment.old.split()
+    text = segment.old
+    if len(words) > _UNCHANGED_WORDS:
+        text = f"{' '.join(words[:8])} … [{len(words) - 16} words unchanged] … {' '.join(words[-8:])}"
+    return DiffSegment(kind="unchanged", old=text, new="")
+
+
 @traced("compare_provisions")
 def compare_provisions(ctx: RunContext[AgentDeps], old_provision_id: str, new_provision_id: str) -> ComparisonResult:
-    """Word-level textual diff between two provisions (for example the same article in two laws).
+    """Exact word-level diff between two provisions, plus how their clauses or points pair up.
 
-    This is a textual comparison only; what a change means legally is for you to explain as interpretation.
+    Use find_counterpart first when you only know one side. `signals` are keyword hints about the kind of
+    change (deadline, obligation, authority...), not legal conclusions: explain what a change means as
+    interpretation. Call again with a child pair's ids for that clause's own diff.
 
     Args:
         old_provision_id: The earlier provision id.
         new_provision_id: The later provision id.
     """
     deps = ctx.deps
-    pair: list[tuple[m.LegalProvision, str]] = []
-    for provision_id in (old_provision_id, new_provision_id):
-        provision = deps.session.get(m.LegalProvision, provision_id)
-        if provision is None:
-            raise ModelRetry(f"no provision {provision_id!r}")
-        version = deps.session.get(m.LegalVersion, provision.legal_version_id)
-        work = deps.session.get(m.LegalWork, version.legal_work_id) if version else None
-        label = f"{path_label(provision.path)} {_work_label(work)}" if work else provision.path
-        pair.append((provision, label))
-        deps.ledger.add(
-            EvidenceRecord(
-                provision.id, provision.legal_version_id, provision.exact_text, label,
-                version.valid_from if version else None, version.valid_to if version else None, "compare_provisions",
-            )
-        )  # fmt: skip
-    (old, old_label), (new, new_label) = pair
-    old_words, new_words = old.exact_text.split(), new.exact_text.split()
-    segments: list[DiffSegment] = []
-    matcher = difflib.SequenceMatcher(a=old_words, b=new_words, autojunk=False)
-    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
-        if tag == "equal":
-            segments.append(DiffSegment(kind="unchanged", text=" ".join(old_words[i1:i2])))
-            continue
-        if i2 > i1:
-            segments.append(DiffSegment(kind="removed", text=" ".join(old_words[i1:i2])))
-        if j2 > j1:
-            segments.append(DiffSegment(kind="added", text=" ".join(new_words[j1:j2])))
+    try:
+        result = comparison.compare_provisions(deps.session, old_provision_id, new_provision_id)
+    except comparison.ComparisonError as exc:
+        raise ModelRetry(str(exc)) from exc
+    old, new = result.old, result.new
+    if old is None or new is None:  # both ids were given, so both sides exist
+        raise ModelRetry("both provisions are required")
+    _remember(deps, old, "compare_provisions")
+    _remember(deps, new, "compare_provisions")
+    notes: list[str] = []
+    if old.valid_from > new.valid_from:
+        notes.append("old_provision_id belongs to the later version; the diff reads from newer to older text.")
+    segments = [_diff_segment(segment) for segment in result.segments]
+    if len(segments) > _MAX_SEGMENTS:
+        notes.append(f"Diff shortened to the first {_MAX_SEGMENTS} of {len(segments)} segments; compare child pairs.")
+        segments = segments[:_MAX_SEGMENTS]
+    children = [
+        ChildChange(
+            status=child.status.value,
+            old_provision_id=child.old.provision_id if child.old else None,
+            new_provision_id=child.new.provision_id if child.new else None,
+            signals=_signals(child.classification),
+            pairing_needs_review=bool(child.pairing and child.pairing.needs_review),
+            closest_provision_id=child.closest[0].provision_id if child.closest else None,
+        )
+        for child in result.children
+    ]
+    if any(child.pairing_needs_review for child in children):
+        notes.append("Some child provisions were paired by text similarity with low confidence; verify them.")
     return ComparisonResult(
-        old_provision_id=old.id, new_provision_id=new.id, old_citation=old_label, new_citation=new_label,
-        identical=old.content_hash == new.content_hash, segments=segments,
-    )  # fmt: skip
+        old_provision_id=old.provision_id,
+        new_provision_id=new.provision_id,
+        old_citation=old.citation,
+        new_citation=new.citation,
+        old_valid_from=old.valid_from,
+        new_valid_from=new.valid_from,
+        identical=result.status is comparison.ChangeStatus.IDENTICAL,
+        similarity=result.similarity,
+        segments=segments,
+        signals=_signals(result.classification),
+        children=children,
+        notes=notes,
+    )
+
+
+@traced("find_counterpart")
+def find_counterpart(
+    ctx: RunContext[AgentDeps], provision_id: str, direction: Literal["previous", "next"] = "previous"
+) -> CounterpartResult:
+    """The provision that corresponds to this one in the previous (or next) version of the law.
+
+    A replacing law renumbers its articles, so the counterpart is found by text, not by number. Check
+    `needs_review` and `notes`: a provision may be new, removed, or merged into another, in which case there
+    is no match or only the enclosing article matches.
+
+    Args:
+        provision_id: An article, clause or point id returned by another tool.
+        direction: 'previous' for the law before this version, 'next' for the law after it.
+    """
+    deps = ctx.deps
+    try:
+        found = comparison.find_counterpart(deps.session, provision_id, direction)
+    except comparison.ComparisonError as exc:
+        raise ModelRetry(str(exc)) from exc
+    if found.match is not None:
+        _remember(deps, found.match, "find_counterpart")
+    return CounterpartResult(
+        provision_id=found.source.provision_id,
+        direction=found.direction,
+        target_version=_version_info(found.target_version) if found.target_version else None,
+        match_provision_id=found.match.provision_id if found.match else None,
+        match_citation=found.match.citation if found.match else None,
+        match_text=found.match.text[:_PROVISION_TEXT_CHARS] if found.match else None,
+        method=found.pairing.method.value if found.pairing else None,
+        score=found.pairing.score if found.pairing else None,
+        needs_review=bool(found.pairing and found.pairing.needs_review),
+        alternatives=[
+            CounterpartCandidate(provision_id=ref.provision_id, citation=ref.citation, score=score)
+            for ref, score in found.alternatives
+        ],
+        notes=found.notes,
+    )
 
 
 @traced("get_document_history")
@@ -590,9 +734,7 @@ def get_document_history(ctx: RunContext[AgentDeps], work: str) -> HistoryResult
         work: Work id, document id, or document number.
     """
     deps = ctx.deps
-    found = _resolve_work(deps, work)
-    if found is None:
-        raise ModelRetry(f"no legal work {work!r} in the verified store")
+    found = _require_work(deps, work)
     amendments = find_amendments.__wrapped__(ctx, found.id)  # type: ignore[attr-defined]
     relationships = sorted(
         [*amendments.affecting_this_work, *amendments.made_by_this_work],
@@ -617,6 +759,7 @@ ALL_TOOLS: list[Tool[AgentDeps]] = [
     Tool(resolve_citation),
     Tool(check_legal_status),
     Tool(find_amendments),
+    Tool(find_counterpart),
     Tool(compare_provisions),
     Tool(get_document_history),
 ]

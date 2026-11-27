@@ -359,6 +359,8 @@ class UpdateJob(TimestampMixin, Base):
     proposed_version_id: Mapped[str | None] = mapped_column(sa.ForeignKey("legal_versions.id"))
     previous_hash: Mapped[str | None] = mapped_column(HASH)
     new_hash: Mapped[str | None] = mapped_column(HASH)
+    # The discovered document's raw files in the raw store, kept so an approved proposal can be applied.
+    input: Mapped[dict[str, Any] | None]
     diff: Mapped[dict[str, Any] | None]
     impact_report: Mapped[dict[str, Any] | None]
     validation_report: Mapped[dict[str, Any] | None]

@@ -17,10 +17,12 @@ from sqlalchemy.orm import Session
 from vietlaw.agent.ledger import EvidenceLedger
 from vietlaw.agent.schemas import AnswerStatus, BasisRole, LegalAnswer
 from vietlaw.db import models as m
+from vietlaw.db.enums import VersionStatus
 from vietlaw.ingest.text import strip_accents
 
 # Long enough that boilerplate ("theo quy định tại") cannot pass as evidence; about one clause fragment.
 _MIN_QUOTE_CHARS = 30
+_MIN_FRAGMENT_CHARS = 15  # each piece of a quote elided with '...'
 
 
 class IssueCode(StrEnum):
@@ -51,6 +53,47 @@ def _squash(text: str) -> str:
     return " ".join(text.lower().split())
 
 
+def _divergence(quote: str, text: str) -> str:
+    """Where a rejected quote stops matching the provision, so the model (and the trace) can see what to fix."""
+    low, high = 0, len(quote)
+    while low < high:  # longest prefix of the quote found in the text; "is a substring" is monotone in length
+        middle = (low + high + 1) // 2
+        if quote[:middle] in text:
+            low = middle
+        else:
+            high = middle - 1
+    low = quote.rfind(" ", 0, low) + 1 if low < len(quote) else low  # report whole words, not half of one
+    if low < 12:
+        return "its opening words do not occur there. Copy one continuous passage exactly, without rewording"
+    position = text.index(quote[:low]) + low
+    return (
+        f"it matches up to '…{quote[max(0, low - 40) : low]}', then continues '{quote[low : low + 40]}' "
+        f"where the provision reads '{text[position : position + 40]}'"
+    )
+
+
+def quote_problem(quote: str, text: str) -> str | None:
+    """None when the quote is verbatim; otherwise what is wrong with it. Both arguments are already squashed.
+
+    A quote may leave passages out with '...': every remaining fragment must then occur verbatim, in the
+    order quoted. Nothing is matched loosely, so each quoted word is still the provision's own.
+    """
+    fragments = [part.strip(" []()") for part in quote.split("...")]
+    fragments = [part for part in fragments if part]
+    if len(fragments) <= 1:
+        return None if quote in text else _divergence(quote, text)
+    position = 0
+    for fragment in fragments:
+        if len(fragment) < _MIN_FRAGMENT_CHARS:
+            return f"the fragment '{fragment}' between ellipses is too short to verify"
+        found = text.find(fragment, position)
+        if found < 0:
+            where = "does not occur" if fragment not in text else "occurs only before the preceding fragment"
+            return f"the fragment starting '{fragment[:40]}' {where}; " + _divergence(fragment, text)
+        position = found + len(fragment)
+    return None
+
+
 def verify_answer(answer: LegalAnswer, ledger: EvidenceLedger, session: Session) -> list[VerificationIssue]:
     if answer.status is AnswerStatus.ABSTAINED and not answer.legal_basis:
         return []
@@ -73,11 +116,11 @@ def verify_answer(answer: LegalAnswer, ledger: EvidenceLedger, session: Session)
         if len(quote) < _MIN_QUOTE_CHARS:
             issues.append(VerificationIssue(IssueCode.QUOTE_TOO_SHORT, "evidence_text is too short to verify", index))
             ok = False
-        elif quote not in _squash(provision.exact_text):
+        elif (problem := quote_problem(quote, _squash(provision.exact_text))) is not None:
             issues.append(
                 VerificationIssue(
                     IssueCode.QUOTE_NOT_FOUND,
-                    f"evidence_text is not a verbatim quote of {basis.provision_id}",
+                    f"evidence_text is not a verbatim quote of {basis.provision_id}: {problem}",
                     index,
                 )
             )
@@ -98,8 +141,10 @@ def verify_answer(answer: LegalAnswer, ledger: EvidenceLedger, session: Session)
         if basis.role is BasisRole.APPLICABLE:
             version = session.get(m.LegalVersion, provision.legal_version_id)
             day = answer.applicable_date
-            if version is None or not (
-                version.valid_from <= day and (version.valid_to is None or version.valid_to > day)
+            if (
+                version is None
+                or version.status is VersionStatus.DRAFT
+                or not (version.valid_from <= day and (version.valid_to is None or version.valid_to > day))
             ):
                 window = f"{version.valid_from} → {version.valid_to or 'open'}" if version else "unknown"
                 issues.append(
@@ -120,7 +165,13 @@ def verify_answer(answer: LegalAnswer, ledger: EvidenceLedger, session: Session)
     for point in answer.key_points:
         bad = [i for i in point.basis if i < 0 or i >= len(answer.legal_basis)]
         if bad:
-            issues.append(VerificationIssue(IssueCode.BAD_BASIS_INDEX, f"key point cites missing basis {bad}"))
+            valid = f"0-{len(answer.legal_basis) - 1}" if answer.legal_basis else "none: legal_basis is empty"
+            issues.append(
+                VerificationIssue(
+                    IssueCode.BAD_BASIS_INDEX,
+                    f"key point cites basis index {bad}, but legal_basis indexes are 0-based (valid: {valid})",
+                )
+            )
         elif not point.basis:
             issues.append(
                 VerificationIssue(IssueCode.POINT_WITHOUT_BASIS, f"key point has no basis: {point.statement[:80]!r}")

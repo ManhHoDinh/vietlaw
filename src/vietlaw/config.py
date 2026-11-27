@@ -7,7 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, SecretStr, model_validator
+from pydantic import AliasChoices, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -70,6 +70,12 @@ class Settings(BaseSettings):
     llm_fast_model: str = "anthropic:claude-haiku-5-5"
     # Read from ANTHROPIC_API_KEY (also in .env). Unset: the Anthropic SDK's own credential lookup applies.
     anthropic_api_key: SecretStr | None = Field(default=None, validation_alias="ANTHROPIC_API_KEY")
+    # An OpenAI-compatible endpoint (vLLM, Ollama, a hosted gateway) for `openai:<model>` model strings.
+    llm_base_url: str | None = None
+    # Also read from MODEL_PROXY_API_KEY, the short-lived key `kaggle benchmarks auth` writes to .env.
+    llm_api_key: SecretStr | None = Field(
+        default=None, validation_alias=AliasChoices("VIETLAW_LLM_API_KEY", "MODEL_PROXY_API_KEY")
+    )
     agent_max_tool_calls: int = Field(default=8, ge=1, le=32)
     agent_max_consecutive_web_calls: int = Field(default=3, ge=0, le=10)
     agent_timeout_seconds: float = Field(default=120.0, gt=0)
@@ -77,9 +83,19 @@ class Settings(BaseSettings):
     agent_effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
     agent_max_output_tokens: int = Field(default=16000, ge=1024, le=128000)
     agent_max_total_tokens: int = Field(default=400_000, ge=10_000)  # per-run cost ceiling
-    agent_output_repairs: int = Field(default=1, ge=0, le=3)  # verifier-driven repair attempts before abstaining
+    # Attempts to repair an answer before abstaining. Verifier rejections and output that does not fit the
+    # answer schema both count, so 1 left no room for a real citation fix after a formatting slip.
+    agent_output_repairs: int = Field(default=2, ge=0, le=3)
     # On a safety decline, let the API re-run the request on a fallback model (server-side, "default" routing).
     agent_refusal_fallbacks: bool = True
+
+    # Update workflow (M6). Regression queries are compared between the released and the staged index.
+    update_regression_queries: Path = Path("eval/retrieval_smoke_v0.jsonl")
+    update_regression_tolerance: float = Field(default=0.02, ge=0, le=1)  # allowed drop in hit@5 / MRR@10
+    update_impact_eval_files: list[Path] = Field(
+        default_factory=lambda: [Path("eval/retrieval_smoke_v0.jsonl"), Path("eval/agent_demo_v0.jsonl")]
+    )
+    update_max_new_per_check: int = Field(default=5, ge=1, le=100)
 
     # Required for administrative update/release endpoints (FR-25).
     admin_api_token: SecretStr | None = None

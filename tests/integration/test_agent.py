@@ -10,6 +10,7 @@ from typing import Any
 
 import pytest
 import sqlalchemy as sa
+from pydantic_ai.exceptions import UserError
 from pydantic_ai.messages import ModelMessage, ModelResponse, TextPart, ToolCallPart
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 from qdrant_client import QdrantClient
@@ -121,7 +122,7 @@ def test_verified_answer_is_returned_and_traced(db_session: Session, retriever: 
     assert outcome.status == "answered"
     assert outcome.answer.legal_basis[0].provision_id == NEW_CLAUSE
     run = db_session.get(m.AgentRun, outcome.run_id)
-    assert run is not None and run.status == "answered" and run.prompt_version == "research-v1"
+    assert run is not None and run.status == "answered" and run.prompt_version == "research-v3"
     assert run.verification == []
     steps = db_session.scalars(sa.select(m.AgentStep).where(m.AgentStep.run_id == run.id)).all()
     assert [(s.seq, s.tool) for s in steps] == [(1, "hybrid_search")]
@@ -240,12 +241,12 @@ def test_tool_error_is_returned_to_the_model(db_session: Session, retriever: Ret
 def test_missing_credentials_are_reported_as_an_error_run(
     db_session: Session, retriever: Retriever, settings: Settings, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    configured = settings.model_copy(update={"llm_model": "anthropic:claude-sonnet-5-5", "anthropic_api_key": None})
-    outcome = run_research(db_session, "Câu hỏi", settings=configured, retriever=retriever, actor="test", today=TODAY)
-    db_session.commit()
+    def no_credentials(_messages: list[ModelMessage], _info: AgentInfo) -> ModelResponse:
+        raise UserError("no Anthropic credentials: set ANTHROPIC_API_KEY or run `ant auth login`")
+
+    outcome = _run(db_session, retriever, settings, FunctionModel(no_credentials, model_name="scripted"))
     assert outcome.status == "error"
-    assert outcome.error is not None and "ANTHROPIC_API_KEY" in outcome.error
+    assert outcome.error is not None and "ant auth login" in outcome.error
     assert outcome.answer.status.value == "abstained"
     run = db_session.get(m.AgentRun, outcome.run_id)
     assert run is not None and run.status == "error"
@@ -285,3 +286,75 @@ def test_boilerplate_quote_is_too_short(db_session: Session, retriever: Retrieve
     outcome = _run(db_session, retriever, settings, model)
     assert outcome.status == "abstained_unverified"
     assert "quote_too_short" in {i.code.value for i in outcome.issues}
+
+
+def test_old_new_comparison_uses_counterpart_and_diff_tools(
+    db_session: Session, retriever: Retriever, settings: Settings
+) -> None:
+    """UC3: the old provision is never searched for; find_counterpart retrieves it, so it can be cited."""
+    counterpart = ModelResponse(parts=[ToolCallPart("find_counterpart", {"provision_id": NEW_ARTICLE})])
+    compare = ModelResponse(
+        parts=[ToolCallPart("compare_provisions", {"old_provision_id": OLD_ARTICLE, "new_provision_id": NEW_ARTICLE})]
+    )
+    answer = _answer(
+        conclusion="Thời gian nghỉ tăng từ 12 ngày lên 14 ngày.",
+        key_points=[
+            {"statement": "Hiện nay được nghỉ 14 ngày.", "basis": [0]},
+            {"statement": "Trước ngày 01/01/2021 được nghỉ 12 ngày.", "basis": [1]},
+        ],
+        legal_basis=[
+            _answer()["legal_basis"][0],
+            {"provision_id": OLD_ARTICLE, "citation": "Điều 1 Luật Thử nghiệm (1/2010/QH12)",
+             "evidence_text": "Người lao động được nghỉ 12 ngày.", "role": "historical"},
+        ],
+        comparison={
+            "old_version_id": "ver:1-2010-qh12:2011-01-01",
+            "new_version_id": "ver:2-2020-qh14:2021-01-01",
+            "changes": [{"description": "12 ngày → 14 ngày", "old_basis": 1, "new_basis": 0}],
+        },
+    )  # fmt: skip
+    model = scripted(_search_call(), counterpart, compare, lambda _m, info: _final(info, answer))
+    outcome = _run(db_session, retriever, settings, model)
+
+    assert outcome.status == "answered" and outcome.issues == []
+    assert outcome.answer.comparison is not None
+    steps = db_session.scalars(
+        sa.select(m.AgentStep).where(m.AgentStep.run_id == outcome.run_id).order_by(m.AgentStep.seq)
+    ).all()
+    assert [s.tool for s in steps] == ["hybrid_search", "find_counterpart", "compare_provisions"]
+    assert steps[1].summary["match_provision_id"] == OLD_ARTICLE
+    assert steps[2].summary["identical"] is False
+    assert "changed_deadline" in str(steps[2].summary["signals"])
+
+
+def test_version_tools_report_the_law_that_applied_instead(
+    db_session: Session, retriever: Retriever, settings: Settings
+) -> None:
+    """UC4: asked about the new law on a date before it took effect, the tools name the law in force then."""
+    as_of = "2020-06-01"
+    status = ModelResponse(parts=[ToolCallPart("check_legal_status", {"work": "2/2020/QH14", "as_of": as_of})])
+    version = ModelResponse(parts=[ToolCallPart("get_legal_version", {"work": "2/2020/QH14", "as_of": as_of})])
+    missing = ModelResponse(parts=[ToolCallPart("find_counterpart", {"provision_id": OLD_ARTICLE})])
+    abstain = _answer(status="abstained", key_points=[], legal_basis=[])
+    model = scripted(status, version, missing, lambda _m, info: _final(info, abstain))
+    outcome = _run(db_session, retriever, settings, model)
+
+    steps = db_session.scalars(
+        sa.select(m.AgentStep).where(m.AgentStep.run_id == outcome.run_id).order_by(m.AgentStep.seq)
+    ).all()
+    assert [s.error for s in steps] == [None, None, None]
+    assert steps[0].summary["status"] == "not_yet_effective"
+    assert "ver:1-2010-qh12:2011-01-01" in str(steps[0].summary["related"])
+    assert steps[1].summary["in_force"] is None and "effective_date" in str(steps[1].summary["evidence"])
+    assert steps[2].summary["match_provision_id"] is None  # nothing stored before the 2010 law
+
+
+def test_law_title_instead_of_number_gets_a_usable_hint(
+    db_session: Session, retriever: Retriever, settings: Settings
+) -> None:
+    by_title = ModelResponse(parts=[ToolCallPart("get_legal_version", {"work": "Luật Thử nghiệm"})])
+    abstain = _answer(status="abstained", key_points=[], legal_basis=[])
+    outcome = _run(db_session, retriever, settings, scripted(by_title, lambda _m, info: _final(info, abstain)))
+    [step] = db_session.scalars(sa.select(m.AgentStep).where(m.AgentStep.run_id == outcome.run_id)).all()
+    assert step.error is not None and "document number" in step.error
+    assert "work:1-2010-qh12" in step.error and "work:2-2020-qh14" in step.error

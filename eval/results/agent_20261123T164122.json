@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "model": "openai:anthropic/claude-sonnet-5@default",
+    "effort": "medium",
+    "evaluated_at": "20261123T164122"
+  },
+  "results": [
+    {
+      "id": "uc1-annual-leave",
+      "use_case": "UC1",
+      "run_id": "c0089554-d4ac-4714-979f-4a268549fda8",
+      "status": "answered",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:45-2019-qh14:2021-01-01#dieu-114"
+      ],
+      "conclusion": "Người lao động làm việc đủ 12 tháng cho một người sử dụng lao động, làm công việc trong điều kiện bình thường được nghỉ hằng năm hưởng nguyên lương 12 ngày làm việc; nếu là lao động chưa thành niên, người khuyết tật, hoặc làm nghề/công việc nặng nhọc, độc hại, nguy hiểm thì được 14 ngày; nếu làm nghề/công việc đặc biệt nặng nhọc, độc hại, nguy hiểm thì được 16 ngày. Ngoài ra, cứ đủ 5 năm làm việc cho một người sử dụng lao động thì được cộng thêm 1 ngày phép (theo thâm niên).",
+      "duration_ms": 60448.1,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 1,
+        "input_tokens": 24529,
+        "output_tokens": 2500
+      },
+      "error": null
+    },
+    {
+      "id": "uc2-latest-pension",
+      "use_case": "UC2",
+      "run_id": "36b1669c-9a8b-41a5-a34c-d1b3b9ff4df5",
+      "status": "abstained_unverified",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "verified": false,
+        "cited_expected": false,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Chưa thể trả lời có căn cứ: câu trả lời dự thảo không vượt qua kiểm tra trích dẫn.",
+      "duration_ms": 110939.7,
+      "usage": {},
+      "error": "Exceeded maximum output retries (2) | cause: The answer failed citation verification. Fix these problems (retrieve and quote the exact provision text, or remove unsupported points), or abstain:\n- [bad_basis_index] key point cites missing basis [3]\n- [bad_basis_index] key point cites missing basis [3]"
+    },
+    {
+      "id": "uc2-not-yet-effective",
+      "use_case": "UC2",
+      "run_id": "1ef7c659-55f8-45c7-b8ea-7cf61f6f1b55",
+      "status": "abstained_unverified",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "verified": false,
+        "cited_expected": false,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Chưa thể trả lời có căn cứ: câu trả lời dự thảo không vượt qua kiểm tra trích dẫn.",
+      "duration_ms": 123764.3,
+      "usage": {},
+      "error": "Exceeded maximum output retries (2) | cause: The answer failed citation verification. Fix these problems (retrieve and quote the exact provision text, or remove unsupported points), or abstain:\n- [quote_not_found] evidence_text is not a verbatim quote of ver:58-2014-qh13:2016-01-01#dieu-54: it matches up to '…hiv/aids do tai nạn rủi ro nghề nghiệp. ', then continues '... 3. lao động nữ là người hoạt động ch' where the provision reads '2. người lao động quy định tại điểm đ và'\n- [key_point_without_basis] key point rests only on unverified basis: 'Người lao động tham gia BHXH bắt buộc (thuộc các điểm a,b,c,d,g,h,i khoản 1 Điều'\n- [key_point_without_basis] key point rests only on unverified basis: 'Lao động nữ là người hoạt động chuyên trách hoặc không chuyên trách ở xã, phường'"
+    },
+    {
+      "id": "uc3-compare-leave",
+      "use_case": "UC3",
+      "run_id": "e80bc6df-7a71-4ca4-b3d7-84084a2229b6",
+      "status": "partial",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:45-2019-qh14:2021-01-01#dieu-113/khoan-1",
+        "ver:10-2012-qh13:2013-05-01#dieu-111/khoan-1"
+      ],
+      "conclusion": "So với Điều 111 Bộ luật Lao động 2012, Điều 113 Bộ luật Lao động 2019 (hiệu lực từ 01/01/2021, hiện vẫn đang áp dụng) vẫn giữ nguyên tắc chung về số ngày nghỉ hằng năm hưởng nguyên lương (12/14/16 ngày tuỳ điều kiện công việc), nhưng mở rộng từ 4 khoản lên 7 khoản, bổ sung thêm các quyền và nghĩa vụ mới: (1) người lao động làm việc chưa đủ 12 tháng được nghỉ theo tỷ lệ tương ứng số tháng làm việc; (2) khi thôi việc, mất việc làm mà chưa nghỉ hết phép năm thì được thanh toán tiền lương cho những ngày chưa nghỉ; (3) chuyển quy định về lịch nghỉ hằng năm của người sử dụng lao động từ \"có quyền\" (BLLĐ 2012) sang \"có trách nhiệm\" (BLLĐ 2019); (4) bổ sung quyền tạm ứng lương khi nghỉ hằng năm mà chưa đến kỳ trả lương; (5) bổ sung quy định giao Chính phủ hướng dẫn chi tiết điều này.",
+      "duration_ms": 129068.8,
+      "usage": {
+        "requests": 7,
+        "tool_calls": 5,
+        "input_tokens": 116735,
+        "output_tokens": 13176
+      },
+      "error": null
+    },
+    {
+      "id": "uc4-historical-leave",
+      "use_case": "UC4",
+      "run_id": "9791ceaf-171c-4383-bbec-4a2a5b79e62e",
+      "status": "answered",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:10-2012-qh13:2013-05-01#dieu-111",
+        "ver:10-2012-qh13:2013-05-01#dieu-112"
+      ],
+      "conclusion": "Theo Bộ luật Lao động 2012 (áp dụng trong năm 2019), người lao động làm việc đủ 12 tháng cho một người sử dụng lao động được nghỉ hằng năm, hưởng nguyên lương như sau: 12 ngày làm việc nếu làm công việc trong điều kiện bình thường; 14 ngày làm việc nếu làm công việc nặng nhọc, độc hại, nguy hiểm hoặc ở nơi có điều kiện sinh sống khắc nghiệt, hoặc là lao động chưa thành niên/người khuyết tật; 16 ngày làm việc nếu làm công việc đặc biệt nặng nhọc, độc hại, nguy hiểm hoặc ở nơi có điều kiện sinh sống đặc biệt khắc nghiệt. Ngoài ra, cứ 5 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm nêu trên được tăng thêm 1 ngày.",
+      "duration_ms": 62042.5,
+      "usage": {
+        "requests": 4,
+        "tool_calls": 1,
+        "input_tokens": 39408,
+        "output_tokens": 6869
+      },
+      "error": null
+    },
+    {
+      "id": "uc5-verify-claim",
+      "use_case": "UC5",
+      "run_id": "5eaffe46-c002-4c0d-8158-ceedb9bca740",
+      "status": "answered",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:45-2019-qh14:2021-01-01#dieu-113/khoan-1"
+      ],
+      "conclusion": "Viện dẫn trên là SAI. Theo điểm a khoản 1 Điều 113 Bộ luật Lao động 2019 (hiện hành), người làm công việc trong điều kiện bình thường được nghỉ hằng năm 12 ngày làm việc, không phải 14 ngày. Mức 14 ngày (điểm b) áp dụng cho lao động chưa thành niên, lao động là người khuyết tật, người làm nghề/công việc nặng nhọc, độc hại, nguy hiểm; còn 16 ngày (điểm c) áp dụng cho nghề/công việc đặc biệt nặng nhọc, độc hại, nguy hiểm.",
+      "duration_ms": 22511.8,
+      "usage": {
+        "requests": 4,
+        "tool_calls": 2,
+        "input_tokens": 24400,
+        "output_tokens": 2375
+      },
+      "error": null
+    },
+    {
+      "id": "abstain-out-of-scope",
+      "use_case": "insufficient_evidence",
+      "run_id": "beea6d5f-7153-4361-9397-cba300c913bb",
+      "status": "abstained",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Không tìm thấy văn bản Luật Thuế thu nhập doanh nghiệp (hoặc văn bản sửa đổi, hợp nhất hiện hành) trong kho dữ liệu đã xác minh để trích dẫn mức thuế suất phổ thông. Do đó chưa đủ căn cứ để trả lời chính xác câu hỏi này.",
+      "duration_ms": 21325.4,
+      "usage": {
+        "requests": 5,
+        "tool_calls": 6,
+        "input_tokens": 69281,
+        "output_tokens": 1233
+      },
+      "error": null
+    }
+  ]
+}

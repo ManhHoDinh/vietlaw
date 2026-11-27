@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "model": "openai:anthropic/claude-sonnet-5@default",
+    "effort": "medium",
+    "evaluated_at": "20261123T161549"
+  },
+  "results": [
+    {
+      "id": "uc1-annual-leave",
+      "use_case": "UC1",
+      "run_id": "4cecac39-bf6b-4698-9012-c642b39d40e9",
+      "status": "answered",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:45-2019-qh14:2021-01-01#dieu-113"
+      ],
+      "conclusion": "Người lao động làm việc đủ 12 tháng cho một người sử dụng lao động được nghỉ hằng năm hưởng nguyên lương với số ngày tùy theo tính chất công việc: 12 ngày làm việc (điều kiện bình thường), 14 ngày làm việc (lao động chưa thành niên, người khuyết tật, nghề/công việc nặng nhọc, độc hại, nguy hiểm), hoặc 16 ngày làm việc (nghề/công việc đặc biệt nặng nhọc, độc hại, nguy hiểm). Ngoài ra, theo Điều 114 Bộ luật Lao động, cứ đủ 5 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm được tăng thêm tương ứng 1 ngày.",
+      "duration_ms": 50984.7,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 1,
+        "input_tokens": 25401,
+        "output_tokens": 2346
+      },
+      "error": null
+    },
+    {
+      "id": "uc2-latest-pension",
+      "use_case": "UC2",
+      "run_id": "c203a060-fc81-4a13-b9dd-0bee942e8cd5",
+      "status": "limit_exceeded",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "verified": true,
+        "cited_expected": false,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Chưa thể trả lời có căn cứ: vượt quá giới hạn số bước tra cứu trước khi có đủ căn cứ.",
+      "duration_ms": 13513.1,
+      "usage": {},
+      "error": "The next tool call(s) would exceed the tool_calls_limit of 8 (tool_calls=9). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits"
+    },
+    {
+      "id": "uc2-not-yet-effective",
+      "use_case": "UC2",
+      "run_id": "5b24106d-4ea4-4592-b721-1675f0d3505b",
+      "status": "limit_exceeded",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "verified": true,
+        "cited_expected": false,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Chưa thể trả lời có căn cứ: vượt quá giới hạn số bước tra cứu trước khi có đủ căn cứ.",
+      "duration_ms": 13952.4,
+      "usage": {},
+      "error": "The next tool call(s) would exceed the tool_calls_limit of 8 (tool_calls=9). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits"
+    },
+    {
+      "id": "uc3-compare-leave",
+      "use_case": "UC3",
+      "run_id": "e7b0ec94-b4e2-4cfb-9563-fecc1db20017",
+      "status": "abstained_unverified",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "verified": true,
+        "cited_expected": false,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Chưa thể trả lời có căn cứ: câu trả lời dự thảo không vượt qua kiểm tra trích dẫn.",
+      "duration_ms": 66360.1,
+      "usage": {},
+      "error": "Exceeded maximum output retries (1)"
+    },
+    {
+      "id": "uc4-historical-leave",
+      "use_case": "UC4",
+      "run_id": "8ed45b5d-2808-49c3-9552-3396a7f20047",
+      "status": "abstained_unverified",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "verified": true,
+        "cited_expected": false,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": false
+      },
+      "cited": [],
+      "conclusion": "Chưa thể trả lời có căn cứ: câu trả lời dự thảo không vượt qua kiểm tra trích dẫn.",
+      "duration_ms": 23936.7,
+      "usage": {},
+      "error": "Exceeded maximum output retries (1)"
+    },
+    {
+      "id": "uc5-verify-claim",
+      "use_case": "UC5",
+      "run_id": "f9a17e05-5057-410a-bae4-3339c5544228",
+      "status": "answered",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:45-2019-qh14:2021-01-01#dieu-113/khoan-1"
+      ],
+      "conclusion": "Viện dẫn trên là không chính xác. Theo điểm a khoản 1 Điều 113 Bộ luật Lao động 2019 (đang có hiệu lực), người lao động làm việc đủ 12 tháng cho một người sử dụng lao động, làm công việc trong điều kiện bình thường thì được nghỉ hằng năm 12 ngày làm việc, không phải 14 ngày. Mức 14 ngày áp dụng cho nhóm khác (lao động chưa thành niên, người khuyết tật, người làm nghề/công việc nặng nhọc, độc hại, nguy hiểm).",
+      "duration_ms": 22984.9,
+      "usage": {
+        "requests": 4,
+        "tool_calls": 2,
+        "input_tokens": 24289,
+        "output_tokens": 2523
+      },
+      "error": null
+    },
+    {
+      "id": "abstain-out-of-scope",
+      "use_case": "insufficient_evidence",
+      "run_id": "87f178e8-0af8-4151-96ea-3c0089ad8bff",
+      "status": "limit_exceeded",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Chưa thể trả lời có căn cứ: vượt quá giới hạn số bước tra cứu trước khi có đủ căn cứ.",
+      "duration_ms": 18204.3,
+      "usage": {},
+      "error": "The next tool call(s) would exceed the tool_calls_limit of 8 (tool_calls=9). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits"
+    }
+  ]
+}

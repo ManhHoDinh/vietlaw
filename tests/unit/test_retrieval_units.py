@@ -120,7 +120,19 @@ def test_explicit_anthropic_key_builds_a_provider_model(monkeypatch: pytest.Monk
     from vietlaw.config import Settings
 
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    assert resolve_model(Settings(_env_file=None)) == "anthropic:claude-sonnet-5-5"  # pyright: ignore[reportCallIssue]
+    # No key: the SDK-built client resolves credentials (API key, auth token, or `ant auth login` profile).
+    keyless = resolve_model(Settings(_env_file=None))  # pyright: ignore[reportCallIssue]
+    assert isinstance(keyless, AnthropicModel) and keyless.model_name == "claude-sonnet-5-5"
+    assert resolve_model(Settings(_env_file=None, llm_model="openai:gpt-x")) == "openai:gpt-x"  # pyright: ignore[reportCallIssue]
+    from pydantic import SecretStr
+    from pydantic_ai.models.openai import OpenAIChatModel
+
+    endpoint = {"llm_model": "openai:vietlaw-llm", "llm_base_url": "https://example.test/v1"}
+    hosted = resolve_model(
+        Settings(_env_file=None).model_copy(update={**endpoint, "llm_api_key": SecretStr("k")})  # pyright: ignore[reportCallIssue]
+    )
+    assert isinstance(hosted, OpenAIChatModel) and hosted.model_name == "vietlaw-llm"
+    assert str(hosted.base_url).rstrip("/") == "https://example.test/v1"
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-real")
     model = resolve_model(Settings(_env_file=None))  # pyright: ignore[reportCallIssue]
     assert isinstance(model, AnthropicModel) and model.model_name == "claude-sonnet-5-5"
