@@ -191,13 +191,23 @@ def repair_split_syllables(text: str) -> tuple[str, int]:
 
 def _extract_docx(data: bytes) -> ExtractedText:
     import docx  # deferred import
+    from docx.table import Table
 
     document = docx.Document(io.BytesIO(data))
-    paragraphs = [paragraph.text for paragraph in document.paragraphs]
-    for table in document.tables:  # header blocks (issuer / number / date) are usually laid out in tables
-        for row in table.rows:
-            paragraphs.extend(cell.text for cell in row.cells)
-    return ExtractedText(normalize_text("\n".join(paragraphs)), MediaType.DOCX)
+    lines: list[str] = []
+    # Body order matters: the header block (issuer, "Luật số: ...", date) is usually a table at the top, and
+    # metadata extraction reads the number from the first lines.
+    for block in document.iter_inner_content():
+        if isinstance(block, Table):
+            for row in block.rows:
+                previous = None
+                for cell in row.cells:
+                    if cell._tc is not previous:  # pyright: ignore[reportPrivateUsage]  # merged cells repeat per column
+                        lines.append(cell.text)
+                    previous = cell._tc  # pyright: ignore[reportPrivateUsage]
+        else:
+            lines.append(block.text)
+    return ExtractedText(normalize_text("\n".join(lines)), MediaType.DOCX)
 
 
 class _HtmlTextExtractor(HTMLParser):

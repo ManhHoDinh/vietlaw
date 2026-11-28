@@ -108,3 +108,31 @@ def test_media_type_detection() -> None:
     assert media_type_for("x.bin", "application/pdf; charset=utf-8") is MediaType.PDF
     with pytest.raises(UnsupportedFormatError):
         media_type_for("legacy.doc")
+
+
+def test_docx_header_table_is_read_in_body_order() -> None:
+    import io
+
+    import docx
+
+    from vietlaw.ingest.extract import MediaType, extract_text
+
+    document = docx.Document()
+    header = document.add_table(rows=2, cols=2)
+    header.cell(0, 0).text = "QUỐC HỘI"
+    header.cell(0, 1).text = "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+    header.cell(1, 0).text = "Luật số: 24/2026/QH16"
+    header.cell(1, 1).text = "Hà Nội, ngày 24 tháng 8 năm 2026"
+    merged = document.add_table(rows=1, cols=2)
+    merged.cell(0, 0).merge(merged.cell(0, 1)).text = "Một ô gộp"
+    document.add_paragraph("LUẬT")
+    document.add_paragraph("Điều 1. Phạm vi điều chỉnh")
+    buffer = io.BytesIO()
+    document.save(buffer)
+
+    lines = extract_text(buffer.getvalue(), MediaType.DOCX).text.split("\n")
+    assert lines[:4] == [
+        "QUỐC HỘI", "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", "Luật số: 24/2026/QH16", "Hà Nội, ngày 24 tháng 8 năm 2026",
+    ]  # fmt: skip
+    assert lines.count("Một ô gộp") == 1
+    assert lines[-2:] == ["LUẬT", "Điều 1. Phạm vi điều chỉnh"]
