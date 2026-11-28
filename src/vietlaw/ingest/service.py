@@ -15,6 +15,7 @@ from typing import Any
 import sqlalchemy as sa
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
+from sqlalchemy.orm.attributes import flag_modified
 
 from vietlaw.db import models as m
 from vietlaw.db.enums import (
@@ -28,6 +29,7 @@ from vietlaw.db.enums import (
     VersionStatus,
 )
 from vietlaw.ingest import ids
+from vietlaw.ingest.effective import apply_split_dates
 from vietlaw.ingest.extract import ExtractedText, MediaType, extract_text
 from vietlaw.ingest.metadata import (
     DOC_NUMBER,
@@ -203,6 +205,15 @@ class IngestionService:
         if created:
             result.provisions = self._provisions(version, document_id, parsed)
             result.citations = self._citations(version, parsed, number)
+            unplaced = [
+                f"provisions effective on {split.date} could not be identified ({split.location})"
+                for split in apply_split_dates(self.session, version, document)
+                if not split.paths
+            ]
+            if unplaced:
+                issues.extend(unplaced)
+                document.extra = {**document.extra, "issues": list(issues)}
+                flag_modified(document, "extra")  # the stored list is the same object, so force the write
         result.relationships = self._relationships(document, work, version, meta, authority)
         result.closed_versions = self._apply_closures(document, meta, actor)
         self.refresh_document_status(work.id)

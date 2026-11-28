@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 
 from vietlaw.db import models as m
 from vietlaw.db.enums import EntityType, RelationshipType, VersionStatus
+from vietlaw.legal.citations import path_label
 from vietlaw.legal.temporal import in_force_clause, version_in_force, versions_of
 
 _CLOSING = (RelationshipType.REPLACES, RelationshipType.REPEALS)
@@ -151,20 +152,57 @@ def _related_works(session: Session, work: m.LegalWork, as_of: dt.date) -> list[
     return related
 
 
+def _in_gap(day: dt.date, version: m.LegalVersion, as_of: dt.date) -> str | None:
+    """'earlier' / 'later' when ``as_of`` falls between ``day`` and the version's start, else None."""
+    if day < version.valid_from and day <= as_of < version.valid_from:
+        return "earlier"
+    if day > version.valid_from and version.valid_from <= as_of < day:
+        return "later"
+    return None
+
+
 def _split_effective_notes(session: Session, version: m.LegalVersion, as_of: dt.date) -> list[str]:
     """Provisions whose effective date differs from the version's, when the asked date falls in between.
 
-    Ingestion records these clauses ("khoản 1 Điều 1 ... có hiệu lực từ ngày 01/01/2027") on the document but
-    the version has a single start date, so on such a day the version's status is wrong for those provisions.
-    They are disclosed rather than guessed: which provisions are meant is in the quoted clause.
+    Provisions the law dates itself carry ``effective_from`` (set at ingestion): those are named with their
+    ids, so they can be looked up and cited. A dated clause whose provisions could not be identified is
+    quoted instead, rather than guessed.
     """
+    notes: list[str] = []
+    dated = session.scalars(
+        sa.select(m.LegalProvision)
+        .where(
+            m.LegalProvision.legal_version_id == version.id,
+            m.LegalProvision.effective_from.is_not(None),
+            m.LegalProvision.effective_from != version.valid_from,
+        )
+        .order_by(m.LegalProvision.ordinal)
+    ).all()
+    by_day: dict[dt.date, list[m.LegalProvision]] = {}
+    for provision in dated:
+        if provision.effective_from is not None:
+            by_day.setdefault(provision.effective_from, []).append(provision)
+    for day, provisions in sorted(by_day.items()):
+        gap = _in_gap(day, version, as_of)
+        if gap is None:
+            continue
+        paths = {p.path for p in provisions}
+        top = [p for p in provisions if not any(p.path.startswith(f"{other}/") for other in paths)]
+        listed = ", ".join(f"{path_label(p.path)} [{p.id}]" for p in top)
+        if gap == "earlier":
+            notes.append(
+                f"{listed} take(s) effect earlier, on {day}, and apply on {as_of} although {version.id} as a "
+                f"whole starts on {version.valid_from}."
+            )
+        else:
+            notes.append(f"{listed} take(s) effect only on {day} and do not apply yet on {as_of}.")
+
     documents = session.scalars(
         sa.select(m.LegalDocument)
         .join(m.LegalVersionDocument, m.LegalVersionDocument.legal_document_id == m.LegalDocument.id)
         .where(m.LegalVersionDocument.legal_version_id == version.id)
         .order_by(m.LegalDocument.id)
     ).all()
-    notes: list[str] = []
     for document in documents:
         for raw in cast(list[Any], document.extra.get("partial_effective_dates") or []):
             entry = cast(dict[str, Any], raw)
@@ -172,18 +210,14 @@ def _split_effective_notes(session: Session, version: m.LegalVersion, as_of: dt.
                 day = dt.date.fromisoformat(str(entry.get("date")))
             except ValueError:
                 continue
+            if entry.get("provisions") or day in by_day or _in_gap(day, version, as_of) is None:
+                continue  # dated provisions are named above
             clause = " ".join(str(entry.get("snippet") or "").split())[:_SNIPPET_CHARS]
             where = f"{document.id} {entry.get('location') or ''}".strip()
-            if day < version.valid_from and day <= as_of < version.valid_from:
-                notes.append(
-                    f"Some provisions take effect earlier, on {day}, and may already apply on {as_of} although "
-                    f'{version.id} as a whole starts on {version.valid_from} ({where}): "{clause}"'
-                )
-            elif day > version.valid_from and version.valid_from <= as_of < day:
-                notes.append(
-                    f"Some provisions of {version.id} take effect only on {day} and may not apply yet on {as_of} "
-                    f'({where}): "{clause}"'
-                )
+            notes.append(
+                f"Some provisions take effect on {day} instead of {version.valid_from}, and the system could not "
+                f'tell which; check the effectivity clause ({where}): "{clause}"'
+            )
     return notes
 
 

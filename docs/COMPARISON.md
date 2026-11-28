@@ -12,7 +12,13 @@ Which version of a law applied on a date, why, and how a provision changed betwe
 | `version`, `candidates` | The version that applied (if any) and every stored version of the work |
 | `evidence` | The effective-date clause of the version, and the clause of the document that replaced or repealed it, each with document id and provision path |
 | `related` | Laws this one replaced (`predecessor`) or was replaced by (`successor`), with the version of each that applied on `as_of` |
-| `uncertainties` | Unreviewed or low-confidence versions, overlapping versions, unreviewed relationships, missing evidence, partial amendments stored as relationships but not yet merged into the text, and provisions with their own effective date when the asked date falls between that date and the version's start (quoted from the law's effectivity clause) |
+| `uncertainties` | Unreviewed or low-confidence versions, overlapping versions, unreviewed relationships, missing evidence, partial amendments stored as relationships but not yet merged into the text, and provisions with their own effective date when the asked date falls between that date and the version's start (named with their ids; quoted from the effectivity clause when the provisions could not be identified) |
+
+### Provisions with their own effective date
+
+A law can put some provisions in force on another day: "Khoản 1 Điều 1 và khoản 1 Điều 3 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2027" while the rest starts on 01/03/2027. At ingestion (`legal/effective_scope.py`, `ingest/effective.py`) the clause is parsed into provision paths and the date is stored on those provisions and their children (`legal_provisions.effective_from`). Parsing is strict: a trailing "Điều N" applies to every reference before it ("điểm b khoản 1 và khoản 2 Điều 2"), "Điều này" is the effectivity article, and references to another document or that cannot be placed under an article are dropped rather than guessed. Documents stored earlier are dated with `vietlaw provisions backfill-effective` (idempotent).
+
+Those dates are used by the citation verifier (a provision cited as applicable must apply on the answer's date by its own window), by `get_provision`, and by the resolver's uncertainty note. **Search still filters by version:** on 15/01/2027 a default search does not return the early provisions of a law that starts in March; the resolver's note gives their ids so they can be opened with `get_provision`.
 
 `related` is what answers a historical question asked about the wrong law. The 2019 Labour Code on 2020-06-01:
 

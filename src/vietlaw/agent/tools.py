@@ -25,7 +25,7 @@ from vietlaw.db import models as m
 from vietlaw.db.enums import RelationshipType
 from vietlaw.legal import compare as comparison
 from vietlaw.legal.citations import path_label, resolve_citations
-from vietlaw.legal.temporal import versions_of
+from vietlaw.legal.temporal import provision_window, versions_of
 from vietlaw.legal.textdiff import SegmentKind
 from vietlaw.legal.versions import VersionResolution, find_work, resolve_version
 from vietlaw.retrieval.search import SearchMode, SearchRequest
@@ -475,18 +475,19 @@ def get_provision(ctx: RunContext[AgentDeps], provision_id: str) -> ProvisionRes
         .where(m.LegalProvision.parent_provision_id == provision_id)
         .order_by(m.LegalProvision.ordinal)
     ).all()
+    # The provision's own window: the law may put this clause in force on a different date than the version.
+    start, end = provision_window(provision, version) if version else (None, None)
     deps.ledger.add(
         EvidenceRecord(
-            provision.id, provision.legal_version_id, provision.exact_text, citation,
-            version.valid_from if version else None, version.valid_to if version else None, "get_provision",
+            provision.id, provision.legal_version_id, provision.exact_text, citation, start, end, "get_provision",
         )
     )  # fmt: skip
     return ProvisionResult(
         provision_id=provision.id,
         citation=citation,
         version_id=provision.legal_version_id,
-        valid_from=version.valid_from if version else None,
-        valid_to=version.valid_to if version else None,
+        valid_from=start,
+        valid_to=end,
         text=provision.exact_text[:_PROVISION_TEXT_CHARS],
         child_ids=list(children),
     )

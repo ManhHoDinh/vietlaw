@@ -12,6 +12,9 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from tests.integration.test_ingestion import NEW_LAW, OLD_LAW, TODAY, raw_input
+from vietlaw.agent.ledger import EvidenceLedger, EvidenceRecord
+from vietlaw.agent.schemas import AnswerStatus, BasisRole, KeyPoint, LegalAnswer, LegalBasis
+from vietlaw.agent.verifier import verify_answer
 from vietlaw.api.deps import get_db
 from vietlaw.api.main import create_app
 from vietlaw.config import Settings
@@ -323,8 +326,8 @@ LUẬT
 THỬ NGHIỆM HIỆU LỰC
 Căn cứ Hiến pháp;
 Điều 1. Nội dung
-1. Quy định có hiệu lực sớm.
-2. Quy định còn lại.
+1. Quy định này có hiệu lực sớm hơn phần còn lại của Luật.
+2. Quy định còn lại có hiệu lực cùng toàn bộ Luật.
 Điều 2. Hiệu lực thi hành
 1. Luật này có hiệu lực thi hành từ ngày 01 tháng 3 năm 2027, trừ quy định tại khoản 2 Điều này.
 2. Khoản 1 Điều 1 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2027.
@@ -338,12 +341,66 @@ def test_provisions_with_their_own_effective_date_are_disclosed(db_session: Sess
     db_session.commit()
     work = _work(db_session, "7/2026/QH16")
 
+    version = "ver:7-2026-qh16:2027-03-01"
+    early, rest = f"{version}#dieu-1/khoan-1", f"{version}#dieu-1/khoan-2"
+    dated = {p.id: p.effective_from for p in db_session.query(m.LegalProvision).filter_by(legal_version_id=version)}
+    assert dated[early] == dt.date(2027, 1, 1)
+    assert dated[rest] is None and dated[f"{version}#dieu-1"] is None  # only the named clause moves
+    document = db_session.get(m.LegalDocument, "doc:manual:7-2026-qh16")
+    assert document is not None
+    assert document.extra["partial_effective_dates"][0]["provisions"] == ["dieu-1/khoan-1"]
+
     between = resolve_version(db_session, work, dt.date(2027, 1, 15))
     assert between.status is ResolutionStatus.NOT_YET_EFFECTIVE  # the version as a whole still starts in March
     assert "different date" in between.explanation
     [note] = between.uncertainties
-    assert "2027-01-01" in note and "may already apply on 2027-01-15" in note and "Khoản 1 Điều 1" in note
+    assert f"Khoản 1 Điều 1 [{early}]" in note and "apply on 2027-01-15" in note
 
     for day in (dt.date(2026, 12, 31), dt.date(2027, 3, 1)):  # before both dates, and once all of it applies
         outside = resolve_version(db_session, work, day)
         assert outside.uncertainties == [] and "different date" not in outside.explanation
+
+    # The verifier judges each provision on its own date: the early clause is citable as applicable law.
+    ledger = EvidenceLedger()
+    for provision_id in (early, rest):
+        provision = db_session.get(m.LegalProvision, provision_id)
+        assert provision is not None
+        ledger.add(EvidenceRecord(provision_id, version, provision.exact_text, "", None, None, "get_provision"))
+
+    quotes = {
+        "1": "Quy định này có hiệu lực sớm hơn phần còn lại của Luật",
+        "2": "Quy định còn lại có hiệu lực cùng toàn bộ Luật",
+    }
+
+    def basis(provision_id: str, clause: str) -> LegalAnswer:
+        return LegalAnswer(
+            status=AnswerStatus.ANSWERED, conclusion="x", applicable_date=dt.date(2027, 1, 15),
+            key_points=[KeyPoint(statement="x", basis=[0])],
+            legal_basis=[LegalBasis(provision_id=provision_id, citation=f"{clause} Điều 1 Luật số 7/2026/QH16",
+                                    evidence_text=quotes[clause], role=BasisRole.APPLICABLE)],
+        )  # fmt: skip
+
+    assert verify_answer(basis(early, "1"), ledger, db_session) == []
+    issues = verify_answer(basis(rest, "2"), ledger, db_session)
+    assert [i.code.value for i in issues] == [
+        "version_not_in_force_on_date", "key_point_without_basis", "answered_without_applicable_basis",
+    ]  # fmt: skip
+    assert "2027-03-01" in issues[0].message
+
+
+def test_backfill_dates_documents_stored_before(db_session: Session, tmp_path: Path) -> None:
+    from vietlaw.ingest.effective import apply_split_dates
+
+    ensure_default_sources(db_session)
+    IngestionService(db_session, RawStore(tmp_path / "raw"), today=TODAY).ingest(raw_input(SPLIT_LAW), actor="test")
+    early = db_session.get(m.LegalProvision, "ver:7-2026-qh16:2027-03-01#dieu-1/khoan-1")
+    version = db_session.get(m.LegalVersion, "ver:7-2026-qh16:2027-03-01")
+    document = db_session.get(m.LegalDocument, "doc:manual:7-2026-qh16")
+    assert early is not None and version is not None and document is not None
+    early.effective_from = None  # as stored before provision-level dates existed
+    db_session.flush()
+
+    [split] = apply_split_dates(db_session, version, document)
+    assert split.paths == ["dieu-1/khoan-1"] and split.missing == []
+    assert early.effective_from == dt.date(2027, 1, 1)
+    assert apply_split_dates(db_session, version, document)[0].paths == ["dieu-1/khoan-1"]  # idempotent

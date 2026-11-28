@@ -17,8 +17,8 @@ from sqlalchemy.orm import Session
 from vietlaw.agent.ledger import EvidenceLedger
 from vietlaw.agent.schemas import AnswerStatus, BasisRole, LegalAnswer
 from vietlaw.db import models as m
-from vietlaw.db.enums import VersionStatus
 from vietlaw.ingest.text import strip_accents
+from vietlaw.legal.temporal import provision_applies, provision_window
 
 # Long enough that boilerplate ("theo quy định tại") cannot pass as evidence; about one clause fragment.
 _MIN_QUOTE_CHARS = 30
@@ -160,17 +160,17 @@ def verify_answer(answer: LegalAnswer, ledger: EvidenceLedger, session: Session)
         if basis.role is BasisRole.APPLICABLE:
             version = session.get(m.LegalVersion, provision.legal_version_id)
             day = answer.applicable_date
-            if (
-                version is None
-                or version.status is VersionStatus.DRAFT
-                or not (version.valid_from <= day and (version.valid_to is None or version.valid_to > day))
-            ):
-                window = f"{version.valid_from} → {version.valid_to or 'open'}" if version else "unknown"
+            # Provision-level: a clause the law puts in force on its own date counts from that date.
+            if version is None or not provision_applies(provision, version, day):
+                if version is None:
+                    window = "unknown"
+                else:
+                    start, end = provision_window(provision, version)
+                    window = f"{start} → {end or 'open'}"
                 issues.append(
                     VerificationIssue(
                         IssueCode.NOT_IN_FORCE,
-                        f"{basis.provision_id} is marked applicable but its version ({window}) "
-                        f"is not in force on {day}",
+                        f"{basis.provision_id} is marked applicable but it applies only {window}, not on {day}",
                         index,
                     )
                 )

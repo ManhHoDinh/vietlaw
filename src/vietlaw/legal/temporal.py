@@ -3,6 +3,9 @@
 A version applies on day d when valid_from <= d < valid_to (valid_to NULL = still open) and it is not a
 draft (a version whose release was rolled back). This is the single definition used by retrieval filters,
 citation resolution, and the agent's tools.
+
+A provision normally shares its version's window. When the law puts it in force on another date ("khoản 1
+Điều 1 có hiệu lực từ ..."), ingestion stores that date on the provision and provision_applies uses it.
 """
 
 from __future__ import annotations
@@ -45,3 +48,17 @@ def latest_version(session: Session, work_id: str) -> m.LegalVersion | None:
         .where(m.LegalVersion.legal_work_id == work_id)
         .order_by(m.LegalVersion.valid_from.desc())
     ).first()
+
+
+def provision_window(provision: m.LegalProvision, version: m.LegalVersion) -> tuple[dt.date, dt.date | None]:
+    """[start, end) of a provision: its own effective date when the law gives it one, else its version's."""
+    start = provision.effective_from or version.valid_from
+    end = provision.effective_to or version.valid_to
+    return start, end
+
+
+def provision_applies(provision: m.LegalProvision, version: m.LegalVersion, as_of: dt.date) -> bool:
+    if version.status is VersionStatus.DRAFT:
+        return False
+    start, end = provision_window(provision, version)
+    return start <= as_of and (end is None or end > as_of)

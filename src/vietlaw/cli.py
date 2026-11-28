@@ -25,6 +25,7 @@ from vietlaw.eval.agent import load_cases, run_cases
 from vietlaw.eval.alignment import evaluate, load_gold
 from vietlaw.eval.retrieval import load_queries, run_mode, summarize
 from vietlaw.eval.update import run_update_benchmark
+from vietlaw.ingest.effective import apply_split_dates
 from vietlaw.ingest.extract import media_type_for
 from vietlaw.ingest.raw_store import RawStore
 from vietlaw.ingest.service import IngestionService, IngestResult, RawInput, RawPart
@@ -116,6 +117,10 @@ def main(argv: list[str] | None = None) -> int:
     ask.add_argument("--as-of", type=dt.date.fromisoformat, default=None)
     ask.add_argument("--json", action="store_true", help="print the full structured answer")
 
+    provisions_cmd = commands.add_parser("provisions", help="maintenance of stored provisions")
+    provisions_cmd.add_argument(
+        "action", choices=["backfill-effective"], help="date provisions that their law puts in force on a different day"
+    )
     resolve = commands.add_parser("resolve", help="which version of a law applied on a date, with evidence")
     resolve.add_argument("work", help="work id, document id, or document number such as 45/2019/QH14")
     resolve.add_argument("--as-of", type=dt.date.fromisoformat, default=None)
@@ -167,6 +172,8 @@ def main(argv: list[str] | None = None) -> int:
         return _ask_command(args, settings)
     if args.command == "update":
         return _update_command(args, settings)
+    if args.command == "provisions":
+        return _backfill_effective()
     if args.command == "resolve":
         return _resolve_command(args)
     if args.command == "compare":
@@ -376,6 +383,26 @@ def _update_command(args: argparse.Namespace, settings: Settings) -> int:
             raise SystemExit(str(exc)) from exc
         _print_job(job)
         return 0 if job.status not in {UpdateJobStatus.FAILED, UpdateJobStatus.REJECTED} else 1
+
+
+def _backfill_effective() -> int:
+    """Apply provision-level effective dates to documents stored before ingestion did it. Idempotent."""
+    with session_scope() as session:
+        pairs = session.execute(
+            sa.select(m.LegalVersion, m.LegalDocument)
+            .join(m.LegalVersionDocument, m.LegalVersionDocument.legal_version_id == m.LegalVersion.id)
+            .join(m.LegalDocument, m.LegalDocument.id == m.LegalVersionDocument.legal_document_id)
+            .order_by(m.LegalVersion.id)
+        ).all()
+        for version, document in pairs:
+            for split in apply_split_dates(session, version, document):
+                placed = ", ".join(split.paths) or "none identified"
+                missing = f" (not found: {', '.join(split.missing)})" if split.missing else ""
+                print(f"{version.id}: {split.date} -> {placed}{missing}")
+            if document.extra.get("partial_effective_dates"):
+                session.add(m.AuditLog(actor=CLI_ACTOR, action="provisions.effective_dated", entity_type="version",
+                                       entity_id=version.id, details={"document": document.id}))  # fmt: skip
+    return 0
 
 
 def _resolve_command(args: argparse.Namespace) -> int:
