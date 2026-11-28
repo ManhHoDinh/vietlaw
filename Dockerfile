@@ -23,6 +23,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 COPY src ./src
 COPY migrations ./migrations
 COPY alembic.ini ./
+# Eval datasets: the update pipeline's retrieval_regression gate reads them, and /eval lists them.
+COPY eval ./eval
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev $(printf -- '--extra %s ' $VIETLAW_EXTRAS)
 

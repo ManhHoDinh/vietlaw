@@ -82,3 +82,14 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 markers = ["integration: needs the docker compose stack (Postgres, Qdrant)"]
 filterwarnings = ["ignore:Payload indexes have no effect in the local Qdrant:UserWarning"]
+
+# CPU-only torch on Linux (the Docker images): PyPI's default Linux wheels bundle ~3 GB of CUDA libraries that a
+# CPU deployment never uses. Windows and macOS wheels from PyPI are already CPU-only.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]

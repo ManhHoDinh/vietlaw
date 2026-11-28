@@ -9,7 +9,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from enum import StrEnum
 from html.parser import HTMLParser
-from typing import override
+from typing import Any, override
 
 from vietlaw.ingest.text import normalize_text
 
@@ -194,6 +194,7 @@ def _extract_docx(data: bytes) -> ExtractedText:
     from docx.table import Table
 
     document = docx.Document(io.BytesIO(data))
+    numbering = _ListNumbering(document)
     lines: list[str] = []
     # Body order matters: the header block (issuer, "Luật số: ...", date) is usually a table at the top, and
     # metadata extraction reads the number from the first lines.
@@ -206,8 +207,133 @@ def _extract_docx(data: bytes) -> ExtractedText:
                         lines.append(cell.text)
                     previous = cell._tc  # pyright: ignore[reportPrivateUsage]
         else:
-            lines.append(block.text)
+            label = numbering.label(block)
+            lines.append(f"{label} {block.text}" if label else block.text)
     return ExtractedText(normalize_text("\n".join(lines)), MediaType.DOCX)
+
+
+_W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+
+def _roman(value: int) -> str:
+    numerals = [(1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"), (50, "L"), (40, "XL"),
+                (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]  # fmt: skip
+    out = ""
+    for amount, numeral in numerals:
+        while value >= amount:
+            out, value = out + numeral, value - amount
+    return out
+
+
+def _letters(value: int) -> str:
+    # Word's letter numbering: a..z, then aa..zz, aaa.. (repeated letter, not base 26).
+    return chr(ord("a") + (value - 1) % 26) * ((value - 1) // 26 + 1)
+
+
+def _format_number(value: int, fmt: str) -> str:
+    match fmt:
+        case "lowerLetter":
+            return _letters(value)
+        case "upperLetter":
+            return _letters(value).upper()
+        case "lowerRoman":
+            return _roman(value).lower()
+        case "upperRoman":
+            return _roman(value)
+        case _:
+            return str(value)  # decimal and anything exotic
+
+
+class _ListNumbering:
+    """Word automatic numbering, rendered as text.
+
+    Gazette DOCX files often number articles and clauses with Word list numbering ("Điều %1.", "%1.") instead of
+    typing the numbers. python-docx returns only the typed text, so without this "Điều 1. Sửa đổi..." arrives as
+    "Sửa đổi..." and no article is found. Counters follow Word: one per abstract numbering definition and level;
+    a deeper level restarts when a shallower one advances; a numbering instance with a start override restarts it.
+    """
+
+    def __init__(self, document: Any) -> None:
+        self._levels: dict[str, dict[int, tuple[int, str, str]]] = {}  # abstractNumId -> ilvl -> (start, fmt, text)
+        self._nums: dict[str, tuple[str, dict[int, int]]] = {}  # numId -> (abstractNumId, ilvl -> start override)
+        self._counters: dict[str, dict[int, int]] = {}
+        self._last_num: dict[str, str] = {}
+        try:
+            root = document.part.numbering_part.element
+        except (AttributeError, KeyError, NotImplementedError):
+            return  # no numbering part: nothing is auto-numbered
+        for abstract in root.iter(f"{_W}abstractNum"):
+            levels: dict[int, tuple[int, str, str]] = {}
+            for level in abstract.iter(f"{_W}lvl"):
+                ilvl = int(level.get(f"{_W}ilvl", "0"))
+                start = level.find(f"{_W}start")
+                fmt = level.find(f"{_W}numFmt")
+                text = level.find(f"{_W}lvlText")
+                levels[ilvl] = (
+                    int(start.get(f"{_W}val", "1")) if start is not None else 1,
+                    fmt.get(f"{_W}val", "decimal") if fmt is not None else "decimal",
+                    text.get(f"{_W}val", "") if text is not None else "",
+                )
+            self._levels[abstract.get(f"{_W}abstractNumId", "")] = levels
+        for num in root.iter(f"{_W}num"):
+            abstract_id = num.find(f"{_W}abstractNumId")
+            if abstract_id is None:
+                continue
+            overrides: dict[int, int] = {}
+            for level_override in num.iter(f"{_W}lvlOverride"):
+                start = level_override.find(f"{_W}startOverride")
+                if start is not None:
+                    overrides[int(level_override.get(f"{_W}ilvl", "0"))] = int(start.get(f"{_W}val", "1"))
+            self._nums[num.get(f"{_W}numId", "")] = (abstract_id.get(f"{_W}val", ""), overrides)
+
+    @staticmethod
+    def _num_properties(paragraph: Any) -> tuple[str, int] | None:
+        """(numId, ilvl) from the paragraph, else from its style chain."""
+        sources = [paragraph._p.pPr]  # pyright: ignore[reportPrivateUsage]
+        style = paragraph.style
+        while style is not None:
+            sources.append(style.element.pPr)
+            style = style.base_style
+        num_id = level = None
+        for ppr in sources:
+            numpr = ppr.find(f"{_W}numPr") if ppr is not None else None
+            if numpr is None:
+                continue
+            if num_id is None and (node := numpr.find(f"{_W}numId")) is not None:
+                num_id = node.get(f"{_W}val")
+            if level is None and (node := numpr.find(f"{_W}ilvl")) is not None:
+                level = int(node.get(f"{_W}val", "0"))
+        if num_id is None or num_id == "0":
+            return None
+        return num_id, level or 0
+
+    def label(self, paragraph: Any) -> str:
+        found = self._num_properties(paragraph) if self._nums else None
+        if found is None or found[0] not in self._nums:
+            return ""
+        num_id, ilvl = found
+        abstract_id, overrides = self._nums[num_id]
+        levels = self._levels.get(abstract_id, {})
+        if ilvl not in levels:
+            return ""
+        counters = self._counters.setdefault(abstract_id, {})
+        if self._last_num.get(abstract_id) != num_id:
+            for overridden, start in overrides.items():  # a new instance with a start override restarts there
+                counters[overridden] = start - 1
+            self._last_num[abstract_id] = num_id
+        start, fmt, _text = levels[ilvl]
+        counters[ilvl] = counters[ilvl] + 1 if ilvl in counters else start
+        for deeper in [k for k in counters if k > ilvl]:
+            del counters[deeper]
+        if fmt in {"bullet", "none"}:
+            return ""
+
+        def render(match: re.Match[str]) -> str:
+            k = int(match.group(1)) - 1
+            k_start, k_fmt, _ = levels.get(k, (1, "decimal", ""))
+            return _format_number(counters.get(k, k_start), k_fmt)
+
+        return re.sub(r"%(\d)", render, levels[ilvl][2]).strip()
 
 
 class _HtmlTextExtractor(HTMLParser):

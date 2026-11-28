@@ -2,7 +2,20 @@
 
 Reconstructed from git history for releases before 2026-11-28; newest first. The project has not been tagged, so entries are grouped by milestone.
 
-## Unreleased: closing the master-prompt gaps (2026-11-28)
+## Unreleased: end-to-end test fixes (2026-11-28)
+
+Found by running everything end to end (live gazette, Docker images, real OTLP export, live agent).
+
+### Fixed
+- **DOCX laws with Word automatic numbering could not be ingested.** Gazette DOCX files that number articles and clauses with Word lists (`Điều %1.`, `%1.`) lost those numbers in extraction, so no article was found and the document was flagged for review (seen on Luật 21/2026/QH16). Extraction now renders list numbering (per-level counters, restarts, start overrides, style-inherited numbering, decimal/letter/roman formats). Already-stored DOCX documents extract to identical text.
+- **Docker images had no `eval/` folder**, so in containers the `retrieval_regression` release gate had no queries (reported as `skipped`) and `/eval` listed nothing. The datasets are now copied into the image.
+- **Docker monitor image was 12.7 GB**: on Linux, torch came from PyPI with ~3 GB of CUDA libraries. Linux installs now use PyTorch's CPU wheel index (3.3 GB image); Windows/macOS are unchanged.
+- OpenTelemetry traced the `/health` liveness probe (the exclusion named a non-existent path).
+- `sentence-transformers` deprecation (`get_sentence_embedding_dimension`) handled on both sides of the rename.
+- The CLI no longer prints PydanticAI's banner into command output.
+- The instruction-like-text detector also catches "quên tất cả quy tắc" ("forget all the rules").
+
+## Closing the master-prompt gaps (2026-11-28)
 
 ### Added
 - **Evidence grade for every answer** (D-012): `CONFIRMED / INFERRED / CONFLICTING / UNKNOWN`, with each key point marked as restated fact or interpretation. Computed by code from verified data (`agent/evidence.py`), never chosen by the model. Returned by `POST /chat` as `evidence`, stored with each run, shown in the CLI and UI.

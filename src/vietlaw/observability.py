@@ -60,7 +60,8 @@ def setup_tracing(settings: Settings, app: FastAPI | None = None, *, exporter: A
         except ImportError:
             log.warning("otel_fastapi_unavailable")
         else:
-            FastAPIInstrumentor.instrument_app(app, excluded_urls="health/live,health/ready")
+            # Health probes would drown real traffic.
+            FastAPIInstrumentor.instrument_app(app, excluded_urls="/health$,/health/ready$")
     return True
 
 

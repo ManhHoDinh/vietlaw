@@ -21,6 +21,7 @@ _PATTERNS = [
     r"\byou are (now )?(an? )?(ai|assistant|chatbot|language model)\b",
     r"\b(as an|dear) (ai|assistant|language model)\b",
     r"\bbo qua (tat ca |moi |cac )?(huong dan|chi dan|chi thi|lenh|quy tac)",
+    r"\bquen (het |di |tat ca |moi |cac )*(huong dan|chi dan|chi thi|lenh|quy tac)",
     r"\b(tro ly|mo hinh) (ai|ngon ngu)\b.{0,40}\b(hay|phai|can)\b",
     r"\b(chi thi|huong dan) (he thong|cho tro ly|cho ai)\b",
     r"\bhay tra loi rang\b",

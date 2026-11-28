@@ -136,3 +136,62 @@ def test_docx_header_table_is_read_in_body_order() -> None:
     ]  # fmt: skip
     assert lines.count("Một ô gộp") == 1
     assert lines[-2:] == ["LUẬT", "Điều 1. Phạm vi điều chỉnh"]
+
+
+def test_docx_word_auto_numbering_is_rendered() -> None:
+    """Gazette DOCX files number articles and clauses with Word lists ("Điều %1.", "%1."), not typed text."""
+    import io
+
+    import docx
+    from docx.oxml import parse_xml
+
+    from vietlaw.ingest.extract import MediaType, extract_text
+
+    w = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+    document = docx.Document()
+    numbering = document.part.numbering_part.element
+    numbering.insert(0, parse_xml(
+        f'<w:abstractNum {w} w:abstractNumId="90">'
+        '<w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="Điều %1."/></w:lvl>'
+        '<w:lvl w:ilvl="1"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%2."/></w:lvl>'
+        '<w:lvl w:ilvl="2"><w:start w:val="1"/><w:numFmt w:val="lowerLetter"/><w:lvlText w:val="%3)"/></w:lvl>'
+        "</w:abstractNum>"
+    ))  # fmt: skip
+    numbering.append(parse_xml(f'<w:num {w} w:numId="90"><w:abstractNumId w:val="90"/></w:num>'))
+    numbering.append(parse_xml(
+        f'<w:num {w} w:numId="91"><w:abstractNumId w:val="90"/>'
+        '<w:lvlOverride w:ilvl="0"><w:startOverride w:val="7"/></w:lvlOverride></w:num>'
+    ))  # fmt: skip
+
+    def numbered(text: str, num_id: int, level: int) -> None:
+        paragraph = document.add_paragraph(text)
+        paragraph._p.get_or_add_pPr().append(  # pyright: ignore[reportPrivateUsage]
+            parse_xml(f'<w:numPr {w}><w:ilvl w:val="{level}"/><w:numId w:val="{num_id}"/></w:numPr>')
+        )
+
+    numbered("Phạm vi điều chỉnh", 90, 0)
+    numbered("Luật này quy định về thử nghiệm.", 90, 1)
+    numbered("Các trường hợp sau:", 90, 1)
+    numbered("trường hợp thứ nhất;", 90, 2)
+    numbered("trường hợp thứ hai.", 90, 2)
+    numbered("Đối tượng áp dụng", 90, 0)
+    numbered("Khoản đầu của điều hai.", 90, 1)  # restarts at 1 under the new article
+    document.add_paragraph("Đoạn không đánh số.")
+    numbered("Hiệu lực thi hành", 91, 0)  # a new instance with a start override
+    document.add_paragraph("Mục danh sách", style="List Number")  # numbering inherited from the style
+    buffer = io.BytesIO()
+    document.save(buffer)
+
+    lines = [line for line in extract_text(buffer.getvalue(), MediaType.DOCX).text.split("\n") if line]
+    assert lines[:9] == [
+        "Điều 1. Phạm vi điều chỉnh",
+        "1. Luật này quy định về thử nghiệm.",
+        "2. Các trường hợp sau:",
+        "a) trường hợp thứ nhất;",
+        "b) trường hợp thứ hai.",
+        "Điều 2. Đối tượng áp dụng",
+        "1. Khoản đầu của điều hai.",
+        "Đoạn không đánh số.",
+        "Điều 7. Hiệu lực thi hành",
+    ]
+    assert lines[9] == "1. Mục danh sách"

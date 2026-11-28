@@ -6,6 +6,7 @@ import argparse
 import datetime as dt
 import io
 import json
+import os
 import sys
 import uuid
 from dataclasses import asdict
@@ -78,6 +79,8 @@ def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if isinstance(stream, io.TextIOWrapper):
             stream.reconfigure(encoding="utf-8")
+    # PydanticAI prints a promotional banner when no tracing is configured; it would land in command output.
+    os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")
     settings = get_settings()
     configure_logging(settings.log_level, json=settings.log_json)
     setup_tracing(settings)
