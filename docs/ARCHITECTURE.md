@@ -1,6 +1,6 @@
-# VietLaw Agent — Architecture (draft v0.1)
+# VietLaw Agent — Architecture
 
-Status: proposal from M0. Decisions marked **(open)** need sign-off before M1.
+Status: written in M0 as a proposal and implemented in M1–M8. The design below is what was built, with two exceptions: tracing is stored in PostgreSQL only (no OpenTelemetry yet, see D-013), and the update workflow has no LLM step yet (D-009). Decisions are recorded in [DECISIONS.md](DECISIONS.md); where each part lives in the code is in [REPOSITORY_AUDIT.md](REPOSITORY_AUDIT.md) §4.
 
 ## 1. System diagram
 
@@ -92,8 +92,6 @@ A deterministic state machine persisted in `update_jobs`: `discovered → fetche
 
 Python 3.12 (uv), FastAPI, Pydantic v2, PydanticAI, SQLAlchemy 2 + Alembic, PostgreSQL 16, Qdrant, sentence-transformers, httpx, APScheduler (or a simple cron worker), pytest, ruff, pyright. Frontend: Next.js + TypeScript. Tracing: OpenTelemetry → stored spans in PG (Logfire/Jaeger optional). Docker Compose for local setup.
 
-## 4. Open decisions
+## 4. Decisions
 
-1. **(open)** Default public embedding model (`google/embeddinggemma-2` vs `BAAI/bge-m3`) and whether to publish the Meddies checkpoint at all.
-2. **(open)** LLM provider for the agent.
-3. **(open)** Seed corpus: which legal works to load first, and from which source.
+The three decisions open at M0 are closed: embedding model (D-003), LLM provider (D-004), seed corpus (official gazette, see `docs/INGESTION.md`). Open proposals (answer taxonomy D-012, observability D-013) are in [DECISIONS.md](DECISIONS.md).

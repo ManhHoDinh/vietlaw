@@ -26,13 +26,41 @@ interface LegalAnswer {
   needs_professional_review: boolean;
 }
 
+interface ClaimAssessment {
+  statement: string;
+  support: "confirmed" | "inferred";
+  basis: number[];
+}
+
+interface EvidenceAssessment {
+  status: "confirmed" | "inferred" | "conflicting" | "unknown";
+  claims: ClaimAssessment[];
+  conflicts: string[];
+  assumptions: string[];
+  reason: string;
+}
+
+interface VerificationIssue {
+  code: string;
+  message: string;
+  basis_index: number | null;
+}
+
 interface ChatResponse {
   run_id: string;
   status: string;
   answer: LegalAnswer;
-  issues: string[];
+  evidence: EvidenceAssessment;
+  verification_issues: VerificationIssue[];
   duration_ms: number | null;
 }
+
+const EVIDENCE_BADGE: Record<EvidenceAssessment["status"], string> = {
+  confirmed: "badge-ok",
+  inferred: "badge-warn",
+  conflicting: "badge-err",
+  unknown: "badge-warn",
+};
 
 const EXAMPLES = [
   "Người lao động làm việc đủ một năm được nghỉ phép bao nhiêu ngày?",
@@ -124,6 +152,12 @@ export default function ChatPage() {
               >
                 {res.status}
               </span>
+              <span
+                className={`badge ${EVIDENCE_BADGE[res.evidence.status]}`}
+                title={res.evidence.reason}
+              >
+                {res.evidence.status.toUpperCase()}
+              </span>
               {res.answer.applicable_date && (
                 <span className="muted">
                   Applicable date: <code>{res.answer.applicable_date}</code>
@@ -138,6 +172,27 @@ export default function ChatPage() {
 
           <h2 style={{ marginTop: "0.85rem" }}>Conclusion</h2>
           <p className="pre-wrap">{res.answer.conclusion}</p>
+
+          {res.evidence.claims.length > 0 && (
+            <>
+              <h3>Key Points</h3>
+              <ul>
+                {res.evidence.claims.map((c, i) => (
+                  <li key={`k-${i}`}>
+                    {c.statement}{" "}
+                    <span
+                      className={`badge ${c.support === "confirmed" ? "badge-ok" : "badge-warn"}`}
+                    >
+                      {c.support === "confirmed" ? "fact" : "interpretation"}
+                    </span>{" "}
+                    <span className="muted">
+                      basis {c.basis.map((b) => `[${b}]`).join(" ")}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
 
           {res.answer.analysis && (
             <>
@@ -180,19 +235,25 @@ export default function ChatPage() {
 
           {(res.answer.uncertainties.length > 0 ||
             res.answer.conflicts.length > 0 ||
-            res.issues.length > 0) && (
+            res.answer.assumptions.length > 0 ||
+            res.verification_issues.length > 0) && (
             <div style={{ marginTop: "1rem" }}>
-              <h3>Uncertainties, Conflicts & Verifier Notes</h3>
+              <h3>Assumptions, Uncertainties, Conflicts & Verifier Notes</h3>
               <ul>
+                {res.answer.assumptions.map((a, i) => (
+                  <li key={`a-${i}`}>Assumption: {a}</li>
+                ))}
                 {res.answer.uncertainties.map((u, i) => (
                   <li key={`u-${i}`}>{u}</li>
                 ))}
                 {res.answer.conflicts.map((c, i) => (
-                  <li key={`c-${i}`}>{c}</li>
+                  <li key={`c-${i}`} style={{ color: "var(--err)" }}>
+                    Conflict: {c}
+                  </li>
                 ))}
-                {res.issues.map((iss, i) => (
+                {res.verification_issues.map((iss, i) => (
                   <li key={`i-${i}`} style={{ color: "var(--warn)" }}>
-                    Verifier: {iss}
+                    Verifier [{iss.code}]: {iss.message}
                   </li>
                 ))}
               </ul>

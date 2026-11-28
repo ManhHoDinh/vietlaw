@@ -13,9 +13,11 @@ from pydantic import BaseModel
 from vietlaw.api.deps import AdminActor, DbSession, get_app_settings
 from vietlaw.config import Settings
 from vietlaw.db import models as m
+from vietlaw.db.enums import ProvisionType
 from vietlaw.ingest.extract import UnsupportedFormatError, media_type_for
 from vietlaw.ingest.raw_store import RawStore
 from vietlaw.ingest.service import IngestionService, IngestOutcome, RawInput, RawPart
+from vietlaw.legal.temporal import provision_window
 from vietlaw.sources.registry import MANUAL_SOURCE_ID, ensure_default_sources
 
 MAX_UPLOAD_BYTES = 50 * 1024 * 1024
@@ -72,6 +74,17 @@ class ProvisionOut(BaseModel):
     heading: str | None
     exact_text: str
     parent_provision_id: str | None
+    # The provision's own window: a clause may take effect on a different date than its version.
+    valid_from: dt.date | None = None
+    valid_to: dt.date | None = None
+
+
+class ProvisionNode(BaseModel):
+    id: str
+    provision_type: str
+    provision_number: str | None
+    path: str
+    heading: str | None
 
 
 def _summary(document: m.LegalDocument) -> DocumentSummary:
@@ -170,6 +183,8 @@ def get_provision(provision_id: str, session: DbSession) -> ProvisionOut:
     provision = session.get(m.LegalProvision, provision_id)
     if provision is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, f"provision {provision_id!r} not found")
+    version = session.get(m.LegalVersion, provision.legal_version_id)
+    start, end = provision_window(provision, version) if version else (None, None)
     return ProvisionOut(
         id=provision.id,
         legal_version_id=provision.legal_version_id,
@@ -179,4 +194,28 @@ def get_provision(provision_id: str, session: DbSession) -> ProvisionOut:
         heading=provision.heading,
         exact_text=provision.exact_text,
         parent_provision_id=provision.parent_provision_id,
+        valid_from=start,
+        valid_to=end,
     )
+
+
+_OUTLINE_TYPES = (ProvisionType.PART, ProvisionType.CHAPTER, ProvisionType.SECTION, ProvisionType.ARTICLE)
+
+
+@router.get("/versions/{version_id}/provisions", response_model=list[ProvisionNode])
+def list_version_provisions(version_id: str, session: DbSession) -> list[ProvisionNode]:
+    """Outline of one version: parts, chapters, sections and articles in document order (clauses via the article)."""
+    if session.get(m.LegalVersion, version_id) is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"version {version_id!r} not found")
+    provisions = session.scalars(
+        sa.select(m.LegalProvision)
+        .where(m.LegalProvision.legal_version_id == version_id, m.LegalProvision.provision_type.in_(_OUTLINE_TYPES))
+        .order_by(m.LegalProvision.ordinal)
+    ).all()
+    return [
+        ProvisionNode(
+            id=p.id, provision_type=p.provision_type.value, provision_number=p.provision_number, path=p.path,
+            heading=p.heading,
+        )
+        for p in provisions
+    ]  # fmt: skip

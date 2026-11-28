@@ -19,7 +19,7 @@ export async function apiPost<T>(
     "Content-Type": "application/json",
   };
   if (adminToken) {
-    headers["X-Admin-Token"] = adminToken;
+    headers["Authorization"] = `Bearer ${adminToken}`;
   }
   const res = await fetch(`${API_BASE}${path}`, {
     method: "POST",
@@ -40,7 +40,7 @@ export async function apiUpload<T>(
 ): Promise<T> {
   const headers: Record<string, string> = {};
   if (adminToken) {
-    headers["X-Admin-Token"] = adminToken;
+    headers["Authorization"] = `Bearer ${adminToken}`;
   }
   const res = await fetch(`${API_BASE}${path}`, {
     method: "POST",

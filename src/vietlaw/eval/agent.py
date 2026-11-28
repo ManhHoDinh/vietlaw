@@ -83,6 +83,7 @@ def run_cases(
         }
         results.append({
             "id": case.id, "use_case": case.use_case, "run_id": str(outcome.run_id), "status": outcome.status,
+            "evidence_status": outcome.evidence.status.value,
             "passed": all(checks.values()), "checks": checks, "cited": cited, "conclusion": answer.conclusion,
             "duration_ms": outcome.duration_ms, "usage": outcome.usage, "error": outcome.error,
         })  # fmt: skip

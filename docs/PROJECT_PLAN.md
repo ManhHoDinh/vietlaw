@@ -29,6 +29,8 @@ Documents are loaded from official portals (vbpl.vn / congbao.chinhphu.vn) or ma
 | M7 | Versioned eval dataset (12 categories, dev/test split), retrieval/agent/update benchmarks, ablations: lexical vs dense vs hybrid; base vs fine-tuned embedding (if a real checkpoint exists). | Done: `eval/benchmark_v1_{dev,test}.jsonl` (48 queries, 12 categories, disjoint splits), `vietlaw eval update`, `GET /eval/{datasets,runs}`, and `docs/eval/M7_evaluation_report.md`. Live agent on the benchmark: 18/24 held-out test, 17/24 dev; after fixes for quoting and the tool budget, the dev failures re-run went to 22/24 (not a fresh measurement). |
 | M8 | Next.js UI (10 pages), README, diagrams, demo scripts, known limitations, security notes. | Done: Next.js App Router UI (`web/`) with all 10 PRD pages, updated `README.md` & docs. |
 
+After M8, the repository was re-audited against the master prompt and its gaps closed; see [ROADMAP.md](ROADMAP.md) and [CHANGELOG.md](CHANGELOG.md).
+
 ## Working rules
 
 - `D:\Meddies\meddies-embedding` is read-only for this project (AC-1).

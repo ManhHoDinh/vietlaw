@@ -103,6 +103,19 @@ class Settings(BaseSettings):
 
     health_check_timeout_seconds: float = Field(default=2.0, gt=0)
 
+    # Observability (D-013). Tracing is off unless an OTLP endpoint is set (the standard variable works too) and
+    # the `otel` extra is installed. Prompt and answer text stay out of spans by default: questions can hold
+    # personal facts, and the full trace is already in agent_runs/agent_steps.
+    otel_endpoint: str | None = Field(
+        default=None, validation_alias=AliasChoices("VIETLAW_OTEL_ENDPOINT", "OTEL_EXPORTER_OTLP_ENDPOINT")
+    )
+    otel_service_name: str = "vietlaw"
+    otel_include_content: bool = False
+    # Optional USD prices per million tokens for the configured model; with both set, each run records its cost.
+    # No defaults: a price list baked into code goes stale silently.
+    llm_input_usd_per_mtok: float | None = Field(default=None, ge=0)
+    llm_output_usd_per_mtok: float | None = Field(default=None, ge=0)
+
     @model_validator(mode="after")
     def _check_embedding_source(self) -> Settings:
         if self.embedding_backend is EmbeddingBackend.LOCAL and self.embedding_model_path is None:

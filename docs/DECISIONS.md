@@ -1,0 +1,100 @@
+# Architecture Decision Log
+
+Short records: problem, alternatives, choice, trade-offs, consequences. Newest last. Status: **accepted**, **proposed** (needs sign-off), or **superseded**.
+
+## D-001 Modular monolith, not services — accepted (2026-11-23)
+
+- Problem: many concerns (ingestion, retrieval, agent, updates, eval) but one developer and one small corpus.
+- Alternatives: microservices per concern; monolith.
+- Choice: one Python package `vietlaw` with internal modules, one FastAPI app, one CLI.
+- Trade-offs: no independent scaling or deploys; in exchange, one transaction can cover ingestion + versions + index metadata, which the update pipeline relies on (dry run inside a savepoint).
+- Consequence: module boundaries are enforced by convention, not by network calls.
+
+## D-002 Protected embedding project, accessed through an adapter — accepted (2026-11-23)
+
+- Problem: the fine-tuned model lives in a proprietary repo with a private dependency; VietLaw is a public portfolio project.
+- Alternatives: import `meddies_embedding`; vendor the checkpoint; load the model by path with the same contract.
+- Choice: `retrieval/embedding.py` loads a Sentence Transformers model (hub id by default, local path optionally) with the checkpoint's own `prompt_name` and `normalize_embeddings=True`. Never import or write to the protected repo.
+- Trade-offs: the adapter must track the checkpoint's contract by convention (prompt names) instead of sharing code.
+- Consequence: swapping models is configuration only; the embedding cache is keyed by model version, so models never mix.
+
+## D-003 Public default embedding model — accepted (2026-11-23)
+
+- Choice: `google/embeddinggemma-2`. The Meddies checkpoint is a local plug-in only.
+- Why: the only local fine-tuned checkpoint is a 50-step smoke run; no gain can be claimed.
+
+## D-004 Default LLM: Claude via PydanticAI, provider by env — accepted (2026-11-23)
+
+- Choice: `anthropic:claude-sonnet-5-5` (fast: `anthropic:claude-haiku-5-5`), any PydanticAI `"<provider>:<model>"` string accepted.
+- Consequence: deterministic tests use scripted models; live runs need credentials (or the Kaggle Model Proxy for development).
+
+## D-005 Relational ontology in PostgreSQL, no graph database — accepted (2026-11-23)
+
+- Problem: legal relationships (AMENDS, REPLACES, …) form a graph.
+- Alternatives: Neo4j; PG edge table.
+- Choice: `legal_relationships` edge table with `evidence`, `confidence`, `source_document_id`, `effective_date`.
+- Why: queries are one or two hops (which version applies, what amended this); SQL handles them and keeps one transactional store.
+- Revisit when: multi-hop traversals (amendment chains across implementing decrees) become slow or awkward in SQL.
+
+## D-006 Work / Document / Version / Provision identity — accepted (2026-11-23)
+
+- Versions are never overwritten, only closed (`valid_to`) and superseded. Provision IDs are `version_id#path`; content hashes detect unchanged provisions across versions.
+- Consequence: historical answers stay reproducible; storage grows with every version.
+
+## D-007 Hybrid retrieval baseline: PG FTS + Qdrant + RRF — accepted (2026-11-23)
+
+- Alternatives considered for later: cross-encoder reranking, weighted fusion, query rewriting, graph expansion.
+- Choice: RRF (k=60) plus an exact-citation fast path; nothing advanced until measured.
+- Status of evidence: on 21 scorable queries per split, no mode wins consistently (see `docs/eval/M7_evaluation_report.md`). A larger benchmark is needed before choosing a reranker.
+
+## D-008 Index versions and alias release — accepted (2026-11-23)
+
+- One Qdrant collection per build, production reads through an alias. Release = alias swap; rollback = swap back. Unchanged chunks reuse cached vectors.
+
+## D-009 Single research agent, deterministic update workflow — accepted (2026-11-23)
+
+- Problem: the master prompt allows LLMs in relationship extraction and change classification.
+- Choice: the update workflow is fully deterministic today; the LLM is used only by the research agent.
+- Why: deterministic steps are testable and reproducible; LLM steps would need their own eval set first.
+
+## D-010 Citations are verified by code, not by the model — accepted (2026-11-23)
+
+- The verifier checks every cited provision was retrieved in the run, is in force (or labelled historical), and that quotes appear word for word. One repair round, then abstention.
+- Consequence: the agent can be wrong by omission (abstains) more often than by fabrication. That is the intended bias for legal answers.
+
+## D-011 Keep existing module names; map master-prompt modules in docs — accepted (2026-11-28)
+
+- Problem: the master prompt names modules (`legal_data`, `temporal_resolution`, …) that differ from the repository's (`ingest`, `legal/versions.py`, …).
+- Choice: no renames. `docs/REPOSITORY_AUDIT.md` §4 holds the mapping.
+- Why: renames would touch every import and test for no behavioural change.
+
+## D-012 Answer status taxonomy — accepted (2026-11-28)
+
+- Problem: the master prompt wants CONFIRMED / INFERRED / CONFLICTING / UNKNOWN and claims separated into fact, interpretation, inference, assumption. The system has `answered` / `partial` / `abstained` + confidence + basis roles.
+- Options:
+  1. Replace the current statuses (breaking change for API, UI, eval results).
+  2. Add a per-claim `support` field (`confirmed` = quoted from a verified applicable provision, `inferred`, `assumption`) and an answer-level `conflicting` flag listing the conflicting sources, keeping `answered/partial/abstained` as the run outcome. `UNKNOWN` maps to `abstained`.
+- Choice: option 2, computed by code after verification (`agent/evidence.py`), not filled in by the model: a model asked to grade itself tends to say CONFIRMED. The model's `is_interpretation` and `conflicts` are taken at its word because they can only lower the grade.
+- Trade-offs: the grade measures support, not correctness; an answer can be `confirmed` and still misread the law. Old runs have no grade (`not_recorded` in `/runs/stats`).
+- Implemented without explicit sign-off: the user set the goal "complete all M0–M8" without choosing, so the recommended, non-breaking option was taken. Reversible: it adds fields and changes no existing ones.
+
+## D-013 Observability: OpenTelemetry spans alongside PG traces — accepted (2026-11-28)
+
+- Problem: traces exist only as `agent_runs` / `agent_steps` rows; there are no metrics and no standard export.
+- Recommendation: PydanticAI's built-in OpenTelemetry instrumentation plus FastAPI instrumentation, exported over OTLP only when `OTEL_EXPORTER_OTLP_ENDPOINT` is set; keep the PG trace tables as the product-facing trace (the UI reads them).
+- Trade-off: one more optional dependency group; no vendor lock-in.
+- Implemented in `observability.py`. Content (questions, legal text) is excluded from spans by default for privacy. Cost per run is computed only from prices the operator configures; no price table is baked into the code.
+
+## D-014 Scheduled monitoring as a worker with an advisory lock — accepted (2026-11-28)
+
+- Problem: the monitor only ran when someone called it.
+- Alternatives: APScheduler inside the API process; OS cron calling `vietlaw update check`; a dedicated worker loop.
+- Choice: a small worker loop (`vietlaw update schedule`, compose profile `monitor`) with per-source intervals and back-off, plus `--once` for cron. A transaction-scoped PostgreSQL advisory lock keeps two workers from running the same pass.
+- Why not in the API: proposing loads the embedding model and can take minutes; the API image stays light and stateless.
+- The worker can only propose; release still needs gates and approval (AC-4, AC-5).
+
+## D-015 Defence against instructions planted in sources — accepted (2026-11-28)
+
+- Problem: the verifier guaranteed quotes were verbatim source text, but a planted sentence *is* verbatim source text.
+- Choice: flag instruction-like sentences (keyword heuristic, accent-insensitive) in tool results and traces, and reject quotes that overlap them.
+- Trade-off: a heuristic misses novel phrasings (the note is then missing, nothing else changes) and could in principle reject a legitimate quote from a provision that happens to match; legal texts do not address AI assistants, so that has not been seen.

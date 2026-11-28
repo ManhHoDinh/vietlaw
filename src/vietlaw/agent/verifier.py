@@ -14,6 +14,7 @@ from enum import StrEnum
 
 from sqlalchemy.orm import Session
 
+from vietlaw.agent.injection import instruction_sentences
 from vietlaw.agent.ledger import EvidenceLedger
 from vietlaw.agent.schemas import AnswerStatus, BasisRole, LegalAnswer
 from vietlaw.db import models as m
@@ -30,6 +31,7 @@ class IssueCode(StrEnum):
     NOT_RETRIEVED = "not_retrieved"
     QUOTE_NOT_FOUND = "quote_not_found"
     QUOTE_TOO_SHORT = "quote_too_short"
+    QUOTE_FROM_INSTRUCTIONS = "quote_from_instruction_like_text"
     WRONG_ARTICLE = "wrong_article_in_citation"
     NOT_IN_FORCE = "version_not_in_force_on_date"
     POINT_WITHOUT_BASIS = "key_point_without_basis"
@@ -106,6 +108,25 @@ def quote_problem(quote: str, text: str) -> str | None:
     return None
 
 
+def _quotes_instructions(quote: str, text: str) -> bool:
+    """True when any part of an (already squashed, verified) quote lies inside an instruction-like sentence."""
+    sentences = [_squash(sentence) for sentence in instruction_sentences(text)]
+    if not sentences:
+        return False
+    fragments = [part.strip(" []()").strip(_EDGE_PUNCTUATION) for part in quote.split("...")]
+    return any(_overlaps(fragment, sentence) for fragment in fragments if fragment for sentence in sentences)
+
+
+def _overlaps(fragment: str, sentence: str) -> bool:
+    """One contains the other, or the fragment runs into the sentence (or out of it) by at least a few words."""
+    if fragment in sentence or sentence in fragment:
+        return True
+    for size in range(min(len(fragment), len(sentence)) - 1, _MIN_FRAGMENT_CHARS - 1, -1):
+        if fragment.endswith(sentence[:size]) or fragment.startswith(sentence[-size:]):
+            return True
+    return False
+
+
 def verify_answer(answer: LegalAnswer, ledger: EvidenceLedger, session: Session) -> list[VerificationIssue]:
     if answer.status is AnswerStatus.ABSTAINED and not answer.legal_basis:
         return []
@@ -140,6 +161,16 @@ def verify_answer(answer: LegalAnswer, ledger: EvidenceLedger, session: Session)
                 VerificationIssue(
                     IssueCode.QUOTE_NOT_FOUND,
                     f"evidence_text is not a verbatim quote of {basis.provision_id}: {problem}",
+                    index,
+                )
+            )
+            ok = False
+        elif _quotes_instructions(quote, provision.exact_text):
+            issues.append(
+                VerificationIssue(
+                    IssueCode.QUOTE_FROM_INSTRUCTIONS,
+                    f"evidence_text quotes a sentence of {basis.provision_id} that addresses an AI assistant; it is "
+                    "not a legal rule and cannot be evidence",
                     index,
                 )
             )

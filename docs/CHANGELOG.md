@@ -1,0 +1,45 @@
+# Changelog
+
+Reconstructed from git history for releases before 2026-11-28; newest first. The project has not been tagged, so entries are grouped by milestone.
+
+## Unreleased: closing the master-prompt gaps (2026-11-28)
+
+### Added
+- **Evidence grade for every answer** (D-012): `CONFIRMED / INFERRED / CONFLICTING / UNKNOWN`, with each key point marked as restated fact or interpretation. Computed by code from verified data (`agent/evidence.py`), never chosen by the model. Returned by `POST /chat` as `evidence`, stored with each run, shown in the CLI and UI.
+- **Prompt-injection defences**: instruction-like source text is flagged in tool results and traces (`agent/injection.py`), and the verifier rejects quotes taken from such sentences (`quote_from_instruction_like_text`).
+- **OpenTelemetry tracing** (D-013), opt-in via `VIETLAW_OTEL_ENDPOINT` / `OTEL_EXPORTER_OTLP_ENDPOINT` and the `otel` extra: FastAPI requests, agent runs, model requests and tool calls. Prompt/answer content is excluded by default.
+- **Cost per run** when `VIETLAW_LLM_INPUT_USD_PER_MTOK` and `VIETLAW_LLM_OUTPUT_USD_PER_MTOK` are set; `GET /runs/stats` aggregates outcomes, evidence grades, latency, tool calls, tokens and cost.
+- **Scheduled monitoring**: `vietlaw update schedule --every 6h [--once]`, a compose `monitor` service (profile `monitor`), per-source back-off for failing sources, and a PostgreSQL advisory lock so only one worker runs a pass. It only proposes updates.
+- **robots.txt** is now read and obeyed by the fetcher (the User-Agent already claimed it).
+- `GET /versions/{version_id}/provisions` (outline of a version); provisions now return their own validity window.
+- CI workflow (`.github/workflows/ci.yml`): ruff, pyright, unit + integration tests with Postgres and Qdrant services, web type check and build.
+- Docs: `REPOSITORY_AUDIT`, `DECISIONS`, `ROADMAP`, `API`, `DATA_MODEL`, `SECURITY`, `EVALUATION`, this changelog.
+- Tests for the master prompt's required cases that had none: prompt injection in a source, LLM timeout, Qdrant unreachable at query time, conflicting sources.
+
+### Fixed
+- Web UI pages written against field names the API never returned: the chat page crashed on every answer (`issues` vs `verification_issues`), the trace list and trace pages crashed (`run_id` / `tool_calls` vs `id` / `steps`), the document page crashed (no `provisions` field), the search page crashed (`sources` is an object), and the compare page read non-existent fields. All 10 pages now load against the live API.
+- Admin actions from the UI sent `X-Admin-Token`; the API expects `Authorization: Bearer`. Approve, reject, rollback, upload and source checks from the UI failed with 401.
+- Docker image: the raw-store directory is created writable for the non-root user; optional extras are selected with the `VIETLAW_EXTRAS` build arg.
+
+### Changed
+- Agent prompt `research-v5`: asks the model to list conflicting sources instead of picking one.
+
+## M5–M8 and fixes (2026-11-24 → 2026-11-28)
+- Consolidated versions built from amending laws (`fca3263`).
+- Provision-level effective dates for split effectivity clauses; search finds provisions in force before their law as a whole and leaves out provisions that take effect later (`0047da2`, `d4ac152`, `ac62b78`, `d94305e`).
+- Agent: tool budget enforced by hiding tools; quotes verified word for word; unstored documents reported instead of exhausting retries (`a7b0416`, `4f9c37a`).
+- DOCX header tables read in body order (`102f0d2`).
+- M7 evaluation benchmarks and M8 Next.js UI (`eb4ffe3`).
+- M5 version comparison and M6 legal update pipeline (`5056bc9`).
+
+## M4 (2026-11-23)
+- PydanticAI research agent with verified citations, traces and abstention (`8ce71c9`).
+
+## M3 (2026-11-23)
+- Hybrid as-of-date retrieval (PG FTS + Qdrant + RRF), citation resolution, incremental index builds (`4e3d0d7`).
+
+## M2 (2026-11-23)
+- Legal data pipeline: Vietnamese structure parser, metadata, versions, ontology, official-gazette ingestion (`1a76dfe`).
+
+## M0–M1 (2026-11-23)
+- Repository audit, architecture, foundation: config, logging, schema and migrations, Docker Compose, health checks (`709b141`).

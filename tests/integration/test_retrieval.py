@@ -259,3 +259,19 @@ def test_provisions_in_force_late_are_left_out_until_their_date(
         assert before[f"{version}#dieu-1"] == [("dieu-1/khoan-2", dt.date(2028, 1, 1))]  # partly in force
         after = hits(dt.date(2028, 1, 1), mode)
         assert after[f"{version}#dieu-2"] == [] and after[f"{version}#dieu-1"] == []
+
+
+def test_search_degrades_to_lexical_when_qdrant_is_down(
+    corpus: Session, qdrant: QdrantClient, settings: Settings
+) -> None:
+    """Master prompt §16 'vector database unavailable': Qdrant unreachable at query time, not just unconfigured."""
+    _released(corpus, qdrant, settings)
+    # Nothing listens on the discard port.
+    down = QdrantClient(url="http://127.0.0.1:9", timeout=1, check_compatibility=False)
+    try:
+        response = _retriever(corpus, down).search(SearchRequest("thời gian nghỉ"))
+    finally:
+        down.close()
+    assert response.hits
+    assert len(response.degraded) == 1 and response.degraded[0].startswith("vector search failed:")
+    assert all(set(hit.sources) <= {"lexical", "citation"} for hit in response.hits)

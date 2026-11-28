@@ -32,6 +32,7 @@ from vietlaw.ingest.service import IngestionService, IngestResult, RawInput, Raw
 from vietlaw.legal import compare as comparison
 from vietlaw.legal.versions import find_work, resolve_version
 from vietlaw.logs import configure_logging
+from vietlaw.observability import setup_tracing
 from vietlaw.retrieval.embedding import Embedder
 from vietlaw.retrieval.index import build_index, release_index, released_index
 from vietlaw.retrieval.runtime import get_embedder, get_qdrant
@@ -39,7 +40,7 @@ from vietlaw.retrieval.search import Retriever, SearchMode, SearchRequest
 from vietlaw.sources import congbao
 from vietlaw.sources.fetch import NoParseableFileError, fetch_congbao
 from vietlaw.sources.registry import MANUAL_SOURCE_ID, ensure_default_sources
-from vietlaw.update import monitor
+from vietlaw.update import monitor, scheduler
 from vietlaw.update.service import UpdateError, UpdateService
 
 CLI_ACTOR = "cli"
@@ -79,6 +80,7 @@ def main(argv: list[str] | None = None) -> int:
             stream.reconfigure(encoding="utf-8")
     settings = get_settings()
     configure_logging(settings.log_level, json=settings.log_json)
+    setup_tracing(settings)
     parser = argparse.ArgumentParser(prog="vietlaw")
     commands = parser.add_subparsers(dest="command", required=True)
 
@@ -145,6 +147,10 @@ def main(argv: list[str] | None = None) -> int:
     propose = update_actions.add_parser("propose", help="propose an update from a local file or a gazette URL")
     propose.add_argument("target", help="a file path, or a congbao.chinhphu.vn document page URL")
     update_actions.add_parser("list", help="recent update jobs")
+    schedule = update_actions.add_parser("schedule", help="check due sources on a schedule (proposals only)")
+    schedule.add_argument("--every", default="6h", help="interval per source, e.g. 30m, 6h, 1d (default 6h)")
+    schedule.add_argument("--tick", default="5m", help="how often to look for due sources (default 5m)")
+    schedule.add_argument("--once", action="store_true", help="run one pass and exit (for cron)")
     show = update_actions.add_parser("show", help="a proposal's diff, impact and gate results")
     show.add_argument("job_id", type=uuid.UUID)
     for name in ("approve", "reject", "rollback"):
@@ -268,6 +274,7 @@ def _ask_command(args: argparse.Namespace, settings: Settings) -> int:
         print(answer.model_dump_json(indent=2))
     else:
         print(f"[{outcome.status}] run {outcome.run_id} · {outcome.duration_ms / 1000:.1f}s · {outcome.usage}")
+        print(f"evidence: {outcome.evidence.status.value.upper()} ({outcome.evidence.reason})")
         print(f"\n{answer.conclusion}\n")
         for point in answer.key_points:
             marker = " (diễn giải)" if point.is_interpretation else ""
@@ -277,7 +284,9 @@ def _ask_command(args: argparse.Namespace, settings: Settings) -> int:
             print("\nCăn cứ:")
             for basis in answer.legal_basis:
                 print(f"  • {basis.citation} [{basis.role.value}]: “{basis.evidence_text[:160]}”")
-        for label, items in (("Giả định", answer.assumptions), ("Chưa chắc chắn", answer.uncertainties)):
+        for label, items in (
+            ("Giả định", answer.assumptions), ("Chưa chắc chắn", answer.uncertainties), ("Mâu thuẫn", answer.conflicts),
+        ):  # fmt: skip
             if items:
                 print(f"\n{label}: " + "; ".join(items))
         if outcome.error:
@@ -340,7 +349,33 @@ def _print_job(job: m.UpdateJob) -> None:
         print(f"  {job.validation_report['note']}")
 
 
+def _schedule_command(args: argparse.Namespace, settings: Settings) -> int:
+    try:
+        interval, tick = scheduler.parse_duration(args.every), scheduler.parse_duration(args.tick)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+    embedder = _require_embedder(settings)
+    qdrant = get_qdrant(settings)
+    with session_scope() as session:
+        ensure_default_sources(session)
+
+    def check(session: Session, source_id: str) -> monitor.CheckReport:
+        service = UpdateService(session, RawStore(settings.raw_store_dir), qdrant, embedder, settings)
+        with congbao.CongBaoClient() as client:
+            return monitor.check_source(session, source_id, client, service, actor="scheduler",
+                                        limit=settings.update_max_new_per_check)  # fmt: skip
+
+    if args.once:
+        report = scheduler.run_pass(session_scope, check, interval=interval)
+        print(json.dumps(asdict(report), indent=2, default=str))
+        return 1 if report.errors else 0
+    scheduler.run_forever(session_scope, check, interval=interval, tick=tick)
+    return 0
+
+
 def _update_command(args: argparse.Namespace, settings: Settings) -> int:
+    if args.action == "schedule":
+        return _schedule_command(args, settings)
     with session_scope() as session:
         if args.action == "list":
             jobs = session.scalars(sa.select(m.UpdateJob).order_by(m.UpdateJob.discovered_at.desc()).limit(30)).all()

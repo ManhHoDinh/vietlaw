@@ -13,8 +13,9 @@ interface ProvisionDetail {
   path: string;
   heading: string | null;
   exact_text: string;
-  effective_from: string | null;
-  effective_to: string | null;
+  valid_from: string | null;
+  valid_to: string | null;
+  parent_provision_id: string | null;
 }
 
 export default function ProvisionDetailPage() {
@@ -49,8 +50,8 @@ export default function ProvisionDetailPage() {
         </h1>
         <div className="row muted" style={{ marginBottom: "1rem" }}>
           <span>Version: {prov.legal_version_id}</span>
-          <span>Effective from: {prov.effective_from ?? "—"}</span>
-          <span>Effective to: {prov.effective_to ?? "present"}</span>
+          <span>Effective from: {prov.valid_from ?? "—"}</span>
+          <span>Effective to: {prov.valid_to ?? "present"}</span>
         </div>
         <div
           className="pre-wrap"

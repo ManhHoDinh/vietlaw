@@ -28,6 +28,11 @@ dependencies = [
 embed = ["pillow>=11", "sentence-transformers>=6.1", "torch>=2.5", "torchvision>=0.20"]
 # Research agent (M4).
 agent = ["pydantic-ai-slim[anthropic,openai]>=1.0"]
+otel = [
+    "opentelemetry-exporter-otlp-proto-http>=1.30",
+    "opentelemetry-instrumentation-fastapi>=0.51b0",
+    "opentelemetry-sdk>=1.30",
+]
 
 [dependency-groups]
 dev = [

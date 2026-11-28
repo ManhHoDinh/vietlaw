@@ -9,6 +9,18 @@ Source monitoring, change detection, impact analysis, staged indexing, release g
 - URLs already present in `legal_documents.source_url` or `update_jobs.discovered_url` are skipped.
 - At most `VIETLAW_UPDATE_MAX_NEW_PER_CHECK` new documents are fetched and proposed per check; any remainder is reported in `left_for_next_check`.
 - Fetch/listing errors increment `consecutive_failures` and record `last_error` on the source; after 3 consecutive failures the source's `monitoring_status` becomes `failing`. One bad document does not abort the rest of a pass.
+- The fetcher reads each host's robots.txt once and obeys it (disallowed paths, Crawl-delay); a server error on robots.txt stops fetching from that host.
+
+### Scheduled checks
+
+`vietlaw update schedule --every 6h` runs a worker (`update/scheduler.py`) that wakes every `--tick` (default 5 minutes) and checks each source whose last check is older than its interval. `--once` runs a single pass, for cron. In Docker: `docker compose --profile monitor up -d` starts the `monitor` service, built with the embedding model so it can stage proposals.
+
+- **Proposals only.** The worker calls the same `check_source` as the CLI; releasing still needs the gates and an admin's approval.
+- **Back-off.** A source with failures waits `interval × 2^failures` (at most 16×) before the next check; paused or disabled sources and sources without a listing strategy (manual upload) are never polled.
+- **One worker at a time.** Each pass holds a transaction-scoped PostgreSQL advisory lock; a second worker skips the pass. The "already known URL" check keeps a pass idempotent anyway.
+- **Failures contained.** Each source is checked in its own transaction; an exception is logged and retried on the next tick.
+
+Tests: `tests/integration/test_scheduler.py` (due/back-off rules, failure containment, the lock).
 
 ## Update job state machine
 
@@ -53,7 +65,7 @@ Every `propose`, `skip`, `approve`, `reject`, and `rollback` writes a row to `au
 
 ## Interfaces
 
-Admin endpoints require the `X-Admin-Token` header (`VIETLAW_ADMIN_TOKEN` / `ADMIN_TOKEN`).
+Admin endpoints require `Authorization: Bearer <token>`, where the token is `VIETLAW_ADMIN_API_TOKEN`.
 
 | Interface | Endpoint / Command |
 | --- | --- |
@@ -64,4 +76,4 @@ Admin endpoints require the `X-Admin-Token` header (`VIETLAW_ADMIN_TOKEN` / `ADM
 | Get job detail & audit | `GET /updates/{job_id}` |
 | Approve / reject / rollback (admin) | `POST /admin/updates/{job_id}/{approve,reject,rollback}` |
 | List index versions | `GET /index/versions` |
-| CLI | `vietlaw update check\|propose\|list\|show\|approve\|reject\|rollback` |
+| CLI | `vietlaw update check\|propose\|list\|show\|approve\|reject\|rollback\|schedule` |

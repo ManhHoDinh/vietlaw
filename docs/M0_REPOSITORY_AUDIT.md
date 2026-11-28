@@ -1,5 +1,7 @@
 # M0 — Repository Audit
 
+> Historical: written when `D:\Rag` was empty. The current audit is [REPOSITORY_AUDIT.md](REPOSITORY_AUDIT.md).
+
 Date: 2026-11-22
 Scope: read-only inspection. Nothing in the existing embedding repository was modified.
 

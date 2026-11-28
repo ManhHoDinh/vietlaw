@@ -15,8 +15,10 @@ Vietnamese legal research agent with temporal, version-aware retrieval: it answe
 - [Version resolution and comparison](docs/COMPARISON.md): resolver evidence, provision alignment, diff, measurements
 - [Legal update pipeline](docs/UPDATE.md): source monitor, update proposals, release gates, approval & rollback
 - [Evaluation report (M7)](docs/eval/M7_evaluation_report.md): 12-category dev/test benchmarks and ablations
-- [Project plan](docs/PROJECT_PLAN.md)
-- [M0 repository audit](docs/M0_REPOSITORY_AUDIT.md)
+- [API](docs/API.md), [data model](docs/DATA_MODEL.md), [security](docs/SECURITY.md), [evaluation](docs/EVALUATION.md), [changelog](docs/CHANGELOG.md)
+- [Project plan](docs/PROJECT_PLAN.md) (M0–M8) and [roadmap](docs/ROADMAP.md) (next)
+- [Decisions](docs/DECISIONS.md)
+- [Repository audit](docs/REPOSITORY_AUDIT.md) (current) and the original [M0 audit](docs/M0_REPOSITORY_AUDIT.md)
 
 ## Quick start
 
@@ -64,7 +66,9 @@ uv sync --extra embed --extra agent
 uv run vietlaw ask "Người lao động làm việc đủ một năm được nghỉ phép bao nhiêu ngày?"
 ```
 
-HTTP: `POST /chat`, trace at `GET /runs/{run_id}`. Details in [docs/AGENT.md](docs/AGENT.md).
+Each answer carries an evidence grade computed by code, not by the model: `CONFIRMED` (every point restates verified law in force), `INFERRED` (interpretation or partial), `CONFLICTING` (sources disagree) or `UNKNOWN` (abstained).
+
+HTTP: `POST /chat`, trace at `GET /runs/{run_id}`, aggregates at `GET /runs/stats`. Details in [docs/AGENT.md](docs/AGENT.md).
 
 ## Compare versions
 
@@ -76,6 +80,26 @@ uv run vietlaw eval alignment
 ```
 
 HTTP: `GET /versions/resolve`, `GET /compare/counterpart`, `GET /compare/provisions`, `GET /compare/versions`. Details and measurements in [docs/COMPARISON.md](docs/COMPARISON.md).
+
+## Keep the index current
+
+```bash
+uv run vietlaw update check                      # one pass over the gazette: new documents become proposals
+uv run vietlaw update schedule --every 6h        # or a worker; docker: docker compose --profile monitor up -d
+uv run vietlaw update show <job-id>              # diff, impact, gate results
+uv run vietlaw update approve <job-id>           # gates re-run, then the new index is released
+```
+
+Nothing reaches production without passing the release gates and an explicit approval. Details in [docs/UPDATE.md](docs/UPDATE.md).
+
+## Tracing (optional)
+
+```bash
+uv sync --extra otel
+VIETLAW_OTEL_ENDPOINT=http://localhost:4318 uv run vietlaw-api     # any OTLP/HTTP collector (Jaeger, Tempo, ...)
+```
+
+Spans for API requests, agent runs, model requests and tool calls; question and answer text stay out of spans unless `VIETLAW_OTEL_INCLUDE_CONTENT=true`.
 
 ## Load the seed corpus
 

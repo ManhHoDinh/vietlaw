@@ -7,7 +7,7 @@ import pytest
 
 from vietlaw.ingest.extract import MediaType
 from vietlaw.sources.congbao import ALLOWED_HOSTS, CongBaoClient, parse_document_page, parse_listing
-from vietlaw.sources.http import HostNotAllowedError, PoliteFetcher, ResponseTooLargeError
+from vietlaw.sources.http import HostNotAllowedError, PoliteFetcher, ResponseTooLargeError, RobotsDisallowedError
 
 # Trimmed copy of the structure of a real congbao.chinhphu.vn document page.
 PAGE = """<html><head><title>Luật số 41/2024/QH15 luật Bảo hiểm xã hội.</title></head><body>
@@ -92,3 +92,32 @@ def test_client_reads_document_page_through_the_fetcher() -> None:
     with CongBaoClient(_fetcher(transport)) as client:
         page = client.document_page("https://congbao.chinhphu.vn/van-ban/luat-so-412024qh15-42576.htm")
     assert page.hints["document_number"] == "41/2024/QH15"
+
+
+def test_fetcher_obeys_robots_txt() -> None:
+    requested: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requested.append(request.url.path)
+        if request.url.path == "/robots.txt":
+            return httpx.Response(200, text="User-agent: *\nDisallow: /private/\nCrawl-delay: 0\n")
+        return httpx.Response(200, content=b"ok")
+
+    fetcher = _fetcher(httpx.MockTransport(handler))
+    assert fetcher.get("https://congbao.chinhphu.vn/van-ban/x.htm").content == b"ok"
+    with pytest.raises(RobotsDisallowedError, match="disallowed"):
+        fetcher.get("https://congbao.chinhphu.vn/private/y.htm")
+    assert requested.count("/robots.txt") == 1  # read once per host
+
+
+def test_missing_robots_allows_and_server_error_refuses() -> None:
+    def missing(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(404) if request.url.path == "/robots.txt" else httpx.Response(200, content=b"ok")
+
+    assert _fetcher(httpx.MockTransport(missing)).get("https://congbao.chinhphu.vn/a").content == b"ok"
+
+    def broken(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(503) if request.url.path == "/robots.txt" else httpx.Response(200, content=b"ok")
+
+    with pytest.raises(RobotsDisallowedError, match="unavailable"):
+        _fetcher(httpx.MockTransport(broken)).get("https://congbao.chinhphu.vn/a")

@@ -60,7 +60,7 @@ export default function SourcesPage() {
             type="password"
             value={token}
             onChange={(e) => setToken(e.target.value)}
-            placeholder="X-Admin-Token"
+            placeholder="Admin token (Bearer)"
           />
         </label>
         {msg && <span className="badge badge-ok">{msg}</span>}

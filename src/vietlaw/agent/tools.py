@@ -19,7 +19,9 @@ from pydantic import BaseModel
 from pydantic_ai import ModelRetry, RunContext, Tool
 from pydantic_ai.tools import ToolDefinition
 
+from vietlaw.agent import injection
 from vietlaw.agent.deps import AgentDeps, OfficialDocumentRef
+from vietlaw.agent.injection import looks_like_instructions
 from vietlaw.agent.ledger import EvidenceRecord
 from vietlaw.db import models as m
 from vietlaw.db.enums import RelationshipType
@@ -65,6 +67,7 @@ class ProvisionResult(BaseModel):
     valid_to: dt.date | None
     text: str
     child_ids: list[str]
+    notes: list[str] = []
 
 
 class NotInStore(BaseModel):
@@ -239,7 +242,11 @@ class OfficialSearchResult(BaseModel):
 
 def _summary(result: object) -> dict[str, Any]:
     if isinstance(result, SearchResults):
-        return {"hits": [h.provision_id for h in result.hits], "as_of": str(result.as_of)}
+        summary: dict[str, Any] = {"hits": [h.provision_id for h in result.hits], "as_of": str(result.as_of)}
+        flagged = [h.provision_id for h in result.hits if looks_like_instructions(h.text)]
+        if flagged:
+            summary["instruction_like_text"] = flagged  # visible in the trace for review
+        return summary
     if isinstance(result, BaseModel):
         dumped = result.model_dump(mode="json")
         return {k: (v if len(str(v)) < 300 else str(v)[:300] + "…") for k, v in dumped.items()}
@@ -375,6 +382,7 @@ def _search(
             EvidenceRecord(hit.provision_id, hit.version_id, hit.text, hit.label, hit.valid_from, hit.valid_to, mode)
         )
     notes = list(response.degraded)
+    notes += [injection.NOTE.format(id=hit.provision_id) for hit in response.hits if looks_like_instructions(hit.text)]
     if response.as_of is not None:
         notes.append(f"Only versions in force on {response.as_of.isoformat()} were searched.")
         for hit in response.hits:
@@ -503,6 +511,7 @@ def get_provision(ctx: RunContext[AgentDeps], provision_id: str) -> ProvisionRes
         valid_to=end,
         text=provision.exact_text[:_PROVISION_TEXT_CHARS],
         child_ids=list(children),
+        notes=[injection.NOTE.format(id=provision.id)] if looks_like_instructions(provision.exact_text) else [],
     )
 
 

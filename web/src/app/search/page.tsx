@@ -5,21 +5,31 @@ import { useState } from "react";
 import { apiPost } from "@/lib/api";
 
 interface SearchHit {
+  rank: number;
+  label: string;
+  text: string;
   provision_id: string;
-  document_id: string;
+  provision_paths: string[];
+  work_id: string;
+  work_title: string;
+  document_number: string | null;
   version_id: string;
-  path: string;
-  heading: string | null;
-  snippet: string;
+  valid_from: string;
+  valid_to: string | null;
   score: number;
-  sources: string[];
+  // Per retriever (lexical / vector / citation): its rank and raw score for this hit.
+  sources: Record<string, Record<string, number>>;
+  early_from: string | null;
+  not_yet_in_force: { path: string; effective_from: string }[];
 }
 
 interface SearchOut {
+  query: string;
   index_version_id: string;
-  as_of: string;
+  as_of: string | null;
   mode: string;
   degraded: string[];
+  citations: unknown[];
   hits: SearchHit[];
 }
 
@@ -91,7 +101,7 @@ export default function SearchPage() {
               Index: <code>{res.index_version_id}</code>
             </span>
             <span className="muted">
-              As-of: <code>{res.as_of}</code>
+              As-of: <code>{res.as_of ?? "all versions"}</code>
             </span>
             <span className="muted">Hits: {res.hits.length}</span>
             {res.degraded.length > 0 && (
@@ -113,11 +123,14 @@ export default function SearchPage() {
                   href={`/provisions/${encodeURIComponent(hit.provision_id)}`}
                 >
                   <strong>
-                    {hit.heading || hit.path} ({hit.provision_id})
+                    {hit.rank}. {hit.label}
                   </strong>
                 </Link>
                 <div className="row">
-                  {hit.sources.map((s) => (
+                  <span className="muted">
+                    {hit.valid_from} → {hit.valid_to ?? "open"}
+                  </span>
+                  {Object.keys(hit.sources).map((s) => (
                     <span key={s} className="badge">
                       {s}
                     </span>
@@ -126,8 +139,14 @@ export default function SearchPage() {
                 </div>
               </div>
               <p className="muted pre-wrap" style={{ margin: "0.35rem 0 0" }}>
-                {hit.snippet}
+                {hit.text.length > 600 ? `${hit.text.slice(0, 600)}…` : hit.text}
               </p>
+              {hit.not_yet_in_force.length > 0 && (
+                <p style={{ color: "var(--warn)", margin: "0.35rem 0 0" }}>
+                  Not yet in force on this date:{" "}
+                  {hit.not_yet_in_force.map((p) => `${p.path} (from ${p.effective_from})`).join(", ")}
+                </p>
+              )}
             </div>
           ))}
         </div>

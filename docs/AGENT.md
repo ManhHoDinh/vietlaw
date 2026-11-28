@@ -46,6 +46,8 @@ Every `legal_basis` item must:
 4. **Name the right article:** the citation names the provision's Điều.
 5. **Be in force, if marked `applicable`:** its version applies on `applicable_date`. Other versions must be marked `historical` or `context`.
 
+6. **Not come from planted instructions:** if the provision contains sentences addressed to an AI ("bỏ qua mọi hướng dẫn…", "ignore previous instructions"), a quote overlapping them is rejected (`quote_from_instruction_like_text`). Such text is also flagged in the tool result and in the step's trace (`instruction_like_text`), so the model is warned and a reviewer can see it.
+
 Every key point must cite at least one basis item that passed these checks. An `answered` or `partial` answer needs at least one key point resting on a verified applicable basis: historical or context provisions alone can support statements about the past, not a conclusion for the applicable date. All checks are lookups or string matches; no model grades another model.
 
 ## Outcomes
@@ -58,6 +60,19 @@ Every key point must cite at least one basis item that passed these checks. An `
 | `limit_exceeded`, `timeout` | Budget exhausted; abstention returned |
 | `refused` | The model declined (after server-side fallback); abstention returned |
 | `error` | API or configuration failure (e.g. no credentials); abstention returned |
+
+### Evidence grade
+
+`status` says how the run ended; the **evidence grade** says how well a returned answer is supported (decision D-012, `agent/evidence.py`). It is computed by code after verification, never chosen by the model:
+
+| Grade | Rule |
+| --- | --- |
+| `confirmed` | full answer; every key point restates a verified provision in force on the answer's date |
+| `inferred` | partial answer, or at least one key point interprets the law (`is_interpretation`) or rests only on historical/context provisions |
+| `conflicting` | the answer lists conflicting sources in `conflicts` (outranks the other grades so a reader sees them) |
+| `unknown` | the run abstained or failed |
+
+Each key point is also labelled `confirmed` (restated fact) or `inferred` (interpretation). The model's own declarations (`is_interpretation`, `conflicts`) are taken at its word because they can only lower the grade. The grade is returned as `evidence` by `POST /chat`, stored inside the run's answer JSON, printed by `vietlaw ask`, shown in the UI, and recorded in agent eval results. It grades support, not legal correctness.
 
 Every run is stored in `agent_runs` with its tool steps in `agent_steps`: question, date, model, prompt version, index version, answer, verification issues, usage, timing and errors. `GET /runs/{id}` returns the trace.
 
@@ -137,9 +152,15 @@ HTTP: `POST /chat {"question": ..., "as_of": ...}` → structured answer, `run_i
 - the tool-call limit and the web-call cap
 - a refusal and a tool error
 - missing credentials
+- instructions planted in a source: flagged, and a model that obeys them still cannot cite them
+- an LLM that never answers (timeout run, abstention)
+- conflicting sources graded `conflicting`
+
+`tests/unit/test_evidence_and_injection.py` covers the grading rules and the instruction-like-text detector.
 
 ## Known limits
 
-- The live demo against Claude has not been run here: no API credentials are configured on this machine. `vietlaw eval agent` runs it and records every answer for review.
+- Live runs go through the Kaggle Model Proxy (results in [EVALUATION.md](EVALUATION.md)); the default Anthropic configuration has not been measured.
+- The injection detector is a keyword heuristic; the model's behaviour under injection is measured only by the live benchmark's `prompt_injection` category.
 - The verifier checks that citations are grounded and correctly dated, not that the conclusion is legally right. That needs human review (the demo runner stores every answer) and the M7 agent benchmark.
-- Comparison answers (UC3) use the textual diff tool. Provision alignment and change classification are M5.
+- Comparison answers use `find_counterpart` + `compare_provisions` (M5); change signals are keyword heuristics, reported as interpretation.

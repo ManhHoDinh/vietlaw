@@ -55,7 +55,36 @@ services:
       migrate:
         condition: service_completed_successfully
 
+  # Scheduled source monitoring (opt-in: `docker compose --profile monitor up -d`). It only proposes updates;
+  # releasing one still needs gates + an admin's approval. Built with the embedding model to stage proposals.
+  monitor:
+    profiles: ["monitor"]
+    build:
+      context: .
+      args:
+        VIETLAW_EXTRAS: "agent embed otel"
+    command: ["vietlaw", "update", "schedule", "--every", "6h"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      VIETLAW_DATABASE_URL: postgresql+psycopg://vietlaw:vietlaw@postgres:5432/vietlaw
+      VIETLAW_QDRANT_URL: http://qdrant:6333
+      VIETLAW_RAW_STORE_DIR: /app/data/raw
+    volumes:
+      - raw_store:/app/data/raw
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      migrate:
+        condition: service_completed_successfully
+
 volumes:
+  raw_store:
   postgres_data:
   qdrant_data:
   qdrant_snapshots:

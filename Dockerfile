@@ -1,4 +1,5 @@
-# API image. Embedding/agent extras are added in later milestones via build args.
+# API image. Optional extras via a build arg: the default stays light (lexical-only search);
+# the monitor service builds with the embedding model so it can stage proposals.
 FROM python:3.12-slim-bookworm AS base
 
 COPY --from=ghcr.io/astral-sh/uv:0.9.26 /uv /uvx /bin/
@@ -12,18 +13,20 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+ARG VIETLAW_EXTRAS="agent otel"
+
 # Dependencies first for layer caching.
 COPY pyproject.toml uv.lock README.md ./
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-dev --extra agent --no-install-project
+    uv sync --frozen --no-dev $(printf -- '--extra %s ' $VIETLAW_EXTRAS) --no-install-project
 
 COPY src ./src
 COPY migrations ./migrations
 COPY alembic.ini ./
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-dev --extra agent
+    uv sync --frozen --no-dev $(printf -- '--extra %s ' $VIETLAW_EXTRAS)
 
-RUN useradd --create-home --uid 10001 vietlaw && chown -R vietlaw /app
+RUN useradd --create-home --uid 10001 vietlaw && mkdir -p /app/data/raw && chown -R vietlaw /app
 USER vietlaw
 
 ENV PATH="/app/.venv/bin:$PATH" \

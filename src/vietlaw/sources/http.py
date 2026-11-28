@@ -4,6 +4,8 @@
 - TLS is always verified, against the OS trust store (some official CDNs serve chains that the bundled CA
   list cannot complete, but the OS store can).
 - Requests are rate limited and bounded in size and time.
+- robots.txt is read once per host and obeyed (RFC 9309): a disallowed path is refused, a Crawl-delay longer than
+  our own interval is honoured, a 4xx robots.txt means "no rules", and a 5xx one means "stay away for now".
 """
 
 from __future__ import annotations
@@ -13,6 +15,7 @@ import threading
 import time
 from dataclasses import dataclass
 from urllib.parse import urlsplit
+from urllib.robotparser import RobotFileParser
 
 import httpx
 import truststore
@@ -20,7 +23,9 @@ import truststore
 from vietlaw import __version__
 
 USER_AGENT = f"VietLawBot/{__version__} (+legal research; respects robots.txt)"
+ROBOTS_AGENT = "VietLawBot"
 MAX_BYTES = 50 * 1024 * 1024
+MAX_ROBOTS_BYTES = 512 * 1024
 
 
 class HostNotAllowedError(PermissionError):
@@ -28,6 +33,10 @@ class HostNotAllowedError(PermissionError):
 
 
 class ResponseTooLargeError(ValueError):
+    pass
+
+
+class RobotsDisallowedError(PermissionError):
     pass
 
 
@@ -55,6 +64,7 @@ class PoliteFetcher:
         self.max_bytes = max_bytes
         self._lock = threading.Lock()
         self._last_request = 0.0
+        self._robots: dict[str, RobotFileParser | None] = {}  # host -> rules; None = robots.txt unavailable (5xx)
         self._client = httpx.Client(
             verify=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT),
             timeout=timeout_seconds,
@@ -78,9 +88,41 @@ class PoliteFetcher:
         if parts.scheme != "https" or host not in self.allowed_hosts:
             raise HostNotAllowedError(f"refusing to fetch {url!r}: host not on the source allowlist")
 
-    def _throttle(self) -> None:
+    def _rules(self, scheme: str, host: str) -> RobotFileParser | None:
+        if host not in self._robots:
+            parser = RobotFileParser()
+            self._throttle(0.0)
+            try:
+                response = self._client.get(f"{scheme}://{host}/robots.txt")
+            except httpx.HTTPError:
+                self._robots[host] = None
+                return None
+            if response.status_code >= 500:
+                self._robots[host] = None
+                return None
+            if response.status_code == 200:
+                parser.parse(response.content[:MAX_ROBOTS_BYTES].decode("utf-8", "replace").splitlines())
+            else:
+                parser.parse([])  # 3xx/4xx: no usable rules, everything is allowed
+            self._robots[host] = parser
+        return self._robots[host]
+
+    def check_robots(self, url: str) -> float:
+        """Raise if robots.txt disallows the URL; return the host's Crawl-delay (0 if none)."""
+        parts = urlsplit(url)
+        host = (parts.hostname or "").lower()
+        rules = self._rules(parts.scheme, host)
+        if rules is None:
+            raise RobotsDisallowedError(f"refusing to fetch {url!r}: {host}/robots.txt is unavailable (server error)")
+        if not rules.can_fetch(ROBOTS_AGENT, url):
+            raise RobotsDisallowedError(f"refusing to fetch {url!r}: disallowed by {host}/robots.txt")
+        delay = rules.crawl_delay(ROBOTS_AGENT)
+        return float(delay) if delay else 0.0
+
+    def _throttle(self, crawl_delay: float = 0.0) -> None:
         with self._lock:
-            wait = self._last_request + self.min_interval_seconds - time.monotonic()
+            interval = max(self.min_interval_seconds, crawl_delay)
+            wait = self._last_request + interval - time.monotonic()
             if wait > 0:
                 time.sleep(wait)
             self._last_request = time.monotonic()
@@ -89,7 +131,7 @@ class PoliteFetcher:
         current = url
         for _ in range(max_redirects + 1):
             self.check_allowed(current)
-            self._throttle()
+            self._throttle(self.check_robots(current))
             with self._client.stream("GET", current) as response:
                 if response.is_redirect:
                     location = response.headers.get("location", "")

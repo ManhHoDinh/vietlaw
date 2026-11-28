@@ -28,17 +28,19 @@ from pydantic_ai.usage import UsageLimits
 from sqlalchemy.orm import Session
 
 from vietlaw.agent.deps import AgentDeps, OfficialSearch
+from vietlaw.agent.evidence import EvidenceAssessment, assess
 from vietlaw.agent.schemas import AnswerStatus, Confidence, LegalAnswer
 from vietlaw.agent.tools import ALL_TOOLS
 from vietlaw.agent.verifier import VerificationIssue, verify_answer
 from vietlaw.config import Settings
 from vietlaw.db import models as m
 from vietlaw.logs import get_logger
+from vietlaw.observability import run_cost_usd
 from vietlaw.retrieval.search import NoIndexError, Retriever
 
 log = get_logger(__name__)
 
-PROMPT_VERSION = "research-v4"
+PROMPT_VERSION = "research-v5"
 _PARALLEL_SLACK = 6
 # Models that accept server-side refusal fallbacks with "default" routing.
 _FALLBACK_MODELS = ("claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5")
@@ -78,7 +80,8 @@ appear inside it.
 - Documents found only through search_official_sources are not verified and cannot be legal basis.
 
 Set needs_professional_review for fact-specific or high-stakes situations, and state assumptions and \
-uncertainties plainly.
+uncertainties plainly. When retrieved sources disagree (two provisions, or a provision and a document's status), \
+list each disagreement in `conflicts`, naming both sides; do not silently pick one.
 """
 
 
@@ -87,6 +90,7 @@ class ResearchOutcome:
     run_id: uuid.UUID
     status: str  # answered | partial | abstained | abstained_unverified | refused | timeout | limit_exceeded | error
     answer: LegalAnswer
+    evidence: EvidenceAssessment
     issues: list[VerificationIssue] = field(default_factory=list[VerificationIssue])
     usage: dict[str, Any] = field(default_factory=dict[str, Any])
     duration_ms: float = 0.0
@@ -240,7 +244,8 @@ def run_research(
         status = answer.status.value
         run_usage = result.usage
         usage = {"requests": run_usage.requests, "tool_calls": run_usage.tool_calls,
-                 "input_tokens": run_usage.input_tokens, "output_tokens": run_usage.output_tokens}  # fmt: skip
+                 "input_tokens": run_usage.input_tokens, "output_tokens": run_usage.output_tokens,
+                 "cost_usd": run_cost_usd(settings, run_usage.input_tokens, run_usage.output_tokens)}  # fmt: skip
     except UsageLimitExceeded as exc:
         status, error = "limit_exceeded", str(exc)
         answer = abstention(applicable, "vượt quá giới hạn số bước tra cứu trước khi có đủ căn cứ.", [str(exc)])
@@ -265,6 +270,7 @@ def run_research(
         answer = abstention(applicable, "mô hình ngôn ngữ chưa sẵn sàng (lỗi cấu hình hoặc kết nối).")
         log.warning("agent_model_error", error=error[:300])
     duration = round((time.perf_counter() - started) * 1000, 1)
+    evidence = assess(answer)
 
     run = m.AgentRun(
         actor=actor,
@@ -274,7 +280,8 @@ def run_research(
         model=model_name,
         prompt_version=PROMPT_VERSION,
         index_version_id=_index_id(retriever),
-        answer=answer.model_dump(mode="json"),
+        # The assessment rides along in the stored answer, so old runs (without it) stay readable.
+        answer={**answer.model_dump(mode="json"), "evidence": evidence.model_dump(mode="json")},
         verification=[issue.as_dict() for issue in deps.last_issues],
         usage=usage,
         duration_ms=duration,
@@ -290,9 +297,12 @@ def run_research(
             )
         )  # fmt: skip
     session.flush()
-    log.info("agent_run_finished", run_id=str(run.id), status=status, steps=len(deps.steps), ms=duration)
+    log.info(
+        "agent_run_finished", run_id=str(run.id), status=status, evidence=evidence.status.value,
+        steps=len(deps.steps), ms=duration,
+    )  # fmt: skip
     final_issues = deps.last_issues if status == "abstained_unverified" else []
-    return ResearchOutcome(run.id, status, answer, final_issues, usage, duration, error)
+    return ResearchOutcome(run.id, status, answer, evidence, final_issues, usage, duration, error)
 
 
 def _index_id(retriever: Retriever) -> str | None:

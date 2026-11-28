@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { apiGet } from "@/lib/api";
 
 interface RunSummary {
-  run_id: string;
+  id: string;
   question: string;
   status: string;
   model: string;
@@ -40,10 +40,10 @@ export default function RunsListPage() {
           </thead>
           <tbody>
             {runs.map((r) => (
-              <tr key={r.run_id}>
+              <tr key={r.id}>
                 <td>
-                  <Link href={`/runs/${r.run_id}`}>
-                    <code>{r.run_id.slice(0, 8)}...</code>
+                  <Link href={`/runs/${r.id}`}>
+                    <code>{r.id.slice(0, 8)}...</code>
                   </Link>
                 </td>
                 <td>{r.question}</td>

@@ -15,6 +15,7 @@ from vietlaw.api import chat, compare, documents, health, search, updates
 from vietlaw.api import eval as eval_api
 from vietlaw.config import Settings, get_settings
 from vietlaw.logs import configure_logging, get_logger
+from vietlaw.observability import setup_tracing
 
 log = get_logger(__name__)
 
@@ -69,6 +70,7 @@ def create_app(
     app.include_router(chat.router)
     app.include_router(updates.router)
     app.include_router(eval_api.router)
+    setup_tracing(settings, app)
     return app
 
 
