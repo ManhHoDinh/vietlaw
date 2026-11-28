@@ -215,3 +215,47 @@ def test_provisions_in_force_early_are_searchable_from_their_own_date(
     # The effectivity article holds no early provision, so it stays out until the law starts.
     effectivity = SearchRequest("Điều khoản thi hành hiệu lực", as_of=dt.date(2027, 1, 15), mode=SearchMode.LEXICAL)
     assert all("dieu-2" not in h.provision_id for h in retriever.search(effectivity).hits)
+
+
+LATE_LAW = """QUỐC HỘI
+Luật số: 8/2026/QH16
+LUẬT
+THỬ NGHIỆM HIỆU LỰC MUỘN
+Căn cứ Hiến pháp;
+Điều 1. Quy định chung
+1. Quy định chung về chế độ trợ cấp áp dụng ngay khi Luật có hiệu lực.
+2. Quy định về chế độ trợ cấp bổ sung có hiệu lực muộn hơn phần còn lại.
+Điều 2. Chế độ trợ cấp mới
+1. Người lao động được hưởng chế độ trợ cấp mới theo quy định của Chính phủ.
+Điều 3. Hiệu lực thi hành
+1. Luật này có hiệu lực thi hành từ ngày 01 tháng 3 năm 2027, trừ quy định tại khoản 2 Điều này.
+2. Khoản 2 Điều 1 và Điều 2 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2028.
+Luật này đã được Quốc hội thông qua ngày 24 tháng 8 năm 2026.
+"""
+
+
+def test_provisions_in_force_late_are_left_out_until_their_date(
+    db_session: Session, qdrant: QdrantClient, settings: Settings, tmp_path: Path
+) -> None:
+    ensure_default_sources(db_session)
+    IngestionService(db_session, RawStore(tmp_path / "raw"), today=TODAY).ingest(raw_input(LATE_LAW), actor="test")
+    db_session.commit()
+    clear_stats_cache()
+    _released(db_session, qdrant, settings)
+    retriever = _retriever(db_session, qdrant)
+    version = "ver:8-2026-qh16:2027-03-01"
+
+    def hits(day: dt.date, mode: SearchMode) -> dict[str, list[tuple[str, dt.date]]]:
+        request = SearchRequest("chế độ trợ cấp mới", as_of=day, mode=mode, use_citations=False)
+        return {
+            h.provision_id: [(p.path, p.effective_from) for p in h.not_yet_in_force]
+            for h in retriever.search(request).hits
+            if h.version_id == version
+        }
+
+    for mode in (SearchMode.LEXICAL, SearchMode.VECTOR):
+        before = hits(dt.date(2027, 6, 1), mode)
+        assert f"{version}#dieu-2" not in before  # nothing in Điều 2 applies yet
+        assert before[f"{version}#dieu-1"] == [("dieu-1/khoan-2", dt.date(2028, 1, 1))]  # partly in force
+        after = hits(dt.date(2028, 1, 1), mode)
+        assert after[f"{version}#dieu-2"] == [] and after[f"{version}#dieu-1"] == []

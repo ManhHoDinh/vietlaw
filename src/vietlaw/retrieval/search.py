@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 from vietlaw.db import models as m
 from vietlaw.legal.citations import CitationStatus, ResolvedCitation, path_label, resolve_citations
 from vietlaw.logs import get_logger
-from vietlaw.retrieval.early import early_from_by_chunk
+from vietlaw.retrieval.early import LateProvision, early_from_by_chunk, late_by_chunk
 from vietlaw.retrieval.embedding import Embedder
 from vietlaw.retrieval.index import released_index
 from vietlaw.retrieval.lexical import lexical_search
@@ -69,6 +69,8 @@ class SearchHit:
     score: float
     # Set when the chunk holds provisions in force before valid_from; only those apply before that date.
     early_from: dt.date | None = None
+    # Provisions in the chunk that take effect only after the search date although the version is in force.
+    not_yet_in_force: list[LateProvision] = field(default_factory=list[LateProvision])
     sources: dict[str, dict[str, float]] = field(default_factory=dict[str, dict[str, float]])
 
 
@@ -163,7 +165,13 @@ class Retriever:
         pinned = self._citation_chunks(citations, index.id, request, as_of) if request.use_citations else []
         ordered = pinned + [chunk_id for chunk_id in ordered if chunk_id not in pinned]
 
+        late = late_by_chunk(self.session, ordered, as_of) if as_of is not None else {}
+        ordered = [chunk_id for chunk_id in ordered if not (chunk_id in late and late[chunk_id].whole)]
+
         hits = self._hydrate(ordered[: request.top_k], fused, raw_scores, rankings, set(pinned))
+        for hit in hits:
+            if hit.chunk_id in late:
+                hit.not_yet_in_force = late[hit.chunk_id].provisions
         return SearchResponse(request.query, request.mode, as_of, index.id, hits, citations, degraded)
 
     def _citation_chunks(

@@ -28,6 +28,11 @@ class SearchBody(BaseModel):
     index_version_id: str | None = Field(default=None, pattern=r"^idx-\d+$")
 
 
+class LateOut(BaseModel):
+    path: str
+    effective_from: dt.date
+
+
 class HitOut(BaseModel):
     rank: int
     label: str
@@ -42,6 +47,12 @@ class HitOut(BaseModel):
     valid_to: dt.date | None
     score: float
     sources: dict[str, dict[str, float]]
+    early_from: dt.date | None = Field(
+        default=None, description="Some provisions apply from this date, before the version starts"
+    )
+    not_yet_in_force: list[LateOut] = Field(
+        default_factory=list[LateOut], description="Provisions that take effect only after the search date"
+    )
 
 
 class CandidateOut(BaseModel):
@@ -115,6 +126,8 @@ def search(body: SearchBody, session: DbSession, settings: Annotated[Settings, D
                 rank=h.rank, label=h.label, text=h.text, provision_id=h.provision_id, provision_paths=h.provision_paths,
                 work_id=h.work_id, work_title=h.work_title, document_number=h.document_number, version_id=h.version_id,
                 valid_from=h.valid_from, valid_to=h.valid_to, score=h.score, sources=h.sources,
+                early_from=h.early_from,
+                not_yet_in_force=[LateOut(path=p.path, effective_from=p.effective_from) for p in h.not_yet_in_force],
             )
             for h in response.hits
         ],

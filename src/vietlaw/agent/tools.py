@@ -384,6 +384,12 @@ def _search(
                     f"{hit.early_from}; the rest only from {hit.valid_from}. Open them with get_provision and cite "
                     f"only those in force on {response.as_of.isoformat()}."
                 )
+            if hit.not_yet_in_force:
+                later = "; ".join(f"{path_label(p.path)} from {p.effective_from}" for p in hit.not_yet_in_force)
+                notes.append(
+                    f"{hit.provision_id} is in force on {response.as_of.isoformat()} except provisions that take "
+                    f"effect later: {later}. Do not cite those as applicable on {response.as_of.isoformat()}."
+                )
     return SearchResults(as_of=response.as_of, hits=hits, notes=notes)
 
 
