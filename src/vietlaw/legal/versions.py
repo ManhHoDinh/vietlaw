@@ -318,7 +318,16 @@ def resolve_version(session: Session, work: m.LegalWork, as_of: dt.date) -> Vers
             )
             .order_by(m.LegalRelationship.effective_date, m.LegalRelationship.source_entity_id)
         ).all()
+        merged = set(
+            session.scalars(
+                sa.select(m.LegalVersionDocument.legal_document_id).where(
+                    m.LegalVersionDocument.legal_version_id == current.id
+                )
+            ).all()
+        )
         for edge in partial:
+            if edge.source_document_id in merged:
+                continue  # applied: this version was consolidated from the amending document
             scope = (edge.evidence or {}).get("scope")
             if scope is None or (edge.effective_date is not None and edge.effective_date > as_of):
                 continue

@@ -70,9 +70,32 @@ Upload over HTTP needs `VIETLAW_ADMIN_API_TOKEN`:
 curl -H "Authorization: Bearer $TOKEN" -F file=@law.pdf -F source_url=https://… http://localhost:8000/admin/documents
 ```
 
+## Consolidated versions
+
+An amending law ("Luật sửa đổi, bổ sung một số điều của Luật …") changes another law by instructions. When such a document is ingested and the law it amends is stored, the instructions are applied to the version in force the day before they take effect, giving a new version of the amended law from that day (`ingest/consolidate.py`, instructions read by `legal/amendments.py`).
+
+| Instruction | Read as |
+| --- | --- |
+| "Sửa đổi, bổ sung khoản 1 và khoản 2 Điều 88 như sau: “1. …” “2. …”" | Replace those provisions with the quoted text (adds them if they do not exist) |
+| "Bổ sung điểm m vào sau điểm l khoản 1 như sau: “m) …”", "Bổ sung Điều 10a vào sau Điều 10" | Insert after the anchor, or at the end of the parent ("vào khoản 2") |
+| "Bãi bỏ điểm a, điểm b khoản 1 và khoản 3 Điều 5" | Remove those provisions |
+| "Thay thế cụm từ “A” bằng cụm từ “B” tại …", "Bỏ cụm từ “A” tại …" | Replace or delete the phrase inside the named provisions |
+| "Bổ sung một số điểm, khoản của Điều 6 như sau:" followed by lettered instructions | Context: the points below refer to Điều 6 |
+
+How it works and what it refuses:
+
+- **Strict reading.** The amended law is the one named in the instruction, else the one in the document's own "sửa đổi, bổ sung một số điều của Luật … số N" line. An instruction that cannot be read exactly (several verbs in one sentence, a title change, an appendix) is `unsupported` and never guessed.
+- **Exact application.** A target that does not exist, a phrase that is not in the text, or quoted text that does not match the targets (wrong numbers, missing provision) fails that instruction only. The version is still built from the instructions that applied; it is marked `needs_review` with confidence 0.5, and every instruction is recorded on it (`version_evidence[kind=consolidation]`, applied and failed, with the reason).
+- **Split dates.** Instructions whose own provision of the amending law takes effect earlier (khoản 1 Điều 1 from 01/01/2027, the rest from 01/07/2027) give one version per date, chained without gaps.
+- **Provenance.** Unchanged provisions keep their stored text and point at the original document. Changed ones point at the amending document and the instruction (`provenance.instruction`). The version lists both documents in `legal_version_documents`.
+- **Oversight.** Consolidation runs inside ingestion, so in the update workflow it happens in the dry run. The impact report lists `consolidated_versions` (instructions applied and not applied). The gates run, nothing is released before approval, and a rollback reopens the base version and sets the consolidated one to draft.
+- **Order.** A law is only amended at its latest version. If a later version is already stored, the amendment is reported and not applied out of order.
+
+On the real store, the reader finds 5 instructions in Luật 24/2026/QH16: two insertions into Luật Đầu tư 143/2025/QH15, one amendment of Luật Xây dựng 135/2025/QH15, one repeal in Luật Đường bộ 35/2024/QH15, and one unsupported appendix replacement. None of those three laws is stored, so no consolidated version is built from it. The fixture tests check the mechanics on synthetic laws.
+
 ## Known limits (next milestones)
 
-- Amendments are recorded but not yet applied, so there are no consolidated versions (M5).
-- Partial effective dates are stored on the document but not yet mapped to provisions (M5).
+- Amendments are applied when the amended law is stored (see "Consolidated versions" below). Instructions the reader does not handle (appendices, title changes, several verbs in one sentence) are left out and put the version under review.
+- Partial effective dates are mapped to provisions when the clause names them exactly (`vietlaw provisions backfill-effective` for documents stored earlier).
 - Legacy `.doc` files are skipped (no converter in the image), and the PDF is used instead.
 - Monitoring of new documents is wired as a listing parser but not scheduled (M6).

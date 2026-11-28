@@ -109,6 +109,6 @@ Read these numbers with care:
 ## Known limits
 
 - One-to-one pairing only: splits and merges surface as unpaired provisions with a closest candidate.
-- Amending documents are stored as relationships; consolidated versions of an amended law are not built yet (M6). Until then a same-work version pair only exists in tests, and the resolver lists un-merged amendments under `uncertainties`.
+- Consolidated versions are built from amending documents when the amended law is stored (`docs/INGESTION.md`). The seed corpus has no such pair, so same-work comparisons are tested on synthetic laws. The resolver still lists amendments that are not merged into the applicable version under `uncertainties`.
 - Classification rules are a fixed Vietnamese keyword list tuned on labour and social-insurance law. Other areas will hit `unclear` more often.
 - Parser artefacts in the source text (a stray space inside a word from PDF extraction) show up as wording changes.

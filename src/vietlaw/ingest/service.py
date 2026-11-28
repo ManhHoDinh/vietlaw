@@ -29,6 +29,7 @@ from vietlaw.db.enums import (
     VersionStatus,
 )
 from vietlaw.ingest import ids
+from vietlaw.ingest.consolidate import Consolidated, consolidate
 from vietlaw.ingest.effective import apply_split_dates
 from vietlaw.ingest.extract import ExtractedText, MediaType, extract_text
 from vietlaw.ingest.metadata import (
@@ -92,6 +93,8 @@ class IngestResult:
     relationships: int = 0
     citations: int = 0
     closed_versions: list[str] = field(default_factory=list[str])
+    # Consolidated versions of amended laws built from this document, and the versions they continue.
+    consolidated: list[Consolidated] = field(default_factory=list[Consolidated])
     issues: list[str] = field(default_factory=list[str])
 
 
@@ -216,6 +219,15 @@ class IngestionService:
                 flag_modified(document, "extra")  # the stored list is the same object, so force the write
         result.relationships = self._relationships(document, work, version, meta, authority)
         result.closed_versions = self._apply_closures(document, meta, actor)
+        if created:
+            result.consolidated, consolidation_issues = consolidate(self.session, document, version, actor=actor)
+            result.closed_versions.extend(item.base_version_id for item in result.consolidated)
+            for item in result.consolidated:
+                self.refresh_document_status(item.work_id)
+            if consolidation_issues:
+                issues.extend(consolidation_issues)
+                document.extra = {**document.extra, "issues": list(issues)}
+                flag_modified(document, "extra")
         self.refresh_document_status(work.id)
         self._audit(
             actor,
@@ -228,6 +240,7 @@ class IngestionService:
                 "provisions": result.provisions,
                 "relationships": result.relationships,
                 "closed_versions": result.closed_versions,
+                "consolidated_versions": [item.version_id for item in result.consolidated],
             },
         )
         log.info("document_ingested", document_id=document_id, version_id=version.id, provisions=result.provisions)

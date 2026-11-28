@@ -132,6 +132,7 @@ def build_impact(
             ),
         )
     ).all()
+    consolidated_works = {item.work_id for item in result.consolidated}
     partial_changes = [
         {
             "relationship": edge.relationship_type.value,
@@ -140,7 +141,19 @@ def build_impact(
             "target_stored": session.get(m.LegalWork, edge.target_entity_id) is not None,
         }
         for edge in partial
-        if (edge.evidence or {}).get("scope") is not None
+        if (edge.evidence or {}).get("scope") is not None and edge.target_entity_id not in consolidated_works
+    ]
+    successor = {item.base_version_id: item.version_id for item in result.consolidated}
+    consolidated = [
+        {
+            "version_id": item.version_id,
+            "base_version_id": item.base_version_id,
+            "work_id": item.work_id,
+            "valid_from": item.valid_from.isoformat(),
+            "instructions_applied": len(item.applied),
+            "instructions_not_applied": item.failed,
+        }
+        for item in result.consolidated
     ]
     new_chunks = _count(
         session, m.LegalChunk, m.LegalChunk.legal_version_id == result.version_id,
@@ -154,7 +167,10 @@ def build_impact(
         "provisions_added": result.provisions,
         "relationships_added": result.relationships,
         "closed_versions": closed,
-        "provision_diff": [_alignment(session, version, str(result.version_id)) for version in closed_ids],
+        "provision_diff": [
+            _alignment(session, version, successor.get(version, str(result.version_id))) for version in closed_ids
+        ],
+        "consolidated_versions": consolidated,
         "index": {
             "chunks_total": report.chunks,
             "chunks_new": new_chunks,

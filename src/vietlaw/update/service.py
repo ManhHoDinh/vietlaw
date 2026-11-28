@@ -387,10 +387,13 @@ class UpdateService:
                 version.valid_to = None
                 reopened.append(version.id)
                 works.add(version.legal_work_id)
-        proposed = self.session.get(m.LegalVersion, job.proposed_version_id) if job.proposed_version_id else None
-        if proposed is not None:
-            proposed.status = VersionStatus.DRAFT  # kept, but ignored when resolving which law applies
-            works.add(proposed.legal_work_id)
+        drafted = [job.proposed_version_id] if job.proposed_version_id else []
+        drafted += [item["version_id"] for item in (job.impact_report or {}).get("consolidated_versions", [])]
+        for version_id in drafted:
+            proposed = self.session.get(m.LegalVersion, version_id)
+            if proposed is not None:
+                proposed.status = VersionStatus.DRAFT  # kept, but ignored when resolving which law applies
+                works.add(proposed.legal_work_id)
         self.session.flush()
         ingestion = IngestionService(self.session, self.raw_store, today=self.today)
         for work_id in sorted(works):

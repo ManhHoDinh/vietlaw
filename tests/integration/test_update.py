@@ -362,3 +362,45 @@ def test_update_endpoints(client: TestClient, db_session: Session) -> None:
     assert [a["action"] for a in rolled["audit"]] == ["update.proposed", "update.released", "update.rolled_back"]
     assert [s["id"] for s in client.get("/sources").json()] == ["congbao", "manual"]
     assert client.post("/admin/sources/manual/check", headers=admin).status_code == 422
+
+
+AMENDING_LAW = """\
+QUỐC HỘI
+Luật số: 3/2025/QH15
+LUẬT
+SỬA ĐỔI, BỔ SUNG MỘT SỐ ĐIỀU CỦA LUẬT THỬ NGHIỆM
+Căn cứ Hiến pháp;
+Quốc hội ban hành Luật sửa đổi, bổ sung một số điều của Luật Thử nghiệm số 1/2010/QH12.
+Điều 1. Sửa đổi, bổ sung một số điều của Luật Thử nghiệm
+1. Thay thế cụm từ “12 ngày” bằng cụm từ “13 ngày” tại Điều 1.
+Điều 2. Hiệu lực thi hành
+Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.
+Luật này đã được Quốc hội thông qua ngày 20 tháng 6 năm 2025.
+"""
+CONSOLIDATED = "ver:1-2010-qh12:2026-01-01"
+
+
+def test_amendment_is_consolidated_staged_approved_and_rolled_back(
+    service: UpdateService, db_session: Session, qdrant: QdrantClient
+) -> None:
+    job = service.propose(raw_input(AMENDING_LAW), actor="monitor")
+    db_session.commit()
+    assert job.status is UpdateJobStatus.AWAITING_APPROVAL, job.error
+    [planned] = (job.impact_report or {})["consolidated_versions"]
+    assert planned["version_id"] == CONSOLIDATED and planned["base_version_id"] == OLD_VERSION
+    assert db_session.get(m.LegalVersion, CONSOLIDATED) is None  # a proposal changes nothing
+    assert "12 ngày" in _top_text(db_session, qdrant)
+
+    service.approve(job.id, actor="reviewer")
+    db_session.commit()
+    clear_stats_cache()
+    assert job.status is UpdateJobStatus.RELEASED, job.error
+    assert db_session.get_one(m.LegalVersion, OLD_VERSION).valid_to == dt.date(2026, 1, 1)
+    assert "13 ngày" in _top_text(db_session, qdrant)
+
+    service.rollback(job.id, actor="reviewer")
+    db_session.commit()
+    clear_stats_cache()
+    assert db_session.get_one(m.LegalVersion, OLD_VERSION).valid_to is None
+    assert db_session.get_one(m.LegalVersion, CONSOLIDATED).status is VersionStatus.DRAFT
+    assert "12 ngày" in _top_text(db_session, qdrant)

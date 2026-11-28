@@ -57,6 +57,8 @@ _CLOSING = re.compile(
 )
 _DIVISION_SLUGS = {ProvisionType.PART: "phan", ProvisionType.CHAPTER: "chuong", ProvisionType.SECTION: "muc"}
 _SENTENCE_END = re.compile(r"[.;:!?]\s*$|\.\/\.$")
+# An article heading quoted inside an amending instruction ("“Điều 10a. Nghỉ bù") ends its line like a heading.
+_QUOTED_ARTICLE = re.compile(r"^“(?:Điều|ĐIỀU)\s+\d+[a-zđ]?\.\s")
 
 
 @dataclass(slots=True)
@@ -145,7 +147,7 @@ def _join_wrapped(lines: list[str]) -> str:
     for line in lines:
         if not line:
             continue
-        if out and not _SENTENCE_END.search(out[-1]):
+        if out and not _SENTENCE_END.search(out[-1]) and not _QUOTED_ARTICLE.match(out[-1]):
             out[-1] = f"{out[-1]} {line}"
         else:
             out.append(line)

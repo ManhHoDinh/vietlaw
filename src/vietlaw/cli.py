@@ -329,6 +329,7 @@ def _print_job(job: m.UpdateJob) -> None:
     for name, value in (
         ("evaluation queries to update", impact.get("evaluation_queries_to_update")),
         ("answers possibly outdated", impact.get("saved_answers_possibly_outdated")),
+        ("consolidated versions", impact.get("consolidated_versions")),
         ("partial changes not consolidated", impact.get("partial_changes_not_consolidated")),
     ):
         if value:
