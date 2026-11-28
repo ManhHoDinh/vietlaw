@@ -2,6 +2,16 @@
 
 Reconstructed from git history for releases before 2026-11-28; newest first. The project has not been tagged, so entries are grouped by milestone.
 
+## Unreleased: M1 application skeleton gap-fill (2026-11-28)
+
+The M1 brief (application skeleton and agent runtime) was checked item by item against the existing code; most of it was already built. Added:
+
+- **Minimal demo agent** (`agent/demo.py`, `POST /demo/agent`, `python -m vietlaw.agent.demo`): one typed date tool, structured output, tool-call and request limits, timeout, one retry each for tools and output, and failures mapped to typed statuses. Settings `VIETLAW_DEMO_MAX_TOOL_CALLS`, `VIETLAW_DEMO_TIMEOUT_SECONDS`, `VIETLAW_DEMO_MAX_OUTPUT_TOKENS` (a reply cap; the Kaggle proxy reserves quota for the maximum reply and refused the uncapped request). Verified live once through the proxy: 2 model calls, 1 tool call, answer 60 days.
+- **Unhandled errors** now return `500 {"detail": "internal server error", "request_id": ...}`, logged with a traceback and the request id; no internals reach the client.
+- `resolve_model(settings, model_id=None)` can resolve a model other than the default (the demo uses the fast model).
+- 17 tests (scripted models, no network): the tool loop, argument validation, tool retries, tool-call limit, bad structured output, timeout, provider failure, API validation and 503, error handling, config.
+- Docs: [architecture/08_application_layers.md](architecture/08_application_layers.md), [learning/M1_LEARNING_NOTES.md](learning/M1_LEARNING_NOTES.md), README section.
+
 ## Unreleased: end-to-end test fixes (2026-11-28)
 
 Found by running everything end to end (live gazette, Docker images, real OTLP export, live agent).

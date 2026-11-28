@@ -116,8 +116,8 @@ def model_settings_for(settings: Settings, model_name: str) -> ModelSettings:
     return ModelSettings(**base)  # type: ignore[typeddict-item]
 
 
-def resolve_model(settings: Settings) -> Model | str:
-    """The configured model.
+def resolve_model(settings: Settings, model_id: str | None = None) -> Model | str:
+    """The configured model (``model_id``, default ``settings.llm_model``).
 
     For Anthropic, an explicit key from settings (or .env) is used as is. Without one, the Anthropic SDK client
     resolves credentials itself: ANTHROPIC_API_KEY, then ANTHROPIC_AUTH_TOKEN, then an `ant auth login` profile.
@@ -126,7 +126,8 @@ def resolve_model(settings: Settings) -> Model | str:
     `openai:<model>` with VIETLAW_LLM_BASE_URL set talks to that OpenAI-compatible endpoint instead, for example
     an open model served from a notebook. Any other model string is left to PydanticAI's own provider lookup.
     """
-    provider, _, name = settings.llm_model.partition(":")
+    model_id = model_id or settings.llm_model
+    provider, _, name = model_id.partition(":")
     if provider == "openai" and settings.llm_base_url is not None:
         from pydantic_ai.models.openai import OpenAIChatModel
         from pydantic_ai.providers.openai import OpenAIProvider
@@ -135,7 +136,7 @@ def resolve_model(settings: Settings) -> Model | str:
         key = settings.llm_api_key.get_secret_value() if settings.llm_api_key else "not-needed"
         return OpenAIChatModel(name, provider=OpenAIProvider(base_url=settings.llm_base_url, api_key=key))
     if provider != "anthropic":
-        return settings.llm_model
+        return model_id
     from anthropic import AsyncAnthropic
     from pydantic_ai.models.anthropic import AnthropicModel
     from pydantic_ai.providers.anthropic import AnthropicProvider

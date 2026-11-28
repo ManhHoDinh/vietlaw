@@ -46,6 +46,17 @@ uv run pytest                       # unit tests; integration tests skip without
 uv run pytest -m integration        # needs `docker compose up -d postgres qdrant`
 ```
 
+## Minimal demo agent (learning example)
+
+A deliberately small agent with one date tool, showing the tool loop, structured output, limits and a timeout. Code: `src/vietlaw/agent/demo.py`; walkthrough: [docs/learning/M1_LEARNING_NOTES.md](docs/learning/M1_LEARNING_NOTES.md); layer map: [docs/architecture/08_application_layers.md](docs/architecture/08_application_layers.md).
+
+```bash
+uv sync --extra agent
+uv run python -m vietlaw.agent.demo "How many days from 2024-01-01 to 2024-03-01?"   # uses VIETLAW_LLM_FAST_MODEL
+curl -X POST http://localhost:8000/demo/agent -H 'content-type: application/json' -d '{"question":"Days from 2024-01-01 to today?"}'
+uv run pytest tests/unit/test_demo_agent.py       # scripted model: no key, no network
+```
+
 ## Search
 
 ```bash

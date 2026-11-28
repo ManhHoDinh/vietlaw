@@ -9,9 +9,10 @@ import structlog
 import uvicorn
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from vietlaw import __version__
-from vietlaw.api import chat, compare, documents, health, search, updates
+from vietlaw.api import chat, compare, demo, documents, health, search, updates
 from vietlaw.api import eval as eval_api
 from vietlaw.config import Settings, get_settings
 from vietlaw.logs import configure_logging, get_logger
@@ -58,6 +59,12 @@ def create_app(
         structlog.contextvars.bind_contextvars(request_id=request_id)
         try:
             response = await call_next(request)
+        except Exception:
+            # Last resort for bugs: log the traceback with the request id, return no internals to the client.
+            log.exception("unhandled_error", method=request.method, path=request.url.path)
+            response = JSONResponse(
+                status_code=500, content={"detail": "internal server error", "request_id": request_id}
+            )
         finally:
             structlog.contextvars.clear_contextvars()
         response.headers[REQUEST_ID_HEADER] = request_id
@@ -70,6 +77,7 @@ def create_app(
     app.include_router(chat.router)
     app.include_router(updates.router)
     app.include_router(eval_api.router)
+    app.include_router(demo.router)
     setup_tracing(settings, app)
     return app
 

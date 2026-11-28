@@ -90,6 +90,12 @@ class Settings(BaseSettings):
     # On a safety decline, let the API re-run the request on a fallback model (server-side, "default" routing).
     agent_refusal_fallbacks: bool = True
 
+    # Minimal demo agent (M1 teaching example, `POST /demo/agent`): small fixed limits, the fast model.
+    demo_max_tool_calls: int = Field(default=3, ge=1, le=10)
+    demo_timeout_seconds: float = Field(default=30.0, gt=0, le=300)
+    # A cap on each reply's length. It also bounds cost: some gateways reserve quota for the maximum possible reply.
+    demo_max_output_tokens: int = Field(default=1024, ge=64, le=8192)
+
     # Update workflow (M6). Regression queries are compared between the released and the staged index.
     update_regression_queries: Path = Path("eval/retrieval_smoke_v0.jsonl")
     update_regression_tolerance: float = Field(default=0.02, ge=0, le=1)  # allowed drop in hit@5 / MRR@10

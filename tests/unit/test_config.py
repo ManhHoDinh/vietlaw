@@ -67,3 +67,11 @@ def test_llm_key_falls_back_to_the_kaggle_proxy_variable(monkeypatch: pytest.Mon
     monkeypatch.setenv("VIETLAW_LLM_API_KEY", "explicit-key-not-real")
     explicit = Settings(_env_file=None)  # pyright: ignore[reportCallIssue]
     assert explicit.llm_api_key is not None and explicit.llm_api_key.get_secret_value() == "explicit-key-not-real"
+
+
+def test_demo_agent_limits_are_bounded_and_overridable(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert _settings().demo_max_tool_calls == 3
+    monkeypatch.setenv("VIETLAW_DEMO_TIMEOUT_SECONDS", "5")
+    assert Settings(_env_file=None).demo_timeout_seconds == 5  # pyright: ignore[reportCallIssue]
+    with pytest.raises(ValidationError):
+        _settings(demo_max_tool_calls=0)
