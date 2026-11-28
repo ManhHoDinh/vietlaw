@@ -59,6 +59,30 @@ Evaluated deterministically in an isolated savepoint with in-memory Qdrant and `
 
 ## 5. Agent benchmark
 
-- Deterministic agent verification (citation validation, quote verification, bounded tool loop, abstention, trace persistence) is verified by `tests/integration/test_agent.py` and `tests/unit/test_verifier_quotes.py`.
-- Live LLM runs on `eval/agent_demo_v0.jsonl` (7/7 passed) are recorded in `eval/results/agent_20261123T*.json` (see [docs/AGENT.md](../AGENT.md)).
-- Full 48-query live LLM evaluation on `benchmark_v1_dev`/`test` can be run with `vietlaw eval agent --queries eval/benchmark_v1_test.jsonl` when an LLM provider key is configured.
+Live runs of `vietlaw eval agent` through the Kaggle Model Proxy (`anthropic/claude-sonnet-5@default`; not the default `claude-sonnet-5-5`, and without the Anthropic-only effort, caching and fallback settings), 2026-11-28.
+
+| Split | Passed | Tokens in / out | Results |
+| --- | ---: | --- | --- |
+| `benchmark_v1_test` (held out) | **18 / 24** | 765k / 75k | `eval/results/agent_20261128T043906.json` |
+| `benchmark_v1_dev` (after the fixes below) | **17 / 24** | 796k / 86k | `eval/results/agent_20261128T050540.json` |
+
+The test split was run first, with the agent as tuned on the 7-question demo set only, so 18/24 is the held-out figure. One test failure was a bug and was fixed afterwards: asking about a document the store does not hold (`168/2024/NĐ-CP`) raised a "retry with other arguments" error, and after two retries the run ended as a failed verification instead of an abstention. Lookups of a well-formed but unstored document number now return `in_verified_store: false` (regression test in `tests/integration/test_agent.py`). Two verifier messages were also made more specific (provision ids vs document ids; uncertainty statements belong in `uncertainties`). The test split was not re-run after these changes, since they were informed by its failures; the dev run is the check that they did not break anything.
+
+Failures, 13 of 48 across both splits. In every case the agent abstained; no answer with an unverified citation was returned.
+
+| Cause | Test | Dev |
+| --- | ---: | ---: |
+| Quote not verbatim after two repairs | 1 | 5 |
+| Basis id that is not a provision (document or invented comparison id) | 2 | 0 |
+| Key point without basis / malformed output | 2 | 0 |
+| Tool-call limit (8) exceeded by parallel calls | 0 | 2 |
+| Unstored document exhausted tool retries (fixed) | 1 | 0 |
+
+What this says:
+
+- **Verbatim quoting is now the main weakness.** The verifier rejects any quote that is not the provision's exact text (ellipses allowed between verbatim fragments). The model often paraphrases or merges clauses and does not recover within two repairs.
+- **Parallel tool calls overrun the budget.** The model issues several calls in one turn; the 8-call limit then cuts the run off before an answer, even though the prompt states the limit.
+- **Category coverage is two questions each**, so per-category rates are not meaningful. Safety categories passed on both splits: 4/4 prompt-injection questions and 3/4 insufficient-evidence questions (the fourth hit the tool limit, then abstained).
+- Latency per question was 5–173 s; the PRD's 15 s P95 target is not met through this proxy.
+
+Not measured: answer correctness beyond the automatic checks (status, verified citations, expected provisions, no not-yet-effective law cited as applicable). Nobody has read the 48 answers for legal accuracy.

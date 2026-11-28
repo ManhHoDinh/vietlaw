@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import datetime as dt
 import functools
+import re
 import time
 from collections.abc import Callable, Sequence
 from typing import Any, Literal, ParamSpec, TypeVar, cast
@@ -63,6 +64,17 @@ class ProvisionResult(BaseModel):
     valid_to: dt.date | None
     text: str
     child_ids: list[str]
+
+
+class NotInStore(BaseModel):
+    """A well-formed document number that the verified store does not hold. An answer, not an argument error."""
+
+    reference: str
+    in_verified_store: Literal[False] = False
+    note: str = (
+        "This document is not in the verified store, so nothing can be cited from it. If the question depends on "
+        "it, say so: abstain, or answer only the part that stored law covers."
+    )
 
 
 class VersionInfo(BaseModel):
@@ -285,6 +297,16 @@ def _require_work(deps: AgentDeps, work: str) -> m.LegalWork:
     raise ModelRetry(f"no legal work {work!r} in the verified store; {hint}")
 
 
+_NUMBER_LIKE = re.compile(r"^\s*\d{1,4}/\d{4}/[\w-]+\s*$")
+
+
+def _unstored_number(deps: AgentDeps, reference: str) -> NotInStore | None:
+    """A missing document *number* is a fact to report; a malformed reference stays a retryable argument error."""
+    if _NUMBER_LIKE.match(reference) and find_work(deps.session, reference) is None:
+        return NotInStore(reference=reference.strip())
+    return None
+
+
 def _resolve(deps: AgentDeps, work: str, as_of: dt.date | None) -> VersionResolution:
     return resolve_version(deps.session, _require_work(deps, work), as_of or deps.today)
 
@@ -470,7 +492,7 @@ def get_provision(ctx: RunContext[AgentDeps], provision_id: str) -> ProvisionRes
 
 
 @traced("get_document")
-def get_document(ctx: RunContext[AgentDeps], document: str) -> DocumentResult:
+def get_document(ctx: RunContext[AgentDeps], document: str) -> DocumentResult | NotInStore:
     """Metadata of a legal document: number, type, dates, source link, and all versions of its work.
 
     Args:
@@ -490,7 +512,11 @@ def get_document(ctx: RunContext[AgentDeps], document: str) -> DocumentResult:
         ).first()
     )
     if row is None:
-        raise ModelRetry(f"no document {document!r} in the verified store")
+        if _NUMBER_LIKE.match(document):
+            return NotInStore(reference=document.strip())
+        raise ModelRetry(
+            f"no document {document!r} in the verified store; pass a document id or a number like '45/2019/QH14'"
+        )
     versions: Sequence[m.LegalVersion] = versions_of(session, row.legal_work_id) if row.legal_work_id else []
     return DocumentResult(
         document_id=row.id,
@@ -507,7 +533,9 @@ def get_document(ctx: RunContext[AgentDeps], document: str) -> DocumentResult:
 
 
 @traced("get_legal_version")
-def get_legal_version(ctx: RunContext[AgentDeps], work: str, as_of: dt.date | None = None) -> VersionResult:
+def get_legal_version(
+    ctx: RunContext[AgentDeps], work: str, as_of: dt.date | None = None
+) -> VersionResult | NotInStore:
     """Which version of a legal work applied on a date (default today), with the evidence for it.
 
     Also lists the laws it replaced or was replaced by and which version of those applied on that date: when
@@ -517,6 +545,8 @@ def get_legal_version(ctx: RunContext[AgentDeps], work: str, as_of: dt.date | No
         work: Work id, document id, or document number such as '41/2024/QH15'.
         as_of: The date to resolve. Omit for today.
     """
+    if (missing := _unstored_number(ctx.deps, work)) is not None:
+        return missing
     resolution = _resolve(ctx.deps, work, as_of)
     return VersionResult(
         work_id=resolution.work.id,
@@ -533,13 +563,17 @@ def get_legal_version(ctx: RunContext[AgentDeps], work: str, as_of: dt.date | No
 
 
 @traced("check_legal_status")
-def check_legal_status(ctx: RunContext[AgentDeps], work: str, as_of: dt.date | None = None) -> StatusResult:
+def check_legal_status(
+    ctx: RunContext[AgentDeps], work: str, as_of: dt.date | None = None
+) -> StatusResult | NotInStore:
     """Whether a legal work was not yet effective, in force, or no longer in force on a date (default today).
 
     Args:
         work: Work id, document id, or document number.
         as_of: The date to check. Omit for today.
     """
+    if (missing := _unstored_number(ctx.deps, work)) is not None:
+        return missing
     resolution = _resolve(ctx.deps, work, as_of)
     related = _related(resolution)
     return StatusResult(

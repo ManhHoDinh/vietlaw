@@ -358,3 +358,30 @@ def test_law_title_instead_of_number_gets_a_usable_hint(
     [step] = db_session.scalars(sa.select(m.AgentStep).where(m.AgentStep.run_id == outcome.run_id)).all()
     assert step.error is not None and "document number" in step.error
     assert "work:1-2010-qh12" in step.error and "work:2-2020-qh14" in step.error
+
+
+def test_unstored_document_number_is_a_result_not_a_retry(
+    db_session: Session, retriever: Retriever, settings: Settings
+) -> None:
+    """Asking about a law the store does not hold must lead to an abstention, not exhaust tool retries."""
+    lookups = [
+        ToolCallPart("get_document", {"document": "168/2024/NĐ-CP"}),
+        ToolCallPart("check_legal_status", {"work": "99/2099/QH99"}),
+        ToolCallPart("get_legal_version", {"work": "99/2099/QH99"}),
+    ]
+    abstain = _answer(status="abstained", key_points=[], legal_basis=[])
+    model = scripted(*(ModelResponse(parts=[part]) for part in lookups), lambda _m, info: _final(info, abstain))
+    outcome = _run(db_session, retriever, settings, model)
+
+    assert outcome.status == "abstained"
+    steps = db_session.scalars(
+        sa.select(m.AgentStep).where(m.AgentStep.run_id == outcome.run_id).order_by(m.AgentStep.seq)
+    ).all()
+    assert [s.error for s in steps] == [None, None, None]
+    assert all(s.summary["in_verified_store"] is False for s in steps)
+
+    # A malformed reference is still an argument error the model is asked to fix.
+    by_title = ModelResponse(parts=[ToolCallPart("get_document", {"document": "Luật Thuế thu nhập"})])
+    outcome = _run(db_session, retriever, settings, scripted(by_title, lambda _m, info: _final(info, abstain)))
+    [step] = db_session.scalars(sa.select(m.AgentStep).where(m.AgentStep.run_id == outcome.run_id)).all()
+    assert step.error is not None and "pass a document id" in step.error

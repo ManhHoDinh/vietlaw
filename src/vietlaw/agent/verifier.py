@@ -102,7 +102,14 @@ def verify_answer(answer: LegalAnswer, ledger: EvidenceLedger, session: Session)
     for index, basis in enumerate(answer.legal_basis):
         provision = session.get(m.LegalProvision, basis.provision_id)
         if provision is None:
-            issues.append(VerificationIssue(IssueCode.UNKNOWN_PROVISION, f"no provision {basis.provision_id!r}", index))
+            issues.append(
+                VerificationIssue(
+                    IssueCode.UNKNOWN_PROVISION,
+                    f"no provision {basis.provision_id!r}: provision_id must be an id like 'ver:...#dieu-N' returned "
+                    "by a search or lookup tool, not a document, work or comparison id",
+                    index,
+                )
+            )
             continue
         ok = True
         if not ledger.covering(basis.provision_id):
@@ -174,7 +181,11 @@ def verify_answer(answer: LegalAnswer, ledger: EvidenceLedger, session: Session)
             )
         elif not point.basis:
             issues.append(
-                VerificationIssue(IssueCode.POINT_WITHOUT_BASIS, f"key point has no basis: {point.statement[:80]!r}")
+                VerificationIssue(
+                    IssueCode.POINT_WITHOUT_BASIS,
+                    f"key point has no basis: {point.statement[:80]!r}. Statements about what is unknown or missing "
+                    "belong in uncertainties, not key_points",
+                )
             )
         elif not any(i in valid_basis for i in point.basis):
             # Every basis this point cites failed verification: the point itself is unsupported.
