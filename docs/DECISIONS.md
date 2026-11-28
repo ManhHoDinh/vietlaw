@@ -98,3 +98,31 @@ Short records: problem, alternatives, choice, trade-offs, consequences. Newest l
 - Problem: the verifier guaranteed quotes were verbatim source text, but a planted sentence *is* verbatim source text.
 - Choice: flag instruction-like sentences (keyword heuristic, accent-insensitive) in tool results and traces, and reject quotes that overlap them.
 - Trade-off: a heuristic misses novel phrasings (the note is then missing, nothing else changes) and could in principle reject a legitimate quote from a provision that happens to match; legal texts do not address AI assistants, so that has not been seen.
+
+## D-016 v2 is a re-plan on top of the built system — accepted (2026-11-28)
+
+- Problem: the v2 brief (ontology-first M0) assumed a greenfield repository; M0–M8 were already built and tested.
+- Choice: build v2 on the existing code; new milestones are named v2-M1 … v2-M8 ([roadmap/ROADMAP_V2.md](roadmap/ROADMAP_V2.md)). R5 becomes v2-M1, R6 becomes v2-M4.
+- v2-M1 corpus: labour + social insurance (codes, decrees, amending laws); enterprise only if time allows.
+
+## D-017 Ontology decisions O-1 … O-6 — accepted (2026-11-28)
+
+Details in [research/ONTOLOGY_DESIGN.md](research/ONTOLOGY_DESIGN.md) §10.
+
+- O-1: a replacing law is a new LegalWork linked by REPLACES; amendments create new versions of the same work.
+- O-2: LegalConcepts are populated from legal definitions only; LLM-proposed clusters wait for the term benchmark.
+- O-3: light bitemporality — `recorded_at` + record supersession on versions, relationships and citation resolutions; `audit_log` for the rest.
+- O-4: transition rules are surfaced to the user, never applied automatically, in v2.
+- O-5: RDF / JSON-LD export aligned to ELI, generated on release, never read back (v2-M7).
+- O-6: `fact_date` is a separate optional input; `as_of` keeps its meaning when it is absent.
+
+## D-018 Storage stays PostgreSQL + Qdrant, plus a generated RDF export — accepted (2026-11-28)
+
+- Confirms D-005 with the v2 query list ([architecture/03_storage_comparison.md](architecture/03_storage_comparison.md)): no query is deeper than a short REPLACES chain. Revisit trigger unchanged; try Apache AGE before a separate graph database.
+
+## D-019 Embedding model-version hash — deferred (2026-11-28)
+
+- Finding E1 ([architecture/02_embedding_integration_audit.md](architecture/02_embedding_integration_audit.md)): the version string hashes the weights' size, not content, so two same-size checkpoints could share cached vectors.
+- Choice: strengthen the hash when the first real fine-tuned checkpoint is plugged in (it re-keys the cache). No risk while only the public model is used.
+
+Still open (not decided by the approval): creating a git remote (G1). Licence (L1): the README already declares MIT; `pyproject.toml` should get the matching `license` field.

@@ -1,5 +1,7 @@
 # Roadmap
 
+> **v2 (approved 2026-11-28):** an ontology-first re-plan, v2-M1…v2-M8, is in [roadmap/ROADMAP_V2.md](roadmap/ROADMAP_V2.md). It folds in R5 (as v2-M1) and R6 (as v2-M4). It was approved on 2026-11-28 (D-016); this R-track stays the record of what was done.
+
 The original milestones M0–M8 are done; their record is [PROJECT_PLAN.md](PROJECT_PLAN.md). This roadmap covers the gaps found when the repository was re-audited against the master prompt ([REPOSITORY_AUDIT.md](REPOSITORY_AUDIT.md) §5). Each milestone is small, ends with tests run and reported, and pauses for review.
 
 Order is by risk: first protect what exists, then fix correctness gaps, then widen coverage.
