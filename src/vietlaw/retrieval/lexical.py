@@ -19,7 +19,7 @@ from sqlalchemy.orm import Session
 
 from vietlaw.db import models as m
 from vietlaw.ingest.text import strip_accents, word_tokens
-from vietlaw.legal.temporal import in_force_clause
+from vietlaw.retrieval.early import chunk_in_force_clause
 
 _INDEX_ID = re.compile(r"^idx-\d+$")
 _K1, _B = 1.2, 0.75
@@ -182,7 +182,7 @@ def lexical_search(
         .limit(candidates)
     )
     if as_of is not None:
-        statement = statement.where(in_force_clause(as_of))
+        statement = statement.where(chunk_in_force_clause(as_of))
     if document_types:
         statement = statement.where(m.LegalWork.document_type.in_(document_types))
     if work_ids:

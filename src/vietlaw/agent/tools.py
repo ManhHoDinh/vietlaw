@@ -377,6 +377,13 @@ def _search(
     notes = list(response.degraded)
     if response.as_of is not None:
         notes.append(f"Only versions in force on {response.as_of.isoformat()} were searched.")
+        for hit in response.hits:
+            if hit.early_from is not None and hit.valid_from > response.as_of:
+                notes.append(
+                    f"{hit.provision_id} is returned because some of its provisions take effect early, on "
+                    f"{hit.early_from}; the rest only from {hit.valid_from}. Open them with get_provision and cite "
+                    f"only those in force on {response.as_of.isoformat()}."
+                )
     return SearchResults(as_of=response.as_of, hits=hits, notes=notes)
 
 

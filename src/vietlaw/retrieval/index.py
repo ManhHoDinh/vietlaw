@@ -24,6 +24,7 @@ from vietlaw.db.enums import IndexStatus
 from vietlaw.ingest.text import slugify
 from vietlaw.logs import get_logger
 from vietlaw.retrieval.chunking import CHUNKING_VERSION, ensure_chunks
+from vietlaw.retrieval.early import early_from_by_chunk
 from vietlaw.retrieval.embedding import Embedder, encode_with_cache
 
 log = get_logger(__name__)
@@ -126,6 +127,7 @@ def _populate(
         ("document_type", qm.PayloadSchemaType.KEYWORD),
         ("valid_from", qm.PayloadSchemaType.DATETIME),
         ("valid_to", qm.PayloadSchemaType.DATETIME),
+        ("early_from", qm.PayloadSchemaType.DATETIME),
     ):
         client.create_payload_index(collection, field_name=field_name, field_schema=schema)
 
@@ -137,6 +139,7 @@ def _populate(
         .order_by(m.LegalChunk.id)
     ).all()
 
+    early = early_from_by_chunk(session, [(chunk, version) for chunk, version, _ in rows])
     encoded = reused = 0
     for start in range(0, len(rows), _ENCODE_BATCH):
         batch = rows[start : start + _ENCODE_BATCH]
@@ -160,6 +163,8 @@ def _populate(
             }
             if version.valid_to is not None:
                 payload["valid_to"] = _rfc3339(version.valid_to)
+            if chunk.id in early:
+                payload["early_from"] = _rfc3339(early[chunk.id])
             points.append(qm.PointStruct(id=point_id(chunk.id), vector=vector, payload=payload))
             session.add(
                 m.IndexVersionChunk(

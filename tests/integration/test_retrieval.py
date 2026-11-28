@@ -185,3 +185,33 @@ def test_failed_build_leaves_no_collection_behind(corpus: Session, qdrant: Qdran
     corpus.rollback()
     assert [c.name for c in qdrant.get_collections().collections if c.name.startswith("test_chunks")] == []
     assert corpus.scalar(sa.select(sa.func.count()).select_from(m.IndexVersion)) == 0
+
+
+def test_provisions_in_force_early_are_searchable_from_their_own_date(
+    db_session: Session, qdrant: QdrantClient, settings: Settings, tmp_path: Path
+) -> None:
+    from tests.integration.test_compare import SPLIT_LAW
+
+    ensure_default_sources(db_session)
+    IngestionService(db_session, RawStore(tmp_path / "raw"), today=TODAY).ingest(raw_input(SPLIT_LAW), actor="test")
+    db_session.commit()
+    clear_stats_cache()
+    _released(db_session, qdrant, settings)
+    retriever = _retriever(db_session, qdrant)
+    version = "ver:7-2026-qh16:2027-03-01"
+
+    def found(day: dt.date, mode: SearchMode) -> list[str]:
+        request = SearchRequest("Quy định này có hiệu lực sớm hơn", as_of=day, mode=mode, use_citations=False)
+        return [hit.version_id for hit in retriever.search(request).hits]
+
+    for mode in (SearchMode.LEXICAL, SearchMode.VECTOR):
+        assert version not in found(dt.date(2026, 12, 31), mode)  # before any of it applies
+        assert version in found(dt.date(2027, 1, 15), mode)  # only khoản 1 Điều 1 applies
+        assert version in found(dt.date(2027, 3, 1), mode)  # all of it applies
+
+    request = SearchRequest("Quy định này có hiệu lực sớm hơn", as_of=dt.date(2027, 1, 15), mode=SearchMode.LEXICAL)
+    [hit] = [h for h in retriever.search(request).hits if h.version_id == version]
+    assert hit.early_from == dt.date(2027, 1, 1) and hit.valid_from == dt.date(2027, 3, 1)
+    # The effectivity article holds no early provision, so it stays out until the law starts.
+    effectivity = SearchRequest("Điều khoản thi hành hiệu lực", as_of=dt.date(2027, 1, 15), mode=SearchMode.LEXICAL)
+    assert all("dieu-2" not in h.provision_id for h in retriever.search(effectivity).hits)

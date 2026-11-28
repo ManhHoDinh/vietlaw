@@ -27,7 +27,15 @@ def temporal_filter(
     must: list[qm.Condition] = []
     if as_of is not None:
         moment = _midnight(as_of)
-        must.append(qm.FieldCondition(key="valid_from", range=qm.DatetimeRange(lte=moment)))
+        # Started: the version has, or a provision in the chunk is in force early (retrieval/early.py).
+        must.append(
+            qm.Filter(
+                should=[
+                    qm.FieldCondition(key="valid_from", range=qm.DatetimeRange(lte=moment)),
+                    qm.FieldCondition(key="early_from", range=qm.DatetimeRange(lte=moment)),
+                ]
+            )
+        )
         must.append(
             qm.Filter(
                 should=[

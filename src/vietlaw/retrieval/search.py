@@ -20,6 +20,7 @@ from sqlalchemy.orm import Session
 from vietlaw.db import models as m
 from vietlaw.legal.citations import CitationStatus, ResolvedCitation, path_label, resolve_citations
 from vietlaw.logs import get_logger
+from vietlaw.retrieval.early import early_from_by_chunk
 from vietlaw.retrieval.embedding import Embedder
 from vietlaw.retrieval.index import released_index
 from vietlaw.retrieval.lexical import lexical_search
@@ -66,6 +67,8 @@ class SearchHit:
     valid_to: dt.date | None
     text: str
     score: float
+    # Set when the chunk holds provisions in force before valid_from; only those apply before that date.
+    early_from: dt.date | None = None
     sources: dict[str, dict[str, float]] = field(default_factory=dict[str, dict[str, float]])
 
 
@@ -218,6 +221,7 @@ class Retriever:
             .where(m.LegalChunk.id.in_(chunk_ids))
         ).all()
         by_id = {chunk.id: (chunk, version, work) for chunk, version, work in rows}
+        early = early_from_by_chunk(self.session, [(chunk, version) for chunk, version, _ in rows])
         hits: list[SearchHit] = []
         for rank, chunk_id in enumerate(chunk_ids, start=1):
             if chunk_id not in by_id:
@@ -247,6 +251,7 @@ class Retriever:
                     valid_from=version.valid_from,
                     valid_to=version.valid_to,
                     text=chunk.chunk_text,
+                    early_from=early.get(chunk_id),
                     score=fused.get(chunk_id, 0.0),
                     sources=sources,
                 )
