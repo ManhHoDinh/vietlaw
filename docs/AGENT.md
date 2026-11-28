@@ -23,7 +23,7 @@ question ──► PydanticAI agent (Claude, effort=medium) ──► typed read
 
   All of them are typed (Pydantic in and out), cannot write to the database, cannot reach the network except the gazette's own hosts, and record a trace step.
 - **Limits** (PRD §10.1):
-  - 8 tool calls per run.
+  - 8 tool calls per run. Once they are spent the model is offered no tools and has to answer; a hard limit 6 calls higher only absorbs a parallel batch already sent. One call per turn is requested (`VIETLAW_AGENT_PARALLEL_TOOL_CALLS=false`), but some providers ignore that.
   - 3 consecutive gazette lookups.
   - A request limit and a 400k-token ceiling per run.
   - 120 s timeout.

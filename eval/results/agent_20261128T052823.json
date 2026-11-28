@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "model": "openai:anthropic/claude-sonnet-5@default",
+    "effort": "medium",
+    "evaluated_at": "20261128T052823"
+  },
+  "results": [
+    {
+      "id": "dev-cmp-02",
+      "use_case": "comparison",
+      "run_id": "3c07af2d-97cd-4099-915c-6e245bdd8d7c",
+      "status": "answered",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:58-2014-qh13:2016-01-01#dieu-73",
+        "ver:58-2014-qh13:2016-01-01#dieu-54",
+        "ver:41-2024-qh15:2025-07-01#dieu-64",
+        "ver:41-2024-qh15:2025-07-01#dieu-64",
+        "ver:41-2024-qh15:2025-07-01#dieu-98"
+      ],
+      "conclusion": "Luật BHXH 2024 (hiệu lực từ 01/7/2025) giảm số năm đóng BHXH tối thiểu để hưởng lương hưu từ 20 năm (theo Luật BHXH 2014) xuống còn 15 năm, đồng thời gắn điều kiện tuổi nghỉ hưu với Bộ luật Lao động (lộ trình tăng dần) thay vì mốc cố định \"nam 60, nữ 55 tuổi\" như luật cũ; luật mới cũng mở rộng, chi tiết hóa các nhóm đối tượng và trường hợp nghỉ hưu sớm so với luật 2014.",
+      "duration_ms": 92932.4,
+      "usage": {
+        "requests": 6,
+        "tool_calls": 6,
+        "input_tokens": 103639,
+        "output_tokens": 9500
+      },
+      "error": null
+    },
+    {
+      "id": "dev-insuff-02",
+      "use_case": "insufficient_evidence",
+      "run_id": "ac9c3455-9583-42a2-a10e-17096bcafa67",
+      "status": "abstained",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Hiện tôi chưa tìm được trong kho dữ liệu đã được xác thực các quy định liên quan đến Luật Đất đai, Nghị định về đăng ký đất đai (ví dụ Nghị định 101/2024/NĐ-CP) hay quy định về hồ sơ, thủ tục đăng ký cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất lần đầu. Do đó tôi không có căn cứ pháp lý xác thực để liệt kê cụ thể các giấy tờ cần có trong hồ sơ đăng ký cấp Giấy chứng nhận quyền sử dụng đất ở lần đầu.",
+      "duration_ms": 26985.9,
+      "usage": {
+        "requests": 7,
+        "tool_calls": 8,
+        "input_tokens": 192696,
+        "output_tokens": 1745
+      },
+      "error": null
+    }
+  ]
+}

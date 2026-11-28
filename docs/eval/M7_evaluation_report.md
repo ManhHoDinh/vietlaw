@@ -85,4 +85,20 @@ What this says:
 - **Category coverage is two questions each**, so per-category rates are not meaningful. Safety categories passed on both splits: 4/4 prompt-injection questions and 3/4 insufficient-evidence questions (the fourth hit the tool limit, then abstained).
 - Latency per question was 5–173 s; the PRD's 15 s P95 target is not met through this proxy.
 
+### Fixes for the two failure modes, checked on dev
+
+Both main failure modes were then addressed, using the dev failures to guide the changes (prompt version `research-v4`):
+
+- **Quoting.** The verifier no longer compares punctuation at the edges of a quote (the model ends with "." where the law has ";"), treats a lone fragment followed by "..." as that fragment (it was compared with the dots), and collapses a word the source itself doubled by mistake (Điều 111 of the 2012 Labour Code reads "nơi có có điều kiện"). Every quoted word must still occur in the provision, in order. The instructions now say quotes are copied, never rewritten.
+- **Tool budget.** Asking the model for one call per turn (`parallel_tool_calls=false`) did not help through the proxy: one run made 10 calls in 14 s. Instead, once the 8-call budget is spent the model is offered no tools, so its only move is to answer; the hard limit sits 6 calls higher, only to absorb a batch already in flight.
+
+Re-running only the dev questions that had failed (one run each):
+
+| Re-run | Questions | Passed |
+| --- | --- | ---: |
+| After the quoting fixes | the 7 dev failures | 3 / 7 |
+| After the tool-budget fix | the 2 still hitting the limit | 2 / 2 |
+
+That brings dev to 22/24 with the 17 earlier passes, but this is not a fresh measurement: the fixes were made against these failures, the 17 passes were not re-run, and single runs are noisy (the same question has passed and failed on different runs). The remaining dev failures are a quote the model kept rewriting and an invented `diff:...` id used as a provision id. A fair number needs a new held-out set.
+
 Not measured: answer correctness beyond the automatic checks (status, verified citations, expected provisions, no not-yet-effective law cited as applicable). Nobody has read the 48 answers for legal accuracy.

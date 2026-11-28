@@ -122,7 +122,7 @@ def test_verified_answer_is_returned_and_traced(db_session: Session, retriever: 
     assert outcome.status == "answered"
     assert outcome.answer.legal_basis[0].provision_id == NEW_CLAUSE
     run = db_session.get(m.AgentRun, outcome.run_id)
-    assert run is not None and run.status == "answered" and run.prompt_version == "research-v3"
+    assert run is not None and run.status == "answered" and run.prompt_version == "research-v4"
     assert run.verification == []
     steps = db_session.scalars(sa.select(m.AgentStep).where(m.AgentStep.run_id == run.id)).all()
     assert [(s.seq, s.tool) for s in steps] == [(1, "hybrid_search")]
@@ -183,16 +183,34 @@ def test_explicit_abstention_passes(db_session: Session, retriever: Retriever, s
     assert outcome.status == "abstained"
 
 
-def test_tool_call_limit_stops_the_loop(db_session: Session, retriever: Retriever, settings: Settings) -> None:
+def test_spent_tool_budget_leaves_the_model_only_the_answer(
+    db_session: Session, retriever: Retriever, settings: Settings
+) -> None:
     limited = settings.model_copy(update={"agent_max_tool_calls": 3})
-    model = scripted(_search_call())  # would search forever
-    outcome = _run(db_session, retriever, limited, model)
+    offered: list[int] = []
+
+    def keep_searching(_messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
+        offered.append(len(info.function_tools))
+        if info.function_tools:
+            return _search_call()
+        return _final(info, _answer())  # no tools left: the model has to answer
+
+    outcome = _run(db_session, retriever, limited, FunctionModel(keep_searching, model_name="scripted"))
+    assert outcome.status == "answered"
+    assert offered == [13, 13, 13, 0]
+    steps = db_session.scalars(sa.select(m.AgentStep).where(m.AgentStep.run_id == outcome.run_id)).all()
+    assert len(steps) == 3
+
+
+def test_parallel_batch_past_the_budget_is_still_capped(
+    db_session: Session, retriever: Retriever, settings: Settings
+) -> None:
+    """A batch sent while one call was left can overshoot by the slack; beyond that the run is stopped."""
+    limited = settings.model_copy(update={"agent_max_tool_calls": 3})
+    batch = ModelResponse(parts=[ToolCallPart("hybrid_search", {"query": f"nghỉ {i}"}) for i in range(12)])
+    outcome = _run(db_session, retriever, limited, scripted(batch))
     assert outcome.status == "limit_exceeded"
     assert outcome.answer.status.value == "abstained"
-    run = db_session.get(m.AgentRun, outcome.run_id)
-    assert run is not None
-    steps = db_session.scalars(sa.select(m.AgentStep).where(m.AgentStep.run_id == run.id)).all()
-    assert len(steps) <= 3
 
 
 def test_consecutive_web_calls_are_capped(db_session: Session, retriever: Retriever, settings: Settings) -> None:

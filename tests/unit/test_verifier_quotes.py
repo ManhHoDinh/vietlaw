@@ -39,3 +39,20 @@ def test_elided_quote_is_rejected_when_a_fragment_is_invented_reordered_or_tiny(
 
     tiny = quote_problem("làm việc đủ 12 tháng thì được nghỉ ... 14 ngày", TEXT)
     assert tiny is not None and "too short" in tiny
+
+
+def test_edge_punctuation_and_trailing_ellipsis_are_not_compared() -> None:
+    # The provision continues with a comma; the quote ends the sentence with its own full stop.
+    assert quote_problem("người lao động làm việc đủ 12 tháng thì được nghỉ hằng năm.", TEXT) is None
+    assert quote_problem("được nghỉ hằng năm, hưởng nguyên lương như sau...", TEXT) is None
+    assert quote_problem("...", TEXT) == "the quote has no words"
+    # Words still count: changing one is rejected even with the punctuation forgiven.
+    assert quote_problem("người lao động làm việc đủ 12 tháng thì được nghỉ hàng năm.", TEXT) is not None
+
+
+def test_a_word_doubled_by_mistake_in_the_source_may_be_dropped() -> None:
+    from vietlaw.agent.verifier import _squash  # pyright: ignore[reportPrivateUsage]
+
+    source = _squash("làm việc ở những nơi có có điều kiện sinh sống khắc nghiệt")
+    assert quote_problem(_squash("làm việc ở những nơi có điều kiện sinh sống khắc nghiệt"), source) is None
+    assert quote_problem(_squash("làm việc ở những nơi không có điều kiện sinh sống"), source) is not None

@@ -17,6 +17,7 @@ from typing import Any, Literal, ParamSpec, TypeVar, cast
 import sqlalchemy as sa
 from pydantic import BaseModel
 from pydantic_ai import ModelRetry, RunContext, Tool
+from pydantic_ai.tools import ToolDefinition
 
 from vietlaw.agent.deps import AgentDeps, OfficialDocumentRef
 from vietlaw.agent.ledger import EvidenceRecord
@@ -782,18 +783,27 @@ def get_document_history(ctx: RunContext[AgentDeps], work: str) -> HistoryResult
     )
 
 
+async def within_budget(ctx: RunContext[AgentDeps], definition: ToolDefinition) -> ToolDefinition | None:
+    """Offer a tool only while the run's tool budget lasts; once it is spent the model can only answer.
+
+    Asking the model to stop is not enough: it sends several calls at once, and some providers ignore a
+    request for one call per turn, so the hard usage limit would end the run with no answer at all.
+    """
+    return definition if ctx.usage.tool_calls < ctx.deps.max_tool_calls else None
+
+
 ALL_TOOLS: list[Tool[AgentDeps]] = [
-    Tool(hybrid_search),
-    Tool(search_lexical),
-    Tool(search_vector),
-    Tool(search_official_sources),
-    Tool(get_document),
-    Tool(get_provision),
-    Tool(get_legal_version),
-    Tool(resolve_citation),
-    Tool(check_legal_status),
-    Tool(find_amendments),
-    Tool(find_counterpart),
-    Tool(compare_provisions),
-    Tool(get_document_history),
+    Tool(hybrid_search, prepare=within_budget),
+    Tool(search_lexical, prepare=within_budget),
+    Tool(search_vector, prepare=within_budget),
+    Tool(search_official_sources, prepare=within_budget),
+    Tool(get_document, prepare=within_budget),
+    Tool(get_provision, prepare=within_budget),
+    Tool(get_legal_version, prepare=within_budget),
+    Tool(resolve_citation, prepare=within_budget),
+    Tool(check_legal_status, prepare=within_budget),
+    Tool(find_amendments, prepare=within_budget),
+    Tool(find_counterpart, prepare=within_budget),
+    Tool(compare_provisions, prepare=within_budget),
+    Tool(get_document_history, prepare=within_budget),
 ]

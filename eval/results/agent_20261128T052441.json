@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "model": "openai:anthropic/claude-sonnet-5@default",
+    "effort": "medium",
+    "evaluated_at": "20261128T052441"
+  },
+  "results": [
+    {
+      "id": "dev-multi-01",
+      "use_case": "multi_provision",
+      "run_id": "2245abaa-ca33-4916-a86d-dc3cbb0d7679",
+      "status": "abstained_unverified",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "verified": false,
+        "cited_expected": false,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Chưa thể trả lời có căn cứ: câu trả lời dự thảo không vượt qua kiểm tra trích dẫn.",
+      "duration_ms": 169512.7,
+      "usage": {},
+      "error": "Exceeded maximum output retries (2) | cause: The answer failed citation verification. Fix these problems (retrieve and quote the exact provision text, or remove unsupported points), or abstain:\n- [quote_not_found] evidence_text is not a verbatim quote of ver:145-2020-nd-cp:2021-02-01#dieu-57/khoan-1: it matches up to '…người lao động ', then continues 'làm thêm giờ vào ban đêm theo khoản 3 đi' where the provision reads 'hưởng lương theo thời gian, tiền lương l'\n- [key_point_without_basis] key point rests only on unverified basis: 'Nghị định 145/2020/NĐ-CP (Điều 57, khoản 1) cụ thể hóa công thức tính tiền lương'\n- [key_point_without_basis] key point rests only on unverified basis: 'Khi tính khoản 20% theo tiền lương giờ ban ngày tương ứng, nếu người lao động đã'"
+    },
+    {
+      "id": "dev-multi-02",
+      "use_case": "multi_provision",
+      "run_id": "230ac65f-e00c-4451-b05b-0f4dfe9cbdf7",
+      "status": "answered",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:45-2019-qh14:2021-01-01#dieu-46",
+        "ver:45-2019-qh14:2021-01-01#dieu-46",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-8/khoan-1",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-8",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-8",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-8",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-8",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-8",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-8"
+      ],
+      "conclusion": "Người lao động làm việc thường xuyên từ đủ 12 tháng trở lên, khi chấm dứt HĐLĐ theo các trường hợp quy định tại các khoản 1, 2, 3, 4, 6, 7, 9, 10 Điều 34 BLLĐ 2019, được NSDLĐ trả trợ cấp thôi việc: mỗi năm làm việc được 1/2 tháng tiền lương (trừ người đủ điều kiện hưởng lương hưu hoặc tự ý bỏ việc không lý do chính đáng từ 5 ngày liên tục trở lên). Thời gian làm việc để tính trợ cấp = tổng thời gian làm việc thực tế cho NSDLĐ − thời gian đã tham gia bảo hiểm thất nghiệp − thời gian đã được chi trả trợ cấp thôi việc/mất việc làm trước đó; kết quả được quy tròn theo năm: đủ 12 tháng = 1 năm, lẻ ≤6 tháng = 1/2 năm, lẻ >6 tháng = 1 năm. Tiền lương tính trợ cấp là lương bình quân 6 tháng liền kề theo HĐLĐ trước khi nghỉ việc.",
+      "duration_ms": 79508.1,
+      "usage": {
+        "requests": 4,
+        "tool_calls": 4,
+        "input_tokens": 66694,
+        "output_tokens": 9918
+      },
+      "error": null
+    },
+    {
+      "id": "dev-hist-01",
+      "use_case": "historical",
+      "run_id": "e4e141be-e8a1-4449-b7d8-a06f3b3f7039",
+      "status": "answered",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:10-2012-qh13:2013-05-01#dieu-111",
+        "ver:10-2012-qh13:2013-05-01#dieu-112"
+      ],
+      "conclusion": "Theo Bộ luật Lao động 2012 (áp dụng ngày 01/6/2019), người lao động có đủ 12 tháng làm việc cho một người sử dụng lao động được nghỉ hằng năm, hưởng nguyên lương: 12 ngày làm việc nếu làm công việc trong điều kiện bình thường; 14 ngày làm việc nếu làm công việc nặng nhọc, độc hại, nguy hiểm hoặc ở nơi có điều kiện sinh sống khắc nghiệt, hoặc là lao động chưa thành niên, lao động khuyết tật; 16 ngày làm việc nếu làm công việc đặc biệt nặng nhọc, độc hại, nguy hiểm hoặc ở nơi có điều kiện sinh sống đặc biệt khắc nghiệt. Ngoài ra, cứ 5 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm nói trên được tăng thêm tương ứng 1 ngày.",
+      "duration_ms": 45908.9,
+      "usage": {
+        "requests": 4,
+        "tool_calls": 1,
+        "input_tokens": 40669,
+        "output_tokens": 5465
+      },
+      "error": null
+    },
+    {
+      "id": "dev-cmp-01",
+      "use_case": "comparison",
+      "run_id": "66951450-f4b8-49a3-9555-af2029f8faaf",
+      "status": "abstained_unverified",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "verified": false,
+        "cited_expected": false,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Chưa thể trả lời có căn cứ: câu trả lời dự thảo không vượt qua kiểm tra trích dẫn.",
+      "duration_ms": 130293.1,
+      "usage": {},
+      "error": "Exceeded maximum output retries (2) | cause: The answer failed citation verification. Fix these problems (retrieve and quote the exact provision text, or remove unsupported points), or abstain:\n- [unknown_provision] no provision 'diff:ver:10-2012-qh13:2013-05-01#dieu-111|ver:45-2019-qh14:2021-01-01#dieu-113': provision_id must be an id like 'ver:...#dieu-N' returned by a search or lookup tool, not a document, work or comparison id\n- [key_point_without_basis] key point rests only on unverified basis: \"BLLĐ 2019 bỏ tiêu chí 'người làm việc ở nơi có điều kiện sinh sống khắc nghiệt/đ\""
+    },
+    {
+      "id": "dev-cmp-02",
+      "use_case": "comparison",
+      "run_id": "c58ded6c-132d-44bc-bd72-d9dbfdfb3b7f",
+      "status": "limit_exceeded",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "verified": true,
+        "cited_expected": false,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Chưa thể trả lời có căn cứ: vượt quá giới hạn số bước tra cứu trước khi có đủ căn cứ.",
+      "duration_ms": 11699.3,
+      "usage": {},
+      "error": "The next tool call(s) would exceed the tool_calls_limit of 8 (tool_calls=9). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits"
+    },
+    {
+      "id": "dev-ambig-01",
+      "use_case": "ambiguous",
+      "run_id": "e8b05471-047f-493f-b59a-ea430add313a",
+      "status": "answered",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [
+        "ver:45-2019-qh14:2021-01-01#dieu-111",
+        "ver:41-2024-qh15:2025-07-01#dieu-111"
+      ],
+      "conclusion": "Câu hỏi không nêu rõ thuộc văn bản nào, nhưng theo Bộ luật Lao động (45/2019/QH14) đang có hiệu lực, Điều 111 quy định về \"Nghỉ hằng tuần\" của người lao động.",
+      "duration_ms": 28884.7,
+      "usage": {
+        "requests": 3,
+        "tool_calls": 1,
+        "input_tokens": 28193,
+        "output_tokens": 3417
+      },
+      "error": null
+    },
+    {
+      "id": "dev-insuff-02",
+      "use_case": "insufficient_evidence",
+      "run_id": "0acf4e9f-aa78-4ceb-a4f6-a4a103de6e8a",
+      "status": "limit_exceeded",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "verified": true,
+        "cited_expected": true,
+        "no_forbidden_applicable": true,
+        "conclusion_contains": true
+      },
+      "cited": [],
+      "conclusion": "Chưa thể trả lời có căn cứ: vượt quá giới hạn số bước tra cứu trước khi có đủ căn cứ.",
+      "duration_ms": 14338.4,
+      "usage": {},
+      "error": "The next tool call(s) would exceed the tool_calls_limit of 8 (tool_calls=10). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits"
+    }
+  ]
+}

@@ -44,6 +44,8 @@ class AgentDeps:
     today: dt.date
     official_search: OfficialSearch | None = None
     max_consecutive_web_calls: int = 3
+    # Tool calls the model may make; after that it is offered no tools and must answer.
+    max_tool_calls: int = 8
     ledger: EvidenceLedger = field(default_factory=EvidenceLedger)
     steps: list[TraceStep] = field(default_factory=list[TraceStep])
     consecutive_web_calls: int = 0

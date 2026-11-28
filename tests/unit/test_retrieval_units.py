@@ -110,7 +110,10 @@ def test_anthropic_settings_add_fallbacks_only_where_supported() -> None:
     haiku = dict(model_settings_for(settings, "anthropic:claude-haiku-5-5"))
     assert "extra_body" not in haiku  # no server-side fallback for Haiku
     other = dict(model_settings_for(settings, "openai:some-model"))
-    assert set(other) == {"max_tokens"}
+    assert set(other) == {"max_tokens", "parallel_tool_calls"}
+    assert sonnet["parallel_tool_calls"] is False and other["parallel_tool_calls"] is False
+    parallel = settings.model_copy(update={"agent_parallel_tool_calls": True})
+    assert dict(model_settings_for(parallel, "openai:some-model"))["parallel_tool_calls"] is True
 
 
 def test_explicit_anthropic_key_builds_a_provider_model(monkeypatch: pytest.MonkeyPatch) -> None:

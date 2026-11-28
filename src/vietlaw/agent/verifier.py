@@ -47,10 +47,18 @@ class VerificationIssue:
         return {"code": self.code.value, "message": self.message, "basis_index": self.basis_index}
 
 
+_REPEATED_WORD = re.compile(r"\b(\w+)(?: \1\b)+")
+_EDGE_PUNCTUATION = " .,;:"
+
+
 def _squash(text: str) -> str:
-    """Compare quotes ignoring whitespace, case, and quote/dash styling."""
+    """Compare quotes ignoring whitespace, case, quote/dash styling, and a word repeated by mistake.
+
+    Stored texts carry the source's own typos ("nơi có có điều kiện"); a quote that drops the doubled word
+    still quotes the provision, so both sides collapse an immediately repeated word.
+    """
     text = text.replace("“", '"').replace("”", '"').replace("–", "-").replace("…", "...")
-    return " ".join(text.lower().split())
+    return _REPEATED_WORD.sub(r"\1", " ".join(text.lower().split()))
 
 
 def _divergence(quote: str, text: str) -> str:
@@ -78,10 +86,14 @@ def quote_problem(quote: str, text: str) -> str | None:
     A quote may leave passages out with '...': every remaining fragment must then occur verbatim, in the
     order quoted. Nothing is matched loosely, so each quoted word is still the provision's own.
     """
-    fragments = [part.strip(" []()") for part in quote.split("...")]
+    # A quote may stop where the provision has a comma or semicolon and end with its own full stop: the
+    # punctuation at the edges of each fragment is not compared, every word still is.
+    fragments = [part.strip(" []()").strip(_EDGE_PUNCTUATION) for part in quote.split("...")]
     fragments = [part for part in fragments if part]
-    if len(fragments) <= 1:
-        return None if quote in text else _divergence(quote, text)
+    if not fragments:
+        return "the quote has no words"
+    if len(fragments) == 1:
+        return None if fragments[0] in text else _divergence(fragments[0], text)
     position = 0
     for fragment in fragments:
         if len(fragment) < _MIN_FRAGMENT_CHARS:

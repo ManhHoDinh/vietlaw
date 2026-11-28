@@ -38,7 +38,8 @@ from vietlaw.retrieval.search import NoIndexError, Retriever
 
 log = get_logger(__name__)
 
-PROMPT_VERSION = "research-v3"
+PROMPT_VERSION = "research-v4"
+_PARALLEL_SLACK = 6
 # Models that accept server-side refusal fallbacks with "default" routing.
 _FALLBACK_MODELS = ("claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5")
 
@@ -48,6 +49,9 @@ You are VietLaw, a research assistant for Vietnamese law. Answer in Vietnamese.
 Evidence:
 - Base every statement on provisions you retrieved with the tools in this conversation. In legal_basis, use \
 provision_id values exactly as the tools returned them and quote the supporting text verbatim in evidence_text.
+- evidence_text is copied, never rewritten: one continuous passage from the tool output, word for word, without \
+adding clause numbers or fixing the source's wording. To skip words, write "..." and continue with another exact \
+passage of the same provision.
 - Each key point lists the legal_basis indexes it rests on. Mark a key point is_interpretation when it applies \
 or interprets the law rather than restating it.
 - If the retrieved provisions do not answer the question, use status "abstained" (or "partial" when only part is \
@@ -91,7 +95,12 @@ class ResearchOutcome:
 
 def model_settings_for(settings: Settings, model_name: str) -> ModelSettings:
     """Request settings. Anthropic-specific keys are only added for Anthropic models."""
-    base: dict[str, Any] = {"max_tokens": settings.agent_max_output_tokens}
+    # One tool call per model turn by default: with parallel calls the model spent the whole tool budget in a
+    # single batch and the run was cut off before an answer (2 of 24 live dev questions).
+    base: dict[str, Any] = {
+        "max_tokens": settings.agent_max_output_tokens,
+        "parallel_tool_calls": settings.agent_parallel_tool_calls,
+    }
     provider, _, name = model_name.partition(":")
     if provider == "anthropic":
         base["anthropic_effort"] = settings.agent_effort
@@ -205,10 +214,13 @@ def run_research(
     deps = AgentDeps(
         session=session, retriever=retriever, today=today, official_search=official_search,
         max_consecutive_web_calls=settings.agent_max_consecutive_web_calls,
+        max_tool_calls=settings.agent_max_tool_calls,
     )  # fmt: skip
     agent = build_agent(settings)
     limits = UsageLimits(
-        tool_calls_limit=settings.agent_max_tool_calls,
+        # Tools disappear once the budget is spent (tools.within_budget); the hard limit only has to absorb the
+        # parallel batch that was already in flight when the budget ran out.
+        tool_calls_limit=settings.agent_max_tool_calls + _PARALLEL_SLACK,
         request_limit=settings.agent_max_tool_calls + settings.agent_output_repairs + 3,
         total_tokens_limit=settings.agent_max_total_tokens,
     )

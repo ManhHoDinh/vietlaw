@@ -77,6 +77,7 @@ class Settings(BaseSettings):
         default=None, validation_alias=AliasChoices("VIETLAW_LLM_API_KEY", "MODEL_PROXY_API_KEY")
     )
     agent_max_tool_calls: int = Field(default=8, ge=1, le=32)
+    agent_parallel_tool_calls: bool = False
     agent_max_consecutive_web_calls: int = Field(default=3, ge=0, le=10)
     agent_timeout_seconds: float = Field(default=120.0, gt=0)
     # Effort controls thinking depth and token spend; medium is a good start for multi-step tool use.
