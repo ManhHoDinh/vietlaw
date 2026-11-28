@@ -314,3 +314,36 @@ def test_compare_endpoints(client: TestClient) -> None:
     assert client.get("/compare/counterpart", params={"provision_id": "ver:none#dieu-1"}).status_code == 404
     bad_direction = {"provision_id": f"{NEW_VERSION}#dieu-1", "direction": "sideways"}
     assert client.get("/compare/counterpart", params=bad_direction).status_code == 422
+
+
+SPLIT_LAW = """\
+QUỐC HỘI
+Luật số: 7/2026/QH16
+LUẬT
+THỬ NGHIỆM HIỆU LỰC
+Căn cứ Hiến pháp;
+Điều 1. Nội dung
+1. Quy định có hiệu lực sớm.
+2. Quy định còn lại.
+Điều 2. Hiệu lực thi hành
+1. Luật này có hiệu lực thi hành từ ngày 01 tháng 3 năm 2027, trừ quy định tại khoản 2 Điều này.
+2. Khoản 1 Điều 1 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2027.
+Luật này đã được Quốc hội thông qua ngày 24 tháng 8 năm 2026.
+"""
+
+
+def test_provisions_with_their_own_effective_date_are_disclosed(db_session: Session, tmp_path: Path) -> None:
+    ensure_default_sources(db_session)
+    IngestionService(db_session, RawStore(tmp_path / "raw"), today=TODAY).ingest(raw_input(SPLIT_LAW), actor="test")
+    db_session.commit()
+    work = _work(db_session, "7/2026/QH16")
+
+    between = resolve_version(db_session, work, dt.date(2027, 1, 15))
+    assert between.status is ResolutionStatus.NOT_YET_EFFECTIVE  # the version as a whole still starts in March
+    assert "different date" in between.explanation
+    [note] = between.uncertainties
+    assert "2027-01-01" in note and "may already apply on 2027-01-15" in note and "Khoản 1 Điều 1" in note
+
+    for day in (dt.date(2026, 12, 31), dt.date(2027, 3, 1)):  # before both dates, and once all of it applies
+        outside = resolve_version(db_session, work, day)
+        assert outside.uncertainties == [] and "different date" not in outside.explanation

@@ -12,7 +12,7 @@ Which version of a law applied on a date, why, and how a provision changed betwe
 | `version`, `candidates` | The version that applied (if any) and every stored version of the work |
 | `evidence` | The effective-date clause of the version, and the clause of the document that replaced or repealed it, each with document id and provision path |
 | `related` | Laws this one replaced (`predecessor`) or was replaced by (`successor`), with the version of each that applied on `as_of` |
-| `uncertainties` | Unreviewed or low-confidence versions, overlapping versions, unreviewed relationships, missing evidence, and partial amendments stored as relationships but not yet merged into the text |
+| `uncertainties` | Unreviewed or low-confidence versions, overlapping versions, unreviewed relationships, missing evidence, partial amendments stored as relationships but not yet merged into the text, and provisions with their own effective date when the asked date falls between that date and the version's start (quoted from the law's effectivity clause) |
 
 `related` is what answers a historical question asked about the wrong law. The 2019 Labour Code on 2020-06-01:
 

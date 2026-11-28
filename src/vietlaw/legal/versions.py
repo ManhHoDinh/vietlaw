@@ -151,6 +151,42 @@ def _related_works(session: Session, work: m.LegalWork, as_of: dt.date) -> list[
     return related
 
 
+def _split_effective_notes(session: Session, version: m.LegalVersion, as_of: dt.date) -> list[str]:
+    """Provisions whose effective date differs from the version's, when the asked date falls in between.
+
+    Ingestion records these clauses ("khoản 1 Điều 1 ... có hiệu lực từ ngày 01/01/2027") on the document but
+    the version has a single start date, so on such a day the version's status is wrong for those provisions.
+    They are disclosed rather than guessed: which provisions are meant is in the quoted clause.
+    """
+    documents = session.scalars(
+        sa.select(m.LegalDocument)
+        .join(m.LegalVersionDocument, m.LegalVersionDocument.legal_document_id == m.LegalDocument.id)
+        .where(m.LegalVersionDocument.legal_version_id == version.id)
+        .order_by(m.LegalDocument.id)
+    ).all()
+    notes: list[str] = []
+    for document in documents:
+        for raw in cast(list[Any], document.extra.get("partial_effective_dates") or []):
+            entry = cast(dict[str, Any], raw)
+            try:
+                day = dt.date.fromisoformat(str(entry.get("date")))
+            except ValueError:
+                continue
+            clause = " ".join(str(entry.get("snippet") or "").split())[:_SNIPPET_CHARS]
+            where = f"{document.id} {entry.get('location') or ''}".strip()
+            if day < version.valid_from and day <= as_of < version.valid_from:
+                notes.append(
+                    f"Some provisions take effect earlier, on {day}, and may already apply on {as_of} although "
+                    f'{version.id} as a whole starts on {version.valid_from} ({where}): "{clause}"'
+                )
+            elif day > version.valid_from and version.valid_from <= as_of < day:
+                notes.append(
+                    f"Some provisions of {version.id} take effect only on {day} and may not apply yet on {as_of} "
+                    f'({where}): "{clause}"'
+                )
+    return notes
+
+
 def _version_evidence(session: Session, version: m.LegalVersion) -> list[Evidence]:
     document_id = session.scalar(
         sa.select(m.LegalVersionDocument.legal_document_id)
@@ -218,6 +254,11 @@ def resolve_version(session: Session, work: m.LegalWork, as_of: dt.date) -> Vers
     resolution.related = _related_works(session, work, as_of)
 
     notes = resolution.uncertainties
+    if subject is not None:
+        split = _split_effective_notes(session, subject, as_of)
+        if split:
+            notes.extend(split)
+            resolution.explanation += " Some provisions take effect on a different date (see uncertainties)."
     if len(applying) > 1:
         notes.append(f"{len(applying)} versions overlap on this date: {', '.join(v.id for v in applying)}.")
     if subject is not None:
