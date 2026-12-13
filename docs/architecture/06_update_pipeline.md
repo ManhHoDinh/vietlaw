@@ -1,6 +1,8 @@
 # Temporal Update Pipeline (v2)
 
-The current pipeline is described in [../UPDATE.md](../UPDATE.md). It already does most of the target flow. This page maps the v2 flow onto it and marks the deltas.
+The current pipeline is described in [../UPDATE_PIPELINE.md](../UPDATE_PIPELINE.md). This page maps the v2 flow onto it and marks the deltas.
+
+> **M6 (2026-11-29)** implemented the Ground and Validate steps inside the update flow, change classes at every level, the incremental indexer with chunk and metadata hashes, staging with a plan fingerprint, and the reliability machinery (idempotency keys, retries, checkpoints, dead letter, trace). Still open from the table below: lineage-based provision change kinds, impact via CITED_BY / terms / IMPLEMENTS, the vbpl.vn adapter, and the RDF export after publish.
 
 ```
 Monitor → Discover → Fetch → Parse → Ground → Validate → Detect Changes → Impact Analysis

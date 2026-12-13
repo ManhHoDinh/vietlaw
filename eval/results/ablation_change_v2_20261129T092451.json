@@ -1,0 +1,1295 @@
+{
+  "meta": {
+    "queries": "eval\\retrieval_v2\\change_v2.jsonl",
+    "query_count": 8,
+    "index_version_id": "idx-20261128061909650",
+    "embedding_model_version": "google/embeddinggemma-2@2d3bc11b1547",
+    "chunking_version": "chunk-v1",
+    "reference_date": "2026-11-29",
+    "configs": [
+      "R2",
+      "R3-off",
+      "R3",
+      "R4",
+      "R3-hard"
+    ],
+    "evaluated_at": "2026-11-29T09:24:51+00:00"
+  },
+  "summaries": [
+    {
+      "name": "R2 +entities/citations",
+      "overall": {
+        "recall@5": 0.844,
+        "recall@10": 0.875,
+        "mrr@10": 0.792,
+        "ndcg@10": 0.8,
+        "hit@1": 0.75,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "counts": {
+        "recall@5": 8,
+        "recall@10": 8,
+        "mrr@10": 8,
+        "ndcg@10": 8,
+        "hit@1": 8,
+        "temporal_acc": 8,
+        "entity_acc": 8
+      },
+      "by_category": {
+        "temporal_change": {
+          "n": 8,
+          "entity_acc": 1.0,
+          "hit@1": 0.75,
+          "mrr@10": 0.792,
+          "ndcg@10": 0.8,
+          "recall@10": 0.875,
+          "recall@5": 0.844,
+          "temporal_acc": 1.0
+        }
+      },
+      "latency_ms": {
+        "mean": 554.0,
+        "p50": 571.7,
+        "p95": 601.8
+      },
+      "degraded": [],
+      "config": {
+        "name": "R2 +entities/citations",
+        "dense": true,
+        "lexical": true,
+        "bigram_weight": 0.5,
+        "fusion": "rrf",
+        "rrf_k": 60,
+        "lexical_weight": 1.0,
+        "vector_weight": 1.0,
+        "ontology_weight": 1.0,
+        "temporal_filter": true,
+        "query_dates": true,
+        "entities": true,
+        "citations": true,
+        "ontology": "off",
+        "concept_expansion": false,
+        "definitions": false,
+        "graph": false,
+        "graph_config": {
+          "seeds": 5,
+          "per_seed": 2,
+          "budget": 5,
+          "decay": 0.5,
+          "statuses": [
+            "validated",
+            "structural"
+          ],
+          "kinds": [
+            "cites",
+            "cited_by",
+            "defines",
+            "lineage"
+          ]
+        },
+        "rerank": false,
+        "rerank_model": "BAAI/bge-reranker-v2-m3",
+        "rerank_depth": 20,
+        "rerank_alpha": 1.0,
+        "candidates": 100,
+        "passages_per_item": 2,
+        "passage_scoring": "coverage"
+      }
+    },
+    {
+      "name": "R3 ontology lists off",
+      "overall": {
+        "recall@5": 0.844,
+        "recall@10": 0.875,
+        "mrr@10": 0.792,
+        "ndcg@10": 0.8,
+        "hit@1": 0.75,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "counts": {
+        "recall@5": 8,
+        "recall@10": 8,
+        "mrr@10": 8,
+        "ndcg@10": 8,
+        "hit@1": 8,
+        "temporal_acc": 8,
+        "entity_acc": 8
+      },
+      "by_category": {
+        "temporal_change": {
+          "n": 8,
+          "entity_acc": 1.0,
+          "hit@1": 0.75,
+          "mrr@10": 0.792,
+          "ndcg@10": 0.8,
+          "recall@10": 0.875,
+          "recall@5": 0.844,
+          "temporal_acc": 1.0
+        }
+      },
+      "latency_ms": {
+        "mean": 576.2,
+        "p50": 559.9,
+        "p95": 753.3
+      },
+      "degraded": [],
+      "config": {
+        "name": "R3 ontology lists off",
+        "dense": true,
+        "lexical": true,
+        "bigram_weight": 0.5,
+        "fusion": "rrf",
+        "rrf_k": 60,
+        "lexical_weight": 1.0,
+        "vector_weight": 1.0,
+        "ontology_weight": 1.0,
+        "temporal_filter": true,
+        "query_dates": true,
+        "entities": true,
+        "citations": true,
+        "ontology": "off",
+        "concept_expansion": true,
+        "definitions": true,
+        "graph": false,
+        "graph_config": {
+          "seeds": 5,
+          "per_seed": 2,
+          "budget": 5,
+          "decay": 0.5,
+          "statuses": [
+            "validated",
+            "structural"
+          ],
+          "kinds": [
+            "cites",
+            "cited_by",
+            "defines",
+            "lineage"
+          ]
+        },
+        "rerank": false,
+        "rerank_model": "BAAI/bge-reranker-v2-m3",
+        "rerank_depth": 20,
+        "rerank_alpha": 1.0,
+        "candidates": 100,
+        "passages_per_item": 2,
+        "passage_scoring": "coverage"
+      }
+    },
+    {
+      "name": "R3 +ontology filter/expansion",
+      "overall": {
+        "recall@5": 0.875,
+        "recall@10": 0.875,
+        "mrr@10": 0.719,
+        "ndcg@10": 0.76,
+        "hit@1": 0.625,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "counts": {
+        "recall@5": 8,
+        "recall@10": 8,
+        "mrr@10": 8,
+        "ndcg@10": 8,
+        "hit@1": 8,
+        "temporal_acc": 8,
+        "entity_acc": 8
+      },
+      "by_category": {
+        "temporal_change": {
+          "n": 8,
+          "entity_acc": 1.0,
+          "hit@1": 0.625,
+          "mrr@10": 0.719,
+          "ndcg@10": 0.76,
+          "recall@10": 0.875,
+          "recall@5": 0.875,
+          "temporal_acc": 1.0
+        }
+      },
+      "latency_ms": {
+        "mean": 729.4,
+        "p50": 733.0,
+        "p95": 930.3
+      },
+      "degraded": [],
+      "config": {
+        "name": "R3 +ontology filter/expansion",
+        "dense": true,
+        "lexical": true,
+        "bigram_weight": 0.5,
+        "fusion": "rrf",
+        "rrf_k": 60,
+        "lexical_weight": 1.0,
+        "vector_weight": 1.0,
+        "ontology_weight": 1.0,
+        "temporal_filter": true,
+        "query_dates": true,
+        "entities": true,
+        "citations": true,
+        "ontology": "soft",
+        "concept_expansion": true,
+        "definitions": true,
+        "graph": false,
+        "graph_config": {
+          "seeds": 5,
+          "per_seed": 2,
+          "budget": 5,
+          "decay": 0.5,
+          "statuses": [
+            "validated",
+            "structural"
+          ],
+          "kinds": [
+            "cites",
+            "cited_by",
+            "defines",
+            "lineage"
+          ]
+        },
+        "rerank": false,
+        "rerank_model": "BAAI/bge-reranker-v2-m3",
+        "rerank_depth": 20,
+        "rerank_alpha": 1.0,
+        "candidates": 100,
+        "passages_per_item": 2,
+        "passage_scoring": "coverage"
+      }
+    },
+    {
+      "name": "R4 +graph expansion",
+      "overall": {
+        "recall@5": 0.875,
+        "recall@10": 0.875,
+        "mrr@10": 0.719,
+        "ndcg@10": 0.76,
+        "hit@1": 0.625,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "counts": {
+        "recall@5": 8,
+        "recall@10": 8,
+        "mrr@10": 8,
+        "ndcg@10": 8,
+        "hit@1": 8,
+        "temporal_acc": 8,
+        "entity_acc": 8
+      },
+      "by_category": {
+        "temporal_change": {
+          "n": 8,
+          "entity_acc": 1.0,
+          "hit@1": 0.625,
+          "mrr@10": 0.719,
+          "ndcg@10": 0.76,
+          "recall@10": 0.875,
+          "recall@5": 0.875,
+          "temporal_acc": 1.0
+        }
+      },
+      "latency_ms": {
+        "mean": 962.8,
+        "p50": 815.1,
+        "p95": 1769.8
+      },
+      "degraded": [],
+      "config": {
+        "name": "R4 +graph expansion",
+        "dense": true,
+        "lexical": true,
+        "bigram_weight": 0.5,
+        "fusion": "rrf",
+        "rrf_k": 60,
+        "lexical_weight": 1.0,
+        "vector_weight": 1.0,
+        "ontology_weight": 1.0,
+        "temporal_filter": true,
+        "query_dates": true,
+        "entities": true,
+        "citations": true,
+        "ontology": "soft",
+        "concept_expansion": true,
+        "definitions": true,
+        "graph": true,
+        "graph_config": {
+          "seeds": 5,
+          "per_seed": 2,
+          "budget": 5,
+          "decay": 0.5,
+          "statuses": [
+            "validated",
+            "structural"
+          ],
+          "kinds": [
+            "cites",
+            "cited_by",
+            "defines",
+            "lineage"
+          ]
+        },
+        "rerank": false,
+        "rerank_model": "BAAI/bge-reranker-v2-m3",
+        "rerank_depth": 20,
+        "rerank_alpha": 1.0,
+        "candidates": 100,
+        "passages_per_item": 2,
+        "passage_scoring": "coverage"
+      }
+    },
+    {
+      "name": "R3 hard ontology filter",
+      "overall": {
+        "recall@5": 0.438,
+        "recall@10": 0.438,
+        "mrr@10": 0.719,
+        "ndcg@10": 0.466,
+        "hit@1": 0.625,
+        "temporal_acc": 0.125,
+        "entity_acc": 1.0
+      },
+      "counts": {
+        "recall@5": 8,
+        "recall@10": 8,
+        "mrr@10": 8,
+        "ndcg@10": 8,
+        "hit@1": 8,
+        "temporal_acc": 8,
+        "entity_acc": 8
+      },
+      "by_category": {
+        "temporal_change": {
+          "n": 8,
+          "entity_acc": 1.0,
+          "hit@1": 0.625,
+          "mrr@10": 0.719,
+          "ndcg@10": 0.466,
+          "recall@10": 0.438,
+          "recall@5": 0.438,
+          "temporal_acc": 0.125
+        }
+      },
+      "latency_ms": {
+        "mean": 504.4,
+        "p50": 506.1,
+        "p95": 577.9
+      },
+      "degraded": [],
+      "config": {
+        "name": "R3 hard ontology filter",
+        "dense": true,
+        "lexical": true,
+        "bigram_weight": 0.5,
+        "fusion": "rrf",
+        "rrf_k": 60,
+        "lexical_weight": 1.0,
+        "vector_weight": 1.0,
+        "ontology_weight": 1.0,
+        "temporal_filter": true,
+        "query_dates": true,
+        "entities": true,
+        "citations": true,
+        "ontology": "hard",
+        "concept_expansion": true,
+        "definitions": true,
+        "graph": false,
+        "graph_config": {
+          "seeds": 5,
+          "per_seed": 2,
+          "budget": 5,
+          "decay": 0.5,
+          "statuses": [
+            "validated",
+            "structural"
+          ],
+          "kinds": [
+            "cites",
+            "cited_by",
+            "defines",
+            "lineage"
+          ]
+        },
+        "rerank": false,
+        "rerank_model": "BAAI/bge-reranker-v2-m3",
+        "rerank_depth": 20,
+        "rerank_alpha": 1.0,
+        "candidates": 100,
+        "passages_per_item": 2,
+        "passage_scoring": "coverage"
+      }
+    }
+  ],
+  "ladder": [
+    {
+      "from": "R2 +entities/citations",
+      "to": "R3 ontology lists off",
+      "recall@10": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 8,
+        "wins": 0,
+        "losses": 0
+      },
+      "mrr@10": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 8,
+        "wins": 0,
+        "losses": 0
+      },
+      "ndcg@10": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 8,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    {
+      "from": "R3 ontology lists off",
+      "to": "R3 +ontology filter/expansion",
+      "recall@10": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 8,
+        "wins": 0,
+        "losses": 0
+      },
+      "mrr@10": {
+        "diff": -0.073,
+        "low": -0.281,
+        "high": 0.062,
+        "n": 8,
+        "wins": 1,
+        "losses": 1
+      },
+      "ndcg@10": {
+        "diff": -0.04,
+        "low": -0.136,
+        "high": 0.022,
+        "n": 8,
+        "wins": 1,
+        "losses": 2
+      }
+    },
+    {
+      "from": "R3 +ontology filter/expansion",
+      "to": "R4 +graph expansion",
+      "recall@10": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 8,
+        "wins": 0,
+        "losses": 0
+      },
+      "mrr@10": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 8,
+        "wins": 0,
+        "losses": 0
+      },
+      "ndcg@10": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 8,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    {
+      "from": "R4 +graph expansion",
+      "to": "R3 hard ontology filter",
+      "recall@10": {
+        "diff": -0.438,
+        "low": -0.5,
+        "high": -0.312,
+        "n": 8,
+        "wins": 0,
+        "losses": 7
+      },
+      "mrr@10": {
+        "diff": 0.0,
+        "low": -0.188,
+        "high": 0.188,
+        "n": 8,
+        "wins": 1,
+        "losses": 1
+      },
+      "ndcg@10": {
+        "diff": -0.294,
+        "low": -0.4,
+        "high": -0.175,
+        "n": 8,
+        "wins": 0,
+        "losses": 7
+      }
+    }
+  ],
+  "failures": {
+    "R2 +entities/citations": [
+      {
+        "id": "chg2-07",
+        "category": "temporal_change",
+        "query": "Hình thức xử lý kỷ luật lao động vào năm 2018 so với hiện nay khác nhau không?",
+        "gold": [
+          "ver:10-2012-qh13:2013-05-01#dieu-125",
+          "ver:45-2019-qh14:2021-01-01#dieu-124"
+        ],
+        "top": [
+          "ver:45-2019-qh14:2021-01-01#dieu-122",
+          "ver:10-2012-qh13:2013-05-01#dieu-128",
+          "ver:10-2012-qh13:2013-05-01#dieu-123",
+          "ver:10-2012-qh13:2013-05-01#dieu-127",
+          "ver:145-2020-nd-cp:2021-02-01#dieu-89"
+        ]
+      }
+    ],
+    "R3 ontology lists off": [
+      {
+        "id": "chg2-07",
+        "category": "temporal_change",
+        "query": "Hình thức xử lý kỷ luật lao động vào năm 2018 so với hiện nay khác nhau không?",
+        "gold": [
+          "ver:10-2012-qh13:2013-05-01#dieu-125",
+          "ver:45-2019-qh14:2021-01-01#dieu-124"
+        ],
+        "top": [
+          "ver:45-2019-qh14:2021-01-01#dieu-122",
+          "ver:10-2012-qh13:2013-05-01#dieu-128",
+          "ver:10-2012-qh13:2013-05-01#dieu-123",
+          "ver:10-2012-qh13:2013-05-01#dieu-127",
+          "ver:145-2020-nd-cp:2021-02-01#dieu-89"
+        ]
+      }
+    ],
+    "R3 +ontology filter/expansion": [
+      {
+        "id": "chg2-07",
+        "category": "temporal_change",
+        "query": "Hình thức xử lý kỷ luật lao động vào năm 2018 so với hiện nay khác nhau không?",
+        "gold": [
+          "ver:10-2012-qh13:2013-05-01#dieu-125",
+          "ver:45-2019-qh14:2021-01-01#dieu-124"
+        ],
+        "top": [
+          "ver:45-2019-qh14:2021-01-01#dieu-122",
+          "ver:10-2012-qh13:2013-05-01#dieu-128",
+          "ver:10-2012-qh13:2013-05-01#dieu-123",
+          "ver:10-2012-qh13:2013-05-01#dieu-127",
+          "ver:145-2020-nd-cp:2021-02-01#dieu-89"
+        ]
+      }
+    ],
+    "R4 +graph expansion": [
+      {
+        "id": "chg2-07",
+        "category": "temporal_change",
+        "query": "Hình thức xử lý kỷ luật lao động vào năm 2018 so với hiện nay khác nhau không?",
+        "gold": [
+          "ver:10-2012-qh13:2013-05-01#dieu-125",
+          "ver:45-2019-qh14:2021-01-01#dieu-124"
+        ],
+        "top": [
+          "ver:45-2019-qh14:2021-01-01#dieu-122",
+          "ver:10-2012-qh13:2013-05-01#dieu-128",
+          "ver:10-2012-qh13:2013-05-01#dieu-123",
+          "ver:10-2012-qh13:2013-05-01#dieu-127",
+          "ver:145-2020-nd-cp:2021-02-01#dieu-89"
+        ]
+      }
+    ],
+    "R3 hard ontology filter": [
+      {
+        "id": "chg2-07",
+        "category": "temporal_change",
+        "query": "Hình thức xử lý kỷ luật lao động vào năm 2018 so với hiện nay khác nhau không?",
+        "gold": [
+          "ver:10-2012-qh13:2013-05-01#dieu-125",
+          "ver:45-2019-qh14:2021-01-01#dieu-124"
+        ],
+        "top": [
+          "ver:45-2019-qh14:2021-01-01#dieu-122",
+          "ver:10-2012-qh13:2013-05-01#dieu-128",
+          "ver:10-2012-qh13:2013-05-01#dieu-123",
+          "ver:10-2012-qh13:2013-05-01#dieu-127",
+          "ver:145-2020-nd-cp:2021-02-01#dieu-89"
+        ]
+      }
+    ]
+  },
+  "per_query": {
+    "R2 +entities/citations": {
+      "chg2-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8503449055347546,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-03": {
+        "recall@5": 0.75,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.6263787709742963,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9197207891481876,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-07": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-08": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      }
+    },
+    "R3 ontology lists off": {
+      "chg2-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8503449055347546,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-03": {
+        "recall@5": 0.75,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.6263787709742963,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9197207891481876,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-07": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-08": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      }
+    },
+    "R3 +ontology filter/expansion": {
+      "chg2-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.5012658353418872,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6991835908151116,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8772153153380493,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-07": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-08": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      }
+    },
+    "R4 +graph expansion": {
+      "chg2-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.5012658353418872,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6991835908151116,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8772153153380493,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-07": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-08": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      }
+    },
+    "R3 hard ontology filter": {
+      "chg2-01": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.26406812257259094,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "entity_acc": 1.0
+      },
+      "chg2-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "temporal_acc": 0.0,
+        "entity_acc": 1.0
+      },
+      "chg2-03": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6234997966086261,
+        "hit@1": 1.0,
+        "temporal_acc": 0.0,
+        "entity_acc": 1.0
+      },
+      "chg2-04": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "temporal_acc": 0.0,
+        "entity_acc": 1.0
+      },
+      "chg2-05": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "temporal_acc": 0.0,
+        "entity_acc": 1.0
+      },
+      "chg2-06": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.3868528072345416,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "entity_acc": 1.0
+      },
+      "chg2-07": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "chg2-08": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "temporal_acc": 0.0,
+        "entity_acc": 1.0
+      }
+    }
+  },
+  "top": {
+    "R2 +entities/citations": {
+      "chg2-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:10-2012-qh13:2013-05-01#dieu-112",
+        "ver:10-2012-qh13:2013-05-01#dieu-113",
+        "ver:10-2012-qh13:2013-05-01#dieu-114",
+        "ver:10-2012-qh13:2013-05-01#dieu-111"
+      ],
+      "chg2-02": [
+        "ver:10-2012-qh13:2013-05-01#dieu-187",
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:10-2012-qh13:2013-05-01#dieu-166",
+        "ver:45-2019-qh14:2021-01-01#dieu-219",
+        "ver:10-2012-qh13:2013-05-01#dieu-167"
+      ],
+      "chg2-03": [
+        "ver:41-2024-qh15:2025-07-01#dieu-110",
+        "ver:58-2014-qh13:2016-01-01#dieu-70",
+        "ver:58-2014-qh13:2016-01-01#dieu-69",
+        "ver:58-2014-qh13:2016-01-01#dieu-81",
+        "ver:41-2024-qh15:2025-07-01#dieu-88"
+      ],
+      "chg2-04": [
+        "ver:10-2012-qh13:2013-05-01#dieu-105",
+        "ver:45-2019-qh14:2021-01-01#dieu-106",
+        "ver:10-2012-qh13:2013-05-01#dieu-108",
+        "ver:45-2019-qh14:2021-01-01#dieu-146",
+        "ver:45-2019-qh14:2021-01-01#dieu-109"
+      ],
+      "chg2-05": [
+        "ver:10-2012-qh13:2013-05-01#dieu-173",
+        "ver:45-2019-qh14:2021-01-01#dieu-155",
+        "ver:10-2012-qh13:2013-05-01#dieu-174",
+        "ver:45-2019-qh14:2021-01-01#dieu-156",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-26"
+      ],
+      "chg2-06": [
+        "ver:58-2014-qh13:2016-01-01#dieu-31",
+        "ver:58-2014-qh13:2016-01-01#dieu-39",
+        "ver:41-2024-qh15:2025-07-01#dieu-50",
+        "ver:58-2014-qh13:2016-01-01#dieu-34",
+        "ver:58-2014-qh13:2016-01-01#dieu-36"
+      ],
+      "chg2-07": [
+        "ver:45-2019-qh14:2021-01-01#dieu-122",
+        "ver:10-2012-qh13:2013-05-01#dieu-128",
+        "ver:10-2012-qh13:2013-05-01#dieu-123",
+        "ver:10-2012-qh13:2013-05-01#dieu-127",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89"
+      ],
+      "chg2-08": [
+        "ver:10-2012-qh13:2013-05-01#dieu-48",
+        "ver:45-2019-qh14:2021-01-01#dieu-46",
+        "ver:10-2012-qh13:2013-05-01#dieu-49",
+        "ver:45-2019-qh14:2021-01-01#dieu-47",
+        "ver:10-2012-qh13:2013-05-01#dieu-44"
+      ]
+    },
+    "R3 ontology lists off": {
+      "chg2-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:10-2012-qh13:2013-05-01#dieu-112",
+        "ver:10-2012-qh13:2013-05-01#dieu-113",
+        "ver:10-2012-qh13:2013-05-01#dieu-114",
+        "ver:10-2012-qh13:2013-05-01#dieu-111"
+      ],
+      "chg2-02": [
+        "ver:10-2012-qh13:2013-05-01#dieu-187",
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:10-2012-qh13:2013-05-01#dieu-166",
+        "ver:45-2019-qh14:2021-01-01#dieu-219",
+        "ver:10-2012-qh13:2013-05-01#dieu-167"
+      ],
+      "chg2-03": [
+        "ver:41-2024-qh15:2025-07-01#dieu-110",
+        "ver:58-2014-qh13:2016-01-01#dieu-70",
+        "ver:58-2014-qh13:2016-01-01#dieu-69",
+        "ver:58-2014-qh13:2016-01-01#dieu-81",
+        "ver:41-2024-qh15:2025-07-01#dieu-88"
+      ],
+      "chg2-04": [
+        "ver:10-2012-qh13:2013-05-01#dieu-105",
+        "ver:45-2019-qh14:2021-01-01#dieu-106",
+        "ver:10-2012-qh13:2013-05-01#dieu-108",
+        "ver:45-2019-qh14:2021-01-01#dieu-146",
+        "ver:45-2019-qh14:2021-01-01#dieu-109"
+      ],
+      "chg2-05": [
+        "ver:10-2012-qh13:2013-05-01#dieu-173",
+        "ver:45-2019-qh14:2021-01-01#dieu-155",
+        "ver:10-2012-qh13:2013-05-01#dieu-174",
+        "ver:45-2019-qh14:2021-01-01#dieu-156",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-26"
+      ],
+      "chg2-06": [
+        "ver:58-2014-qh13:2016-01-01#dieu-31",
+        "ver:58-2014-qh13:2016-01-01#dieu-39",
+        "ver:41-2024-qh15:2025-07-01#dieu-50",
+        "ver:58-2014-qh13:2016-01-01#dieu-34",
+        "ver:58-2014-qh13:2016-01-01#dieu-36"
+      ],
+      "chg2-07": [
+        "ver:45-2019-qh14:2021-01-01#dieu-122",
+        "ver:10-2012-qh13:2013-05-01#dieu-128",
+        "ver:10-2012-qh13:2013-05-01#dieu-123",
+        "ver:10-2012-qh13:2013-05-01#dieu-127",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89"
+      ],
+      "chg2-08": [
+        "ver:10-2012-qh13:2013-05-01#dieu-48",
+        "ver:45-2019-qh14:2021-01-01#dieu-46",
+        "ver:10-2012-qh13:2013-05-01#dieu-49",
+        "ver:45-2019-qh14:2021-01-01#dieu-47",
+        "ver:10-2012-qh13:2013-05-01#dieu-44"
+      ]
+    },
+    "R3 +ontology filter/expansion": {
+      "chg2-01": [
+        "ver:10-2012-qh13:2013-05-01#dieu-112",
+        "ver:10-2012-qh13:2013-05-01#dieu-113",
+        "ver:10-2012-qh13:2013-05-01#dieu-114",
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:10-2012-qh13:2013-05-01#dieu-111"
+      ],
+      "chg2-02": [
+        "ver:10-2012-qh13:2013-05-01#dieu-187",
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:10-2012-qh13:2013-05-01#dieu-166",
+        "ver:45-2019-qh14:2021-01-01#dieu-219",
+        "ver:10-2012-qh13:2013-05-01#dieu-167"
+      ],
+      "chg2-03": [
+        "ver:41-2024-qh15:2025-07-01#dieu-110",
+        "ver:41-2024-qh15:2025-07-01#dieu-88",
+        "ver:41-2024-qh15:2025-07-01#dieu-89",
+        "ver:58-2014-qh13:2016-01-01#dieu-69",
+        "ver:58-2014-qh13:2016-01-01#dieu-70"
+      ],
+      "chg2-04": [
+        "ver:10-2012-qh13:2013-05-01#dieu-105",
+        "ver:45-2019-qh14:2021-01-01#dieu-106",
+        "ver:10-2012-qh13:2013-05-01#dieu-108",
+        "ver:45-2019-qh14:2021-01-01#dieu-146",
+        "ver:10-2012-qh13:2013-05-01#dieu-97"
+      ],
+      "chg2-05": [
+        "ver:10-2012-qh13:2013-05-01#dieu-173",
+        "ver:45-2019-qh14:2021-01-01#dieu-155",
+        "ver:10-2012-qh13:2013-05-01#dieu-174",
+        "ver:45-2019-qh14:2021-01-01#dieu-156",
+        "ver:45-2019-qh14:2021-01-01#dieu-53"
+      ],
+      "chg2-06": [
+        "ver:41-2024-qh15:2025-07-01#dieu-50",
+        "ver:41-2024-qh15:2025-07-01#dieu-61",
+        "ver:58-2014-qh13:2016-01-01#dieu-39",
+        "ver:58-2014-qh13:2016-01-01#dieu-31",
+        "ver:41-2024-qh15:2025-07-01#dieu-55"
+      ],
+      "chg2-07": [
+        "ver:45-2019-qh14:2021-01-01#dieu-122",
+        "ver:10-2012-qh13:2013-05-01#dieu-128",
+        "ver:10-2012-qh13:2013-05-01#dieu-123",
+        "ver:10-2012-qh13:2013-05-01#dieu-127",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89"
+      ],
+      "chg2-08": [
+        "ver:10-2012-qh13:2013-05-01#dieu-48",
+        "ver:45-2019-qh14:2021-01-01#dieu-46",
+        "ver:10-2012-qh13:2013-05-01#dieu-49",
+        "ver:10-2012-qh13:2013-05-01#dieu-44",
+        "ver:45-2019-qh14:2021-01-01#dieu-47"
+      ]
+    },
+    "R4 +graph expansion": {
+      "chg2-01": [
+        "ver:10-2012-qh13:2013-05-01#dieu-112",
+        "ver:10-2012-qh13:2013-05-01#dieu-113",
+        "ver:10-2012-qh13:2013-05-01#dieu-114",
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:10-2012-qh13:2013-05-01#dieu-111"
+      ],
+      "chg2-02": [
+        "ver:10-2012-qh13:2013-05-01#dieu-187",
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:10-2012-qh13:2013-05-01#dieu-166",
+        "ver:45-2019-qh14:2021-01-01#dieu-219",
+        "ver:10-2012-qh13:2013-05-01#dieu-167"
+      ],
+      "chg2-03": [
+        "ver:41-2024-qh15:2025-07-01#dieu-110",
+        "ver:41-2024-qh15:2025-07-01#dieu-88",
+        "ver:41-2024-qh15:2025-07-01#dieu-89",
+        "ver:58-2014-qh13:2016-01-01#dieu-69",
+        "ver:58-2014-qh13:2016-01-01#dieu-70"
+      ],
+      "chg2-04": [
+        "ver:10-2012-qh13:2013-05-01#dieu-105",
+        "ver:45-2019-qh14:2021-01-01#dieu-106",
+        "ver:10-2012-qh13:2013-05-01#dieu-108",
+        "ver:45-2019-qh14:2021-01-01#dieu-146",
+        "ver:10-2012-qh13:2013-05-01#dieu-97"
+      ],
+      "chg2-05": [
+        "ver:10-2012-qh13:2013-05-01#dieu-173",
+        "ver:45-2019-qh14:2021-01-01#dieu-155",
+        "ver:10-2012-qh13:2013-05-01#dieu-174",
+        "ver:45-2019-qh14:2021-01-01#dieu-156",
+        "ver:45-2019-qh14:2021-01-01#dieu-53"
+      ],
+      "chg2-06": [
+        "ver:41-2024-qh15:2025-07-01#dieu-50",
+        "ver:41-2024-qh15:2025-07-01#dieu-61",
+        "ver:58-2014-qh13:2016-01-01#dieu-39",
+        "ver:58-2014-qh13:2016-01-01#dieu-31",
+        "ver:41-2024-qh15:2025-07-01#dieu-55"
+      ],
+      "chg2-07": [
+        "ver:45-2019-qh14:2021-01-01#dieu-122",
+        "ver:10-2012-qh13:2013-05-01#dieu-128",
+        "ver:10-2012-qh13:2013-05-01#dieu-123",
+        "ver:10-2012-qh13:2013-05-01#dieu-127",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89"
+      ],
+      "chg2-08": [
+        "ver:10-2012-qh13:2013-05-01#dieu-48",
+        "ver:45-2019-qh14:2021-01-01#dieu-46",
+        "ver:10-2012-qh13:2013-05-01#dieu-49",
+        "ver:10-2012-qh13:2013-05-01#dieu-44",
+        "ver:45-2019-qh14:2021-01-01#dieu-47"
+      ]
+    },
+    "R3 hard ontology filter": {
+      "chg2-01": [
+        "ver:10-2012-qh13:2013-05-01#dieu-112",
+        "ver:10-2012-qh13:2013-05-01#dieu-113",
+        "ver:10-2012-qh13:2013-05-01#dieu-114",
+        "ver:10-2012-qh13:2013-05-01#dieu-111",
+        "ver:10-2012-qh13:2013-05-01#dieu-39"
+      ],
+      "chg2-02": [
+        "ver:10-2012-qh13:2013-05-01#dieu-187",
+        "ver:10-2012-qh13:2013-05-01#dieu-166",
+        "ver:10-2012-qh13:2013-05-01#dieu-167",
+        "ver:10-2012-qh13:2013-05-01#dieu-184",
+        "ver:10-2012-qh13:2013-05-01#dieu-114"
+      ],
+      "chg2-03": [
+        "ver:58-2014-qh13:2016-01-01#dieu-69",
+        "ver:58-2014-qh13:2016-01-01#dieu-70",
+        "ver:58-2014-qh13:2016-01-01#dieu-81",
+        "ver:58-2014-qh13:2016-01-01#dieu-67",
+        "ver:58-2014-qh13:2016-01-01#dieu-68"
+      ],
+      "chg2-04": [
+        "ver:10-2012-qh13:2013-05-01#dieu-105",
+        "ver:10-2012-qh13:2013-05-01#dieu-108",
+        "ver:10-2012-qh13:2013-05-01#dieu-97",
+        "ver:10-2012-qh13:2013-05-01#dieu-163",
+        "ver:10-2012-qh13:2013-05-01#dieu-104"
+      ],
+      "chg2-05": [
+        "ver:10-2012-qh13:2013-05-01#dieu-173",
+        "ver:10-2012-qh13:2013-05-01#dieu-174",
+        "ver:10-2012-qh13:2013-05-01#dieu-175",
+        "ver:10-2012-qh13:2013-05-01#dieu-54",
+        "ver:10-2012-qh13:2013-05-01#dieu-171"
+      ],
+      "chg2-06": [
+        "ver:58-2014-qh13:2016-01-01#dieu-39",
+        "ver:58-2014-qh13:2016-01-01#dieu-31",
+        "ver:58-2014-qh13:2016-01-01#dieu-34",
+        "ver:58-2014-qh13:2016-01-01#dieu-36",
+        "ver:58-2014-qh13:2016-01-01#dieu-35"
+      ],
+      "chg2-07": [
+        "ver:45-2019-qh14:2021-01-01#dieu-122",
+        "ver:10-2012-qh13:2013-05-01#dieu-128",
+        "ver:10-2012-qh13:2013-05-01#dieu-123",
+        "ver:10-2012-qh13:2013-05-01#dieu-127",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89"
+      ],
+      "chg2-08": [
+        "ver:10-2012-qh13:2013-05-01#dieu-48",
+        "ver:10-2012-qh13:2013-05-01#dieu-49",
+        "ver:10-2012-qh13:2013-05-01#dieu-44",
+        "ver:10-2012-qh13:2013-05-01#dieu-43",
+        "ver:10-2012-qh13:2013-05-01#dieu-102"
+      ]
+    }
+  }
+}

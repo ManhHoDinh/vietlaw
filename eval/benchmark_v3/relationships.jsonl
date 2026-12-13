@@ -1,0 +1,15 @@
+{"id": "rel-01", "source": "doc:congbao:45-2019-qh14", "type": "replaces", "target": "work:10-2012-qh13", "present": true, "where": "Điều 220 khoản 1"}
+{"id": "rel-02", "source": "doc:congbao:41-2024-qh15", "type": "replaces", "target": "work:58-2014-qh13", "present": true, "where": "Điều 140 khoản 2"}
+{"id": "rel-03", "source": "doc:congbao:58-2014-qh13", "type": "replaces", "target": "work:71-2006-qh11", "present": true, "where": "Điều 124 khoản 2"}
+{"id": "rel-04", "source": "doc:congbao:41-2024-qh15", "type": "repeals", "target": "work:93-2015-qh13", "present": true, "where": "Điều 140 khoản 2"}
+{"id": "rel-05", "source": "doc:congbao:10-2012-qh13", "type": "repeals", "target": "work:35-2002-qh10", "present": true, "where": "Điều 240 khoản 1"}
+{"id": "rel-06", "source": "doc:congbao:10-2012-qh13", "type": "repeals", "target": "work:74-2006-qh11", "present": true, "where": "Điều 240 khoản 1"}
+{"id": "rel-07", "source": "doc:congbao:145-2020-nd-cp", "type": "implements", "target": "work:45-2019-qh14", "present": true, "where": "Điều 1"}
+{"id": "rel-08", "source": "doc:congbao:45-2019-qh14", "type": "amends", "target": "work:58-2014-qh13", "present": true, "where": "Điều 219 khoản 1"}
+{"id": "rel-09", "source": "doc:congbao:45-2019-qh14", "type": "amends", "target": "work:92-2015-qh13", "present": true, "where": "Điều 219 khoản 2"}
+{"id": "rel-10", "source": "doc:congbao:145-2020-nd-cp", "type": "repeals", "target": "work:03-2014-nd-cp", "present": true, "where": "Điều 114 khoản 2 điểm a"}
+{"id": "rel-11", "source": "doc:congbao:145-2020-nd-cp", "type": "repeals", "target": "work:44-2013-nd-cp", "present": true, "where": "Điều 114 khoản 2 điểm b"}
+{"id": "rel-12", "source": "doc:congbao:10-2012-qh13", "type": "replaces", "target": "work:45-2019-qh14", "present": false, "where": "reverse direction"}
+{"id": "rel-13", "source": "doc:congbao:58-2014-qh13", "type": "replaces", "target": "work:41-2024-qh15", "present": false, "where": "reverse direction"}
+{"id": "rel-14", "source": "doc:congbao:145-2020-nd-cp", "type": "implements", "target": "work:10-2012-qh13", "present": false, "where": "implements the 2019 code, not 2012"}
+{"id": "rel-15", "source": "doc:congbao:41-2024-qh15", "type": "replaces", "target": "work:45-2019-qh14", "present": false, "where": "different subject"}

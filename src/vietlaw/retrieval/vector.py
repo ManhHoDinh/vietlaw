@@ -22,7 +22,10 @@ def _midnight(day: dt.date) -> dt.datetime:
 
 
 def temporal_filter(
-    as_of: dt.date | None, document_types: list[str] | None, work_ids: list[str] | None
+    as_of: dt.date | None,
+    document_types: list[str] | None,
+    work_ids: list[str] | None,
+    version_ids: list[str] | None = None,
 ) -> qm.Filter | None:
     must: list[qm.Condition] = []
     if as_of is not None:
@@ -48,7 +51,14 @@ def temporal_filter(
         must.append(qm.FieldCondition(key="document_type", match=qm.MatchAny(any=document_types)))
     if work_ids:
         must.append(qm.FieldCondition(key="work_id", match=qm.MatchAny(any=work_ids)))
+    if version_ids:
+        must.append(qm.FieldCondition(key="version_id", match=qm.MatchAny(any=version_ids)))
     return qm.Filter(must=must) if must else None
+
+
+def encode_query(embedder: Embedder, query: str) -> list[float]:
+    """The one place a query is embedded: always with the model's query prompt (the inference contract)."""
+    return embedder.encode([query], prompt_name=embedder.query_prompt)[0]
 
 
 def vector_search(
@@ -61,12 +71,15 @@ def vector_search(
     limit: int,
     document_types: list[str] | None = None,
     work_ids: list[str] | None = None,
+    version_ids: list[str] | None = None,
+    query_vector: list[float] | None = None,
 ) -> list[VectorHit]:
-    vector = embedder.encode([query], prompt_name=embedder.query_prompt)[0]
+    """``query_vector`` reuses an embedding already computed by ``encode_query`` (several filtered runs, one encode)."""
+    vector = query_vector if query_vector is not None else encode_query(embedder, query)
     response = client.query_points(
         collection,
         query=vector,
-        query_filter=temporal_filter(as_of, document_types, work_ids),
+        query_filter=temporal_filter(as_of, document_types, work_ids, version_ids),
         limit=limit,
         with_payload=["chunk_id"],
     )

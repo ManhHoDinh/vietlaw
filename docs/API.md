@@ -26,6 +26,7 @@ FastAPI app (`src/vietlaw/api/`). Interactive docs at `http://localhost:8000/doc
 | GET | `/provisions/{provision_id}` |  | Get Provision —  |
 | GET | `/versions/{version_id}/provisions` |  | List Version Provisions — Outline of one version: parts, chapters, sections and articles in document order (clauses via the article). |
 | POST | `/search` |  | Search — Hybrid search. Without ``as_of`` it answers for today: replaced or not-yet-effective law is excluded. |
+| POST | `/retrieve` |  | Retrieve (M4) — Ontology-grounded hybrid retrieval: `query`, `as_of`, `fact_date`, `include_history`, `top_k`, `preset` (R0–R5), optional `rerank` / `graph` overrides, filters. Returns structured evidence (work, document, version, provision, dates, temporal status, passages, retrieval method and ranks, provenance) and the stage trace. See [RETRIEVAL.md](RETRIEVAL.md). |
 | GET | `/citations/resolve` |  | Resolve — Resolve references like 'điểm a khoản 1 Điều 113 Bộ luật Lao động'. Ambiguity returns all candidates. |
 | POST | `/chat` |  | Chat — Ask a legal question. Every citation in the answer has been checked against retrieved provision text. |
 | GET | `/runs` |  | List Runs — Most recent agent runs first. |
@@ -39,10 +40,83 @@ FastAPI app (`src/vietlaw/api/`). Interactive docs at `http://localhost:8000/doc
 | POST | `/admin/updates/{job_id}/approve` | yes | Approve Update — Apply the proposal, re-run the release gates, and release the new index if they pass. |
 | POST | `/admin/updates/{job_id}/reject` | yes | Reject Update —  |
 | POST | `/admin/updates/{job_id}/rollback` | yes | Rollback Update — Put the previous index back in production and reopen the versions this update had ended. |
+| POST | `/admin/updates/{job_id}/resume` | yes | Resume Update — Restart a dead-lettered or parked job at the stage that failed (fetched bytes and embeddings are reused). |
+| GET | `/updates/{job_id}/trace` |  | Get Update Trace — Every stage event of the job: start, completion, failure, retry, decision (oldest first). |
+| GET | `/updates/{job_id}/preview` |  | Get Update Preview — What a reviewer reads before deciding: change levels, diff, impact, evaluation, approvals, publications. |
+| GET | `/publications` |  | List Publications — History of what production served: every publish and rollback. |
+| POST | `/admin/sources/{source_id}/run` | yes | Run Source — Manual trigger for an adapter-backed source: discover, submit idempotent events, stage what is new. |
+| POST | `/admin/updates/process` | yes | Process Updates — Worker step: run queued jobs and parked retries whose time has come. |
 | GET | `/index/versions` |  | List Index Versions —  |
 | GET | `/eval/datasets` |  | List Datasets —  |
 | GET | `/eval/runs` |  | List Runs —  |
 | GET | `/eval/runs/{filename}` |  | Get Run —  |
+| GET | `/ontology/work?ref=` |  | Work — by id, document id or number (`45/2019/QH14`); `/ontology/work/documents`, `/ontology/work/versions` list its documents and versions |
+| GET | `/ontology/document?id=` |  | Document — publication facts, dates with certainty, provenance |
+| GET | `/ontology/version?id=` |  | Version — interval, status, temporal certainty, build method |
+| GET | `/ontology/provision?id=` or `?version=&path=` |  | Provision — with ancestors and children |
+| GET | `/ontology/as-of?work=&as_of=&fact_date=` |  | Version as of a date — `fact_date` decides when given; uncertainties and transition rules listed |
+| GET | `/ontology/relationships?entity_type=&entity_id=&direction=&type=` |  | Relationships — typed edges with status, scope and dates |
+| GET | `/ontology/cited-by?entity_type=&entity_id=` |  | CITED_BY — derived from selected citation resolutions |
+| GET | `/ontology/validation?rule=` |  | Validation report — integrity rules with violations and fix hints |
+| GET | `/citations/mentions?provision_id=` |  | Citations in a provision — outcome, candidates, reasons, evidence, versions |
+| GET | `/citations/metrics` |  | Citation coverage — outcomes, methods, certified share |
+| GET | `/review/citations` |  | Review queue — grouped by instrument, lowest confidence first |
+| POST | `/admin/review/approve` | yes | Approve a candidate resolution (`resolution_id`, `note` in the body) |
+| POST | `/admin/review/reject` | yes | Reject a candidate resolution |
+| POST | `/admin/review/corrections` | yes | Manual correction (target must exist; note required) |
+| POST | `/admin/ground` | yes | Run the grounding pipeline on an upload; dry run by default |
+| GET | `/ontology/vocabulary` |  | Vocabulary — relationship types, allowed source/target types, storage |
+
+## Observability and feedback (M7)
+
+| Method | Path | Auth | What |
+| --- | --- | --- | --- |
+| GET | `/runs/{run_id}/trace?format=json\|markdown` | | Readable trace of one agent run in 11 sections (request, classification, plan, tool calls, retrieval, ontology lookups, citation verification, answer generation, validation, retries, outcome). Redaction is always on. |
+| POST | `/feedback` | | Record feedback (`kind` is one of 10: `correct_answer`, `incorrect_answer`, `missing_citation`, `wrong_legal_version`, `wrong_provision`, `missing_document`, `outdated_source`, `retrieval_failure`, `parsing_error`, `ontology_issue`). Returns the generated proposals. Free text is redacted before it is stored. |
+| GET | `/feedback/proposals` | | List proposals; filters `status`, `kind`, `feedback_id`. |
+| GET | `/feedback/summary` | | Counts by feedback kind, proposal kind and status. |
+| POST | `/feedback/proposals/{id}/review` | admin | `{"decision": "approved"\|"rejected", "note": "…"}`. Records the decision and an audit row; changes nothing in the legal store. |
+
+## Research agent (M5)
+
+| Method | Path | Admin | Summary |
+| --- | --- | --- | --- |
+| POST | `/research` |  | Research a legal question: structured report, plan, evidence, trace. Always 200; the outcome is in `status` |
+| GET | `/research/tools` |  | The agent's 14 tools with group and permission |
+
+Request: `{"question": "...", "as_of": "2025-06-30", "include_trace": true, "use_official_listing": false}`. Only `question` (3-4000 characters) is required.
+
+Response (abridged):
+
+```json
+{
+  "run_id": "…",
+  "status": "answered",
+  "report": {
+    "conclusion": "…",
+    "legal_basis": [{"index": 0, "provision_id": "ver:45-2019-qh14:2021-01-01#dieu-113", "citation": "…",
+                     "quote": "…", "role": "applicable", "document_number": "45/2019/QH14",
+                     "applies_from": "2021-01-01", "applies_to": null, "in_force_on_applicable_date": true}],
+    "claims": [{"statement": "…", "status": "confirmed", "kind": "legal_text", "evidence": [0]}],
+    "analysis": "…",
+    "effectivity": {"applicable_date": "2026-11-29", "date_basis": "today", "date_note": "…", "versions": ["…"]},
+    "caveats": ["…"],
+    "sources": [{"document_number": "45/2019/QH14", "title": "Bộ luật Lao động", "source_url": "https://…"}],
+    "verification": {"level": "confirmed", "criteria": {"relevant_evidence": true, "valid_source": true,
+                     "correct_version": true, "temporal_correctness": true, "citation_validation": true,
+                     "no_unresolved_contradiction": true}, "claims_by_status": {"confirmed": 3}, "missing": []},
+    "markdown": "## Kết luận ngắn\n…"
+  },
+  "plan": {"intent": "citation_lookup", "temporal": {"date": "2026-11-29", "basis": "today"}, "entities": ["…"]},
+  "abstention": null,
+  "trace": {"stages": [{"name": "analyze_question", "status": "ok", "duration_ms": 56.0, "detail": {}}],
+            "tool_calls": [{"seq": 1, "tool": "get_provision", "args": {}, "summary": {}, "duration_ms": 14.0}],
+            "stop_reason": null},
+  "usage": {"requests": 3, "tool_calls": 1, "input_tokens": 13950, "output_tokens": 2641}
+}
+```
+
+`status` is one of `answered`, `partial`, `abstained`, `abstained_unverified`, `needs_clarification`, `refused`, `timeout`, `limit_exceeded`, `error`. For every status except the first two, `abstention` holds the reason and what was missing. `error` in the body is shortened to the error type; the full text stays in the stored run (`GET /runs/{run_id}`). Streaming is not implemented.
 
 ## `POST /chat` response (abridged)
 

@@ -8,6 +8,7 @@ then the candidates are re-scored with BM25 using document frequencies of the sa
 from __future__ import annotations
 
 import datetime as dt
+import itertools
 import math
 import re
 import threading
@@ -22,6 +23,7 @@ from vietlaw.ingest.text import strip_accents, word_tokens
 from vietlaw.retrieval.early import chunk_in_force_clause
 
 _INDEX_ID = re.compile(r"^idx-\d+$")
+_TERM = re.compile(r"^\w+$")  # expansion terms go into a tsquery, so only plain word tokens are accepted
 _K1, _B = 1.2, 0.75
 # Function syllables that carry no retrieval signal in questions ("bao nhiêu", "có được không", ...).
 STOPWORDS = frozenset(
@@ -150,6 +152,24 @@ class LexicalHit:
     score: float
 
 
+def query_bigrams(query: str) -> list[tuple[str, str]]:
+    """Adjacent syllable pairs, accent-free, skipping pairs that touch a stopword.
+
+    Vietnamese words are often two syllables ("thử việc", "nghỉ hưu"); a bigram is a cheap stand-in for word
+    segmentation. Compared accent-free so that "thu viec" still matches, which is safe at bigram level where a
+    single accent-free syllable ("nghi" = nghỉ / nghị) is not.
+    """
+    tokens = tokenize(query)
+    pairs: list[tuple[str, str]] = []
+    for left, right in itertools.pairwise(tokens):
+        if left in STOPWORDS or right in STOPWORDS or left.isdigit() or right.isdigit():
+            continue
+        pair = (strip_accents(left), strip_accents(right))
+        if pair not in pairs:
+            pairs.append(pair)
+    return pairs
+
+
 def lexical_search(
     session: Session,
     query: str,
@@ -160,8 +180,21 @@ def lexical_search(
     document_types: list[str] | None = None,
     work_ids: list[str] | None = None,
     candidates: int = 400,
+    version_ids: list[str] | None = None,
+    extra_terms: list[WeightedTerm] | None = None,
+    bigram_weight: float = 0.0,
 ) -> list[LexicalHit]:
+    """BM25 over Postgres full-text candidates.
+
+    ``extra_terms`` adds weighted expansion terms (query expansion); ``bigram_weight`` > 0 adds a bonus for each
+    adjacent syllable pair of the query found in the chunk; ``version_ids`` restricts to those versions.
+    """
     terms = query_terms(query)
+    known = {term.term for term in terms}
+    for extra in extra_terms or []:
+        if extra.term not in known and _TERM.match(extra.term):
+            terms.append(extra)
+            known.add(extra.term)
     if not terms:
         return []
     tsquery = " | ".join(term.term for term in terms)  # \w+ tokens only, so no tsquery syntax can be injected
@@ -187,11 +220,19 @@ def lexical_search(
         statement = statement.where(m.LegalWork.document_type.in_(document_types))
     if work_ids:
         statement = statement.where(m.LegalWork.id.in_(work_ids))
+    if version_ids:
+        statement = statement.where(m.LegalChunk.legal_version_id.in_(version_ids))
     rows = session.execute(statement).all()
     if not rows:
         return []
 
     stats = _stats(session, index_version_id)
+    pairs = query_bigrams(query) if bigram_weight > 0 else []
+
+    def idf(term: str) -> float:
+        df = stats.document_frequency.get(term, 1)
+        return math.log(1 + (stats.documents - df + 0.5) / (df + 0.5))
+
     scored: list[LexicalHit] = []
     for chunk_id, embedding_text, search_ascii in rows:
         counts = Counter(tokenize(embedding_text) + tokenize(search_ascii))
@@ -201,10 +242,13 @@ def lexical_search(
             frequency = counts.get(term.term, 0)
             if not frequency:
                 continue
-            df = stats.document_frequency.get(term.term, 1)
-            idf = math.log(1 + (stats.documents - df + 0.5) / (df + 0.5))
             norm = frequency * (_K1 + 1) / (frequency + _K1 * (1 - _B + _B * length / stats.average_length))
-            score += term.weight * idf * norm
+            score += term.weight * idf(term.term) * norm
+        if pairs:
+            ascii_tokens = tokenize(search_ascii)
+            present = set(itertools.pairwise(ascii_tokens))
+            # Binary match: a phrase either occurs or not. Its rarity is approximated by its rarer syllable.
+            score += bigram_weight * sum(max(idf(a), idf(b)) for a, b in pairs if (a, b) in present)
         scored.append(LexicalHit(chunk_id, score))
     scored.sort(key=lambda hit: (-hit.score, hit.chunk_id))
     return scored[:limit]

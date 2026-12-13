@@ -54,3 +54,8 @@ _WORD = re.compile(r"\w+")
 def word_tokens(text: str) -> list[str]:
     """Lower-cased word tokens; the single tokenizer shared by BM25 scoring and stored chunk lengths."""
     return _WORD.findall(text.lower())
+
+
+def normalize_label(text: str) -> str:
+    """Comparable form of a term label: NFC, lower case, single spaces. Accents are kept: "lương" is not "luong"."""
+    return " ".join(unicodedata.normalize("NFC", text).lower().split())

@@ -1,0 +1,42 @@
+# One origin for the UI and the API: /api/* goes to FastAPI (prefix stripped), everything else to Next.js.
+# SITE_ADDRESS=":80" serves plain HTTP (local smoke test, or behind another TLS terminator);
+# SITE_ADDRESS="law.example.org" makes Caddy obtain and renew a certificate for that name.
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		-Server
+	}
+
+	# Largest accepted upload (the API enforces the same 50 MB on admin uploads, 1 MB on JSON bodies).
+	request_body {
+		max_size 55MB
+	}
+
+	handle /healthz {
+		reverse_proxy api:8000 {
+			rewrite /health/ready
+		}
+	}
+
+	handle_path /api/* {
+		reverse_proxy api:8000 {
+			# An agent answer can take up to VIETLAW_AGENT_TIMEOUT_SECONDS (180 s).
+			transport http {
+				response_header_timeout 240s
+			}
+		}
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

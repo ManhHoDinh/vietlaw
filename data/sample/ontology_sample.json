@@ -1,0 +1,176 @@
+{
+  "dataset": "vietlaw-ontology-sample",
+  "version": "1",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEVELOPMENT DATA. Every authority, number, date and sentence below is invented to exercise the ontology (identity, versions, relationships, terms, citations, transition rules, uncertain dates). None of it is Vietnamese law. Numbers use the fictional legislature code 'QH99' and fictional provinces so they cannot collide with real documents. For real documents use the seed corpus from the official gazette (data/seed/congbao_seed.json, `vietlaw seed`), which records source URL, retrieval time and hashes.",
+  "source": {"id": "synthetic-sample", "name": "Synthetic ontology sample (not law)"},
+  "authorities": [
+    {"id": "authority:quoc-hoi-mau", "name": "Quốc hội (mẫu)", "level": "central"},
+    {"id": "authority:chinh-phu-mau", "name": "Chính phủ (mẫu)", "level": "central"},
+    {"id": "authority:ubnd-tinh-mau-a", "name": "Ủy ban nhân dân Tỉnh Mẫu A", "level": "provincial"},
+    {"id": "authority:ubnd-tinh-mau-b", "name": "Ủy ban nhân dân Tỉnh Mẫu B", "level": "provincial"}
+  ],
+  "documents": [
+    {
+      "key": "law1", "number": "901/2030/QH99", "type": "luat", "role": "original", "authority": "authority:quoc-hoi-mau",
+      "title": "[MẪU] Luật Lao động mẫu",
+      "promulgation_date": "2020-06-15", "publication_date": "2020-07-01", "effective_date": "2021-01-01",
+      "effective_date_certainty": "stated",
+      "provisions": [
+        {"type": "chapter", "number": "I", "heading": "NHỮNG QUY ĐỊNH CHUNG", "children": [
+          {"type": "article", "number": "1", "heading": "Phạm vi điều chỉnh",
+           "text": "Luật này quy định quan hệ lao động mẫu dùng cho kiểm thử."},
+          {"type": "article", "number": "2", "heading": "Giải thích từ ngữ",
+           "text": "Trong Luật này, các từ ngữ dưới đây được hiểu như sau:", "children": [
+            {"type": "clause", "number": "1", "text": "Người lao động mẫu là người làm việc theo hợp đồng lao động mẫu."},
+            {"type": "clause", "number": "2", "text": "Hợp đồng lao động mẫu là thỏa thuận bằng văn bản giữa hai bên."}
+          ]},
+          {"type": "article", "number": "3", "heading": "Thời giờ làm việc", "children": [
+            {"type": "clause", "number": "1", "text": "Thời giờ làm việc bình thường không quá 8 giờ trong 01 ngày."},
+            {"type": "clause", "number": "2", "text": "Thời giờ làm thêm không quá 200 giờ trong 01 năm.", "children": [
+              {"type": "point", "number": "a", "text": "Trường hợp đặc biệt do Chính phủ quy định."},
+              {"type": "point", "number": "b", "text": "Người lao động mẫu phải đồng ý bằng văn bản."}
+            ]}
+          ]}
+        ]},
+        {"type": "chapter", "number": "II", "heading": "ĐIỀU KHOẢN THI HÀNH", "children": [
+          {"type": "article", "number": "4", "heading": "Hiệu lực thi hành",
+           "text": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2021."}
+        ]}
+      ]
+    },
+    {
+      "key": "amend1", "number": "902/2030/QH99", "type": "luat", "role": "amendment", "authority": "authority:quoc-hoi-mau",
+      "title": "[MẪU] Luật sửa đổi, bổ sung một số điều của Luật Lao động mẫu",
+      "promulgation_date": "2023-01-10", "effective_date": "2023-07-01", "effective_date_certainty": "stated",
+      "provisions": [
+        {"type": "article", "number": "1", "heading": "Sửa đổi khoản 2 Điều 3",
+         "text": "Sửa đổi khoản 2 Điều 3 của Luật Lao động mẫu số 901/2030/QH99 như sau: Thời giờ làm thêm không quá 300 giờ trong 01 năm."},
+        {"type": "article", "number": "2", "heading": "Hiệu lực thi hành",
+         "text": "Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2023."}
+      ]
+    },
+    {
+      "key": "law2", "number": "903/2030/QH99", "type": "luat", "role": "replacement", "authority": "authority:quoc-hoi-mau",
+      "title": "[MẪU] Luật Lao động mẫu (thay thế)",
+      "promulgation_date": "2025-06-20", "effective_date": "2026-01-01", "effective_date_certainty": "stated",
+      "provisions": [
+        {"type": "article", "number": "1", "heading": "Phạm vi điều chỉnh",
+         "text": "Luật này quy định quan hệ lao động mẫu thay thế Luật số 901/2030/QH99."},
+        {"type": "article", "number": "2", "heading": "Giải thích từ ngữ", "children": [
+          {"type": "clause", "number": "1", "text": "Người lao động mẫu là người làm việc có trả lương, kể cả không có hợp đồng bằng văn bản."}
+        ]},
+        {"type": "article", "number": "3", "heading": "Thời giờ làm việc",
+         "text": "Thời giờ làm thêm không quá 300 giờ trong 01 năm theo quy định tại khoản 2 Điều 3 của Luật Lao động mẫu."},
+        {"type": "article", "number": "50", "heading": "Quy định chuyển tiếp",
+         "text": "Hợp đồng lao động mẫu đã giao kết trước ngày Luật này có hiệu lực thì tiếp tục thực hiện theo Luật số 901/2030/QH99."},
+        {"type": "article", "number": "51", "heading": "Hiệu lực thi hành",
+         "text": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026. Luật số 901/2030/QH99 hết hiệu lực kể từ ngày Luật này có hiệu lực. Bãi bỏ khoản 2 Điều 2 của Nghị định số 905/2030/NĐ-CP."}
+      ]
+    },
+    {
+      "key": "decree1", "number": "905/2030/NĐ-CP", "type": "nghi_dinh", "role": "original", "authority": "authority:chinh-phu-mau",
+      "title": "[MẪU] Nghị định quy định chi tiết Luật Lao động mẫu",
+      "promulgation_date": "2021-02-01", "effective_date": "2021-03-15", "effective_date_certainty": "conflicting",
+      "conflict_note": "Synthetic case: the source page says 2021-03-01, the text says 2021-03-15.",
+      "provisions": [
+        {"type": "article", "number": "1", "heading": "Phạm vi điều chỉnh",
+         "text": "Nghị định này quy định chi tiết Luật số 901/2030/QH99. Luật này được hiểu là Luật Lao động mẫu."},
+        {"type": "article", "number": "2", "heading": "Làm thêm giờ", "children": [
+          {"type": "clause", "number": "1", "text": "Người sử dụng lao động mẫu lập sổ theo dõi giờ làm thêm."},
+          {"type": "clause", "number": "2", "text": "Sổ theo dõi được lưu trữ trong 05 năm."}
+        ]},
+        {"type": "article", "number": "3", "heading": "Hiệu lực thi hành",
+         "text": "Nghị định này có hiệu lực thi hành từ ngày 15 tháng 3 năm 2021."}
+      ]
+    },
+    {
+      "key": "localA", "number": "01/2030/QĐ-UBND", "type": "quyet_dinh", "role": "original", "authority": "authority:ubnd-tinh-mau-a",
+      "title": "[MẪU] Quyết định về giờ làm việc tại Tỉnh Mẫu A",
+      "promulgation_date": "2022-03-01", "effective_date": "2022-03-15", "effective_date_certainty": "stated",
+      "provisions": [{"type": "article", "number": "1", "heading": "Giờ làm việc", "text": "Áp dụng giờ làm việc mùa hè tại Tỉnh Mẫu A."}]
+    },
+    {
+      "key": "localB", "number": "01/2030/QĐ-UBND", "type": "quyet_dinh", "role": "original", "authority": "authority:ubnd-tinh-mau-b",
+      "title": "[MẪU] Quyết định về phí trông giữ xe tại Tỉnh Mẫu B",
+      "promulgation_date": "2022-05-01", "effective_date": "2022-05-20", "effective_date_certainty": "stated",
+      "provisions": [{"type": "article", "number": "1", "heading": "Mức phí", "text": "Mức phí trông giữ xe tại Tỉnh Mẫu B."}]
+    },
+    {
+      "key": "undated", "number": "906/2030/QH99", "type": "nghi_quyet", "role": "original", "authority": "authority:quoc-hoi-mau",
+      "title": "[MẪU] Nghị quyết chưa xác định ngày hiệu lực",
+      "promulgation_date": "2024-11-30", "effective_date": null, "effective_date_certainty": "unresolved",
+      "provisions": []
+    }
+  ],
+  "versions": [
+    {"work": "law1", "valid_from": "2021-01-01", "label": "901/2030/QH99 (bản gốc)", "documents": ["law1"],
+     "evidence": {"document": "law1", "path": "dieu-4", "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2021."},
+     "build_method": "original_text:sample"},
+    {"work": "law1", "valid_from": "2023-07-01", "label": "901/2030/QH99 (sửa đổi bởi 902/2030/QH99)",
+     "documents": ["law1", "amend1"], "build_method": "consolidation:sample",
+     "evidence": {"document": "amend1", "path": "dieu-2", "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2023."},
+     "changes": {"dieu-3/khoan-2": "Thời giờ làm thêm không quá 300 giờ trong 01 năm."}},
+    {"work": "amend1", "valid_from": "2023-07-01", "label": "902/2030/QH99 (bản gốc)", "documents": ["amend1"],
+     "evidence": {"document": "amend1", "path": "dieu-2", "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2023."},
+     "build_method": "original_text:sample"},
+    {"work": "law2", "valid_from": "2026-01-01", "label": "903/2030/QH99 (bản gốc)", "documents": ["law2"],
+     "evidence": {"document": "law2", "path": "dieu-51", "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026."},
+     "build_method": "original_text:sample"},
+    {"work": "decree1", "valid_from": "2021-03-15", "label": "905/2030/NĐ-CP (bản gốc)", "documents": ["decree1"],
+     "evidence": {"document": "decree1", "path": "dieu-3", "quote": "Nghị định này có hiệu lực thi hành từ ngày 15 tháng 3 năm 2021."},
+     "build_method": "original_text:sample", "temporal_certainty": "conflicting"},
+    {"work": "localA", "valid_from": "2022-03-15", "label": "01/2030/QĐ-UBND Tỉnh Mẫu A", "documents": ["localA"],
+     "build_method": "original_text:sample"},
+    {"work": "localB", "valid_from": "2022-05-20", "label": "01/2030/QĐ-UBND Tỉnh Mẫu B", "documents": ["localB"],
+     "build_method": "original_text:sample"}
+  ],
+  "relationships": [
+    {"source": ["document", "amend1"], "type": "amends", "target": ["work", "law1"], "effective_date": "2023-07-01",
+     "scope": {"text": "khoản 2 Điều 3"}, "status": "validated",
+     "evidence": {"document": "amend1", "path": "dieu-1", "quote": "Sửa đổi khoản 2 Điều 3 của Luật Lao động mẫu số 901/2030/QH99"}},
+    {"source": ["document", "law2"], "type": "replaces", "target": ["work", "law1"], "effective_date": "2026-01-01",
+     "status": "validated",
+     "evidence": {"document": "law2", "path": "dieu-51", "quote": "Luật số 901/2030/QH99 hết hiệu lực kể từ ngày Luật này có hiệu lực."}},
+    {"source": ["document", "law2"], "type": "partially_repeals", "target": ["work", "decree1"], "effective_date": "2026-01-01",
+     "scope": {"text": "khoản 2 Điều 2", "paths": ["dieu-2/khoan-2"]}, "status": "validated",
+     "evidence": {"document": "law2", "path": "dieu-51", "quote": "Bãi bỏ khoản 2 Điều 2 của Nghị định số 905/2030/NĐ-CP."}},
+    {"source": ["document", "decree1"], "type": "implements", "target": ["work", "law1"], "effective_date": "2021-03-15",
+     "status": "validated",
+     "evidence": {"document": "decree1", "path": "dieu-1", "quote": "Nghị định này quy định chi tiết Luật số 901/2030/QH99."}},
+    {"source": ["document", "law1"], "type": "issued_by", "target": ["authority", "authority:quoc-hoi-mau"], "status": "structural"},
+    {"source": ["document", "localA"], "type": "issued_by", "target": ["authority", "authority:ubnd-tinh-mau-a"], "status": "structural"},
+    {"source": ["document", "localB"], "type": "issued_by", "target": ["authority", "authority:ubnd-tinh-mau-b"], "status": "structural"}
+  ],
+  "terms": [
+    {"label": "Người lao động mẫu", "version": ["law1", "2021-01-01"], "path": "dieu-2/khoan-1", "status": "validated",
+     "definition": "người làm việc theo hợp đồng lao động mẫu", "scope": "document"},
+    {"label": "Người lao động mẫu", "version": ["law2", "2026-01-01"], "path": "dieu-2/khoan-1", "status": "validated",
+     "definition": "người làm việc có trả lương, kể cả không có hợp đồng bằng văn bản", "scope": "document"}
+  ],
+  "concepts": [
+    {"label": "người lao động mẫu", "alt_labels": ["NLĐ mẫu"], "legal_area": "lao_dong",
+     "terms": [{"version": ["law1", "2021-01-01"], "path": "dieu-2/khoan-1", "match": "close"},
+               {"version": ["law2", "2026-01-01"], "path": "dieu-2/khoan-1", "match": "close"}]}
+  ],
+  "citations": [
+    {"from": ["decree1", "2021-03-15", "dieu-1"], "raw_text": "Luật số 901/2030/QH99", "context": "explicit_number",
+     "resolutions": [{"target": ["work", "law1"], "policy": "dynamic", "method": "exact_number", "confidence": 1.0,
+                      "status": "validated", "selected": true}]},
+    {"from": ["decree1", "2021-03-15", "dieu-1"], "raw_text": "Luật này", "context": "anaphora",
+     "resolutions": [{"target": ["work", "law1"], "policy": "dynamic", "method": "anaphora", "confidence": 0.8,
+                      "status": "candidate", "selected": true}]},
+    {"from": ["law2", "2026-01-01", "dieu-3"], "raw_text": "khoản 2 Điều 3 của Luật Lao động mẫu", "context": "law_name",
+     "resolutions": [
+       {"target": ["work", "law1"], "path": "dieu-3/khoan-2", "policy": "static", "method": "fuzzy_name", "confidence": 0.7,
+        "status": "candidate", "rank": 1, "selected": true, "resolved_as_of": "2025-12-31"},
+       {"target": ["work", "law2"], "path": "dieu-3", "policy": "dynamic", "method": "fuzzy_name", "confidence": 0.3,
+        "status": "candidate", "rank": 2, "selected": false}
+     ]}
+  ],
+  "applicability_rules": [
+    {"provision": ["law2", "2026-01-01", "dieu-50"], "applies_to": "law1", "condition": "contract_concluded_before",
+     "text": "Hợp đồng lao động mẫu đã giao kết trước ngày Luật này có hiệu lực thì tiếp tục thực hiện theo Luật số 901/2030/QH99.",
+     "fact_date_before": "2026-01-01", "governing_version": ["law1", "2023-07-01"], "status": "candidate"}
+  ]
+}

@@ -71,7 +71,7 @@ def test_repeal_sentence_names_only_the_real_subjects() -> None:
     }
     partial = [r for r in meta.relationships if r.scope is not None]
     assert [(r.relationship_type, r.target_document_number, r.scope) for r in partial] == [
-        (RelationshipType.REPEALS, "39/2009/QH12", "khoản 2 Điều 17")
+        (RelationshipType.PARTIALLY_REPEALS, "39/2009/QH12", "khoản 2 Điều 17")
     ]
 
 

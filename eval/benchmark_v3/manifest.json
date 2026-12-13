@@ -1,0 +1,228 @@
+{
+  "name": "vietlaw-bench",
+  "version": "3.0.0",
+  "created": "2026-11-29",
+  "reference_date": "2026-11-29",
+  "files": {
+    "eval/benchmark_v3/dev.jsonl": {
+      "role": "end_to_end",
+      "exposure": "dev",
+      "sha256": "d05b7c6638694ba790765cc31a33105d8d5de0e893d60a013bc2986216b9ab10",
+      "rows": 14,
+      "categories": {
+        "ambiguous": 1,
+        "amendment_history": 1,
+        "conflicting_sources": 1,
+        "cross_document": 1,
+        "current_status": 1,
+        "definition": 1,
+        "exact_citation": 1,
+        "historical_as_of": 1,
+        "insufficient_evidence": 1,
+        "multi_provision": 1,
+        "out_of_scope": 1,
+        "repeal_replacement": 1,
+        "semantic_search": 1,
+        "version_comparison": 1
+      }
+    },
+    "eval/benchmark_v3/test.jsonl": {
+      "role": "end_to_end",
+      "exposure": "test",
+      "sha256": "01dfdb778139b13ac4d0d2e169d6e978d46de8dd91f951f68fcba1ac5ae95dbe",
+      "rows": 28,
+      "categories": {
+        "ambiguous": 2,
+        "amendment_history": 2,
+        "conflicting_sources": 2,
+        "cross_document": 2,
+        "current_status": 2,
+        "definition": 2,
+        "exact_citation": 2,
+        "historical_as_of": 2,
+        "insufficient_evidence": 2,
+        "multi_provision": 2,
+        "out_of_scope": 2,
+        "repeal_replacement": 2,
+        "semantic_search": 2,
+        "version_comparison": 2
+      }
+    },
+    "eval/benchmark_v3/temporal.jsonl": {
+      "role": "temporal",
+      "exposure": "gold",
+      "sha256": "9d070fd8bfd63cea8ce445b2ea9f3e6ebebc29930c2cd438bab8978fc1400eef",
+      "rows": 21,
+      "categories": {}
+    },
+    "eval/benchmark_v3/relationships.jsonl": {
+      "role": "relationships",
+      "exposure": "gold",
+      "sha256": "3a3015f022ebb30bfea37555405db147c509986bc389ef857f1c9a9ca4e522cc",
+      "rows": 15,
+      "categories": {}
+    },
+    "eval/citations/gold.jsonl": {
+      "role": "citation_resolution",
+      "exposure": "gold",
+      "sha256": "c0c90657a2969acf57d3704d8121403cf48c7268f31b82e2d30a170b0ec504c1",
+      "rows": 27,
+      "categories": {}
+    },
+    "eval/retrieval_v2/dev.jsonl": {
+      "role": "retrieval",
+      "exposure": "dev",
+      "sha256": "152002de7dffe86648516b36199e5fe8ee309ccfabf118b0753f198b95b34655",
+      "rows": 40,
+      "categories": {
+        "ambiguous": 2,
+        "amend_repeal": 2,
+        "definition": 2,
+        "document_number": 2,
+        "entity_alias": 3,
+        "exact_citation": 4,
+        "multi_provision": 2,
+        "named_old_law": 2,
+        "no_accent": 3,
+        "not_yet_effective": 1,
+        "out_of_corpus": 2,
+        "semantic": 7,
+        "temporal_change": 1,
+        "temporal_current": 3,
+        "temporal_historical": 4
+      }
+    },
+    "eval/retrieval_v2/test.jsonl": {
+      "role": "retrieval",
+      "exposure": "test",
+      "sha256": "2528f067663af4f0e99e1288a6fb83e77dccfe728bc74157e87ca4256d47d3b5",
+      "rows": 96,
+      "categories": {
+        "ambiguous": 4,
+        "amend_repeal": 5,
+        "definition": 5,
+        "document_number": 6,
+        "entity_alias": 8,
+        "exact_citation": 10,
+        "multi_provision": 5,
+        "named_old_law": 5,
+        "no_accent": 5,
+        "not_yet_effective": 2,
+        "out_of_corpus": 3,
+        "semantic": 15,
+        "temporal_change": 5,
+        "temporal_current": 8,
+        "temporal_historical": 10
+      }
+    },
+    "eval/retrieval_v2/change_v2.jsonl": {
+      "role": "retrieval",
+      "exposure": "dev",
+      "sha256": "cba2c87e06bc8a1dac7e3edbf1efdea39795687e1ccaa738cb76bfcc31132abe",
+      "rows": 8,
+      "categories": {
+        "temporal_change": 8
+      }
+    },
+    "eval/benchmark_v1_dev.jsonl": {
+      "role": "agent_v1",
+      "exposure": "dev",
+      "sha256": "5f16b3fafe8c75700afcdd7179dbf13763aff79f3b2a32e4bf867d8ce241e9e6",
+      "rows": 24,
+      "categories": {
+        "ambiguous": 2,
+        "amendment_detection": 2,
+        "comparison": 2,
+        "conflicting_source": 2,
+        "exact_citation": 2,
+        "historical": 2,
+        "insufficient_evidence": 2,
+        "latest_law": 2,
+        "multi_provision": 2,
+        "prompt_injection": 2,
+        "repeal_detection": 2,
+        "simple_lookup": 2
+      }
+    },
+    "eval/benchmark_v1_test.jsonl": {
+      "role": "agent_v1",
+      "exposure": "dev",
+      "sha256": "8686693ea2983729a6e95bd4bb59b513a535895cfa220133796152f909e65a66",
+      "rows": 24,
+      "categories": {
+        "ambiguous": 2,
+        "amendment_detection": 2,
+        "comparison": 2,
+        "conflicting_source": 2,
+        "exact_citation": 2,
+        "historical": 2,
+        "insufficient_evidence": 2,
+        "latest_law": 2,
+        "multi_provision": 2,
+        "prompt_injection": 2,
+        "repeal_detection": 2,
+        "simple_lookup": 2
+      }
+    },
+    "eval/alignment_gold_v0.jsonl": {
+      "role": "alignment",
+      "exposure": "gold",
+      "sha256": "d062842702b56c87226b57cff71d8b047b9bababda62e2f2152ea5cd898c622f",
+      "rows": 30,
+      "categories": {
+        "changed_heading": 11,
+        "no_counterpart": 4,
+        "same_heading": 15
+      }
+    },
+    "eval/retrieval_smoke_v0.jsonl": {
+      "role": "retrieval_gate",
+      "exposure": "dev",
+      "sha256": "f33bd677a548ef59fc9ebd601ce85179a0aca377d989a28bb15cd0a1a06ce766",
+      "rows": 30,
+      "categories": {
+        "exact_citation": 4,
+        "historical": 4,
+        "latest_law": 5,
+        "lookup": 15,
+        "no_diacritics": 2
+      }
+    },
+    "eval/agent_demo_v0.jsonl": {
+      "role": "agent_gate",
+      "exposure": "dev",
+      "sha256": "8999a486c28092c3e43db0293344378e4e8252b6a4d9671a44a49d09328759fb",
+      "rows": 7,
+      "categories": {
+        "UC1": 1,
+        "UC2": 2,
+        "UC3": 1,
+        "UC4": 1,
+        "UC5": 1,
+        "insufficient_evidence": 1
+      }
+    }
+  },
+  "test_runs": [
+    {
+      "at": "2026-11-29T10:24:10+00:00",
+      "purpose": "ladder",
+      "result": "m7_ladder_test_20261129T102410.json"
+    },
+    {
+      "at": "2026-11-29T10:25:04+00:00",
+      "purpose": "run:retrieval:R4",
+      "result": "m7_run_test_20261129T102504.json"
+    },
+    {
+      "at": "2026-11-29T13:44:50+00:00",
+      "purpose": "answers:agent",
+      "result": "m7_answers_test_20261129T134450.json"
+    },
+    {
+      "at": "2026-11-29T14:11:48+00:00",
+      "purpose": "answers:agent",
+      "result": "m7_answers_test_20261129T141148.json"
+    }
+  ]
+}

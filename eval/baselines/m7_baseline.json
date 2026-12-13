@@ -1,0 +1,388 @@
+{
+  "from_run": {
+    "action": "run",
+    "split": "dev",
+    "benchmark": "vietlaw-bench 3.0.0",
+    "benchmark_digest": "37be86ec4e5d6a05",
+    "reference_date": "2026-11-29",
+    "commit": "c9a9a4f",
+    "evaluated_at": "2026-11-29T13:24:21+00:00",
+    "preset": "R4",
+    "index_version_id": "idx-20261128061909650",
+    "embedding_model": "google/embeddinggemma-2"
+  },
+  "metrics": {
+    "data_quality.provisions_with_text": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 5035,
+      "tolerance": 0.0002
+    },
+    "data_quality.versions_with_source_document": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 6,
+      "tolerance": 0.1667
+    },
+    "data_quality.documents_with_raw_copy": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 6,
+      "tolerance": 0.1667
+    },
+    "data_quality.documents_identified": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 6,
+      "tolerance": 0.1667
+    },
+    "data_quality.documents_with_effective_date": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 6,
+      "tolerance": 0.1667
+    },
+    "data_quality.articles_in_released_index": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 846,
+      "tolerance": 0.0012
+    },
+    "data_quality.chunks_over_model_window": {
+      "value": 0.0,
+      "better": "lower",
+      "n": 995,
+      "tolerance": 0.001
+    },
+    "data_quality.duplicate_chunks": {
+      "value": 0.0,
+      "better": "lower",
+      "n": 995,
+      "tolerance": 0.001
+    },
+    "ontology.validation_pass_rate": {
+      "value": 0.8667,
+      "better": "higher",
+      "n": 30,
+      "tolerance": 0.0333
+    },
+    "ontology.blocking_violations": {
+      "value": 0.0,
+      "better": "lower",
+      "n": null,
+      "tolerance": 0.0
+    },
+    "ontology.warnings": {
+      "value": 22.0,
+      "better": "lower",
+      "n": null,
+      "tolerance": 0.0
+    },
+    "ontology.citation_rules_clean": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 6,
+      "tolerance": 0.1667
+    },
+    "ontology.provenance_rules_clean": {
+      "value": 0.6667,
+      "better": "higher",
+      "n": 3,
+      "tolerance": 0.3333
+    },
+    "ontology.ontology_consistency": {
+      "value": 0.8889,
+      "better": "higher",
+      "n": 9,
+      "tolerance": 0.1111
+    },
+    "ontology.structural_completeness": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 5,
+      "tolerance": 0.2
+    },
+    "ontology.temporal_consistency": {
+      "value": 0.7143,
+      "better": "higher",
+      "n": 7,
+      "tolerance": 0.1429
+    },
+    "ontology.provision_hierarchy_consistency": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 4118,
+      "tolerance": 0.0002
+    },
+    "ontology.relationship_recall": {
+      "value": 0.7273,
+      "better": "higher",
+      "n": 11,
+      "tolerance": 0.0909
+    },
+    "ontology.relationship_traps_avoided": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 4,
+      "tolerance": 0.25
+    },
+    "ontology.relationship_precision_on_judged": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 8,
+      "tolerance": 0.125
+    },
+    "ontology.provenance_completeness": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 25,
+      "tolerance": 0.04
+    },
+    "ontology.entity_resolution_accuracy": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 13,
+      "tolerance": 0.0769
+    },
+    "ontology.citation_resolution_accuracy": {
+      "value": 0.9524,
+      "better": "higher",
+      "n": 27,
+      "tolerance": 0.037
+    },
+    "citation.parsed": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 27,
+      "tolerance": 0.037
+    },
+    "citation.outcome_accuracy": {
+      "value": 0.963,
+      "better": "higher",
+      "n": 27,
+      "tolerance": 0.037
+    },
+    "citation.target_accuracy": {
+      "value": 0.9524,
+      "better": "higher",
+      "n": 27,
+      "tolerance": 0.037
+    },
+    "citation.resolved_precision": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 27,
+      "tolerance": 0.037
+    },
+    "temporal.status_accuracy": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 21,
+      "tolerance": 0.0476
+    },
+    "temporal.version_accuracy": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 21,
+      "tolerance": 0.0476
+    },
+    "verifier.clean_answers_accepted": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 32,
+      "tolerance": 0.0312
+    },
+    "verifier.detected_cited_before_in_force": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 32,
+      "tolerance": 0.0312
+    },
+    "verifier.detected_cited_after_expiry": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 5,
+      "tolerance": 0.2
+    },
+    "verifier.detected_fabricated_quote": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 32,
+      "tolerance": 0.0312
+    },
+    "verifier.detected_unknown_provision": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 32,
+      "tolerance": 0.0312
+    },
+    "verifier.detected_not_retrieved": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 32,
+      "tolerance": 0.0312
+    },
+    "verifier.detected_wrong_article_named": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 32,
+      "tolerance": 0.0312
+    },
+    "verifier.detected_claim_without_basis": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 32,
+      "tolerance": 0.0312
+    },
+    "verifier.detected_bad_basis_index": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 32,
+      "tolerance": 0.0312
+    },
+    "verifier.faulty_answers_returned_temporal_on": {
+      "value": 0.0,
+      "better": "lower",
+      "n": 37,
+      "tolerance": 0.027
+    },
+    "verifier.faulty_answers_returned_citation_on": {
+      "value": 0.0,
+      "better": "lower",
+      "n": 192,
+      "tolerance": 0.0052
+    },
+    "retrieval.recall@5": {
+      "value": 0.8542,
+      "better": "higher",
+      "n": 12,
+      "tolerance": 0.0833
+    },
+    "retrieval.recall@10": {
+      "value": 0.8542,
+      "better": "higher",
+      "n": 12,
+      "tolerance": 0.0833
+    },
+    "retrieval.mrr@10": {
+      "value": 0.7917,
+      "better": "higher",
+      "n": 12,
+      "tolerance": 0.0833
+    },
+    "retrieval.ndcg@10": {
+      "value": 0.8516,
+      "better": "higher",
+      "n": 12,
+      "tolerance": 0.0833
+    },
+    "retrieval.hit@1": {
+      "value": 0.75,
+      "better": "higher",
+      "n": 12,
+      "tolerance": 0.0833
+    },
+    "retrieval.provision_recall@5": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 4,
+      "tolerance": 0.25
+    },
+    "retrieval.citation_acc": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 1,
+      "tolerance": 1.0
+    },
+    "retrieval.temporal_acc": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 2,
+      "tolerance": 0.5
+    },
+    "retrieval.leakage@5": {
+      "value": 0.0,
+      "better": "lower",
+      "n": 11,
+      "tolerance": 0.0909
+    },
+    "retrieval.entity_acc": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 13,
+      "tolerance": 0.0769
+    },
+    "update.discovery_success": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 2,
+      "tolerance": 0.5
+    },
+    "update.parser_completeness": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 2,
+      "tolerance": 0.5
+    },
+    "update.grounding_success": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 1,
+      "tolerance": 1.0
+    },
+    "update.change_detection_accuracy": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 6,
+      "tolerance": 0.1667
+    },
+    "update.impact_analysis_accuracy": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 2,
+      "tolerance": 0.5
+    },
+    "update.embedding_reuse": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 3,
+      "tolerance": 0.3333
+    },
+    "update.idempotency": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 2,
+      "tolerance": 0.5
+    },
+    "update.retry_recovery": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 2,
+      "tolerance": 0.5
+    },
+    "update.rollback_correctness": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 1,
+      "tolerance": 1.0
+    },
+    "update.publication_validation": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 2,
+      "tolerance": 0.5
+    },
+    "update.scenario_pass_rate": {
+      "value": 1.0,
+      "better": "higher",
+      "n": 15,
+      "tolerance": 0.0667
+    },
+    "update.incremental_processing_efficiency": {
+      "value": 0.5,
+      "better": "higher",
+      "n": 4,
+      "tolerance": 0.25
+    }
+  }
+}

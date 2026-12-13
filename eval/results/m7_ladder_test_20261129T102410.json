@@ -1,0 +1,2848 @@
+{
+  "meta": {
+    "action": "ladder",
+    "split": "test",
+    "benchmark": "vietlaw-bench 3.0.0",
+    "benchmark_digest": "37be86ec4e5d6a05",
+    "reference_date": "2026-11-29",
+    "commit": "c9a9a4f",
+    "evaluated_at": "2026-11-29T10:24:10+00:00",
+    "embedding_model": "google/embeddinggemma-2",
+    "rerank": false,
+    "queries": 28
+  },
+  "arms": [
+    {
+      "arm": "A0",
+      "label": "Basic RAG: dense only, no date filter",
+      "skipped": null,
+      "metrics": {
+        "recall@5": {
+          "value": 0.6739,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5217,
+            0.8261
+          ],
+          "note": null
+        },
+        "recall@10": {
+          "value": 0.8261,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.6957,
+            0.9348
+          ],
+          "note": null
+        },
+        "mrr@10": {
+          "value": 0.5469,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.3986,
+            0.7027
+          ],
+          "note": null
+        },
+        "ndcg@10": {
+          "value": 0.6076,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.4871,
+            0.7305
+          ],
+          "note": null
+        },
+        "hit@1": {
+          "value": 0.3478,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.1739,
+            0.5652
+          ],
+          "note": null
+        },
+        "provision_recall@5": {
+          "value": 0.7143,
+          "n": 7,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.4286,
+            1.0
+          ],
+          "note": null
+        },
+        "citation_acc": {
+          "value": 0.0,
+          "n": 2,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "note": null
+        },
+        "temporal_acc": {
+          "value": 0.5,
+          "n": 4,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.0,
+            1.0
+          ],
+          "note": null
+        },
+        "leakage@5": {
+          "value": 0.2667,
+          "n": 21,
+          "better": "lower",
+          "unit": "share",
+          "interval": [
+            0.1619,
+            0.381
+          ],
+          "note": null
+        },
+        "entity_acc": {
+          "value": 0.5385,
+          "n": 26,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.3462,
+            0.7308
+          ],
+          "note": null
+        },
+        "latency_p50_ms": {
+          "value": 215.2488,
+          "n": 28,
+          "better": "lower",
+          "unit": "ms",
+          "interval": null,
+          "note": null
+        },
+        "latency_p95_ms": {
+          "value": 305.1367,
+          "n": 28,
+          "better": "lower",
+          "unit": "ms",
+          "interval": null,
+          "note": null
+        }
+      },
+      "failure_kinds": {
+        "wrong_version": 1,
+        "ranked_low": 3,
+        "incomplete": 3
+      },
+      "failed_ids": [
+        "amb-02",
+        "cit-03",
+        "cmp-03",
+        "mp-02",
+        "rep-03",
+        "sem-03",
+        "xd-02"
+      ]
+    },
+    {
+      "arm": "A1",
+      "label": "+ lexical search (hybrid, RRF)",
+      "skipped": null,
+      "metrics": {
+        "recall@5": {
+          "value": 0.587,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.4348,
+            0.7391
+          ],
+          "note": null
+        },
+        "recall@10": {
+          "value": 0.7391,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.587,
+            0.8696
+          ],
+          "note": null
+        },
+        "mrr@10": {
+          "value": 0.5703,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.4014,
+            0.7333
+          ],
+          "note": null
+        },
+        "ndcg@10": {
+          "value": 0.5822,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.4471,
+            0.7143
+          ],
+          "note": null
+        },
+        "hit@1": {
+          "value": 0.4348,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.2174,
+            0.6522
+          ],
+          "note": null
+        },
+        "provision_recall@5": {
+          "value": 0.7143,
+          "n": 7,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.4286,
+            1.0
+          ],
+          "note": null
+        },
+        "citation_acc": {
+          "value": 0.0,
+          "n": 2,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "note": null
+        },
+        "temporal_acc": {
+          "value": 0.5,
+          "n": 4,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.0,
+            1.0
+          ],
+          "note": null
+        },
+        "leakage@5": {
+          "value": 0.2095,
+          "n": 21,
+          "better": "lower",
+          "unit": "share",
+          "interval": [
+            0.1143,
+            0.3048
+          ],
+          "note": null
+        },
+        "entity_acc": {
+          "value": 0.5385,
+          "n": 26,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.3462,
+            0.7308
+          ],
+          "note": null
+        },
+        "latency_p50_ms": {
+          "value": 431.9412,
+          "n": 28,
+          "better": "lower",
+          "unit": "ms",
+          "interval": null,
+          "note": null
+        },
+        "latency_p95_ms": {
+          "value": 607.3566,
+          "n": 28,
+          "better": "lower",
+          "unit": "ms",
+          "interval": null,
+          "note": null
+        }
+      },
+      "failure_kinds": {
+        "entity_unresolved": 2,
+        "not_retrieved": 1,
+        "ranked_low": 2,
+        "incomplete": 4,
+        "wrong_version": 1
+      },
+      "failed_ids": [
+        "amb-02",
+        "cit-02",
+        "cit-03",
+        "cmp-03",
+        "his-02",
+        "mp-02",
+        "mp-03",
+        "rep-03",
+        "sem-03",
+        "xd-02"
+      ]
+    },
+    {
+      "arm": "A2",
+      "label": "+ entity / citation resolution",
+      "skipped": null,
+      "metrics": {
+        "recall@5": {
+          "value": 0.6957,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5435,
+            0.8261
+          ],
+          "note": null
+        },
+        "recall@10": {
+          "value": 0.7826,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.6522,
+            0.913
+          ],
+          "note": null
+        },
+        "mrr@10": {
+          "value": 0.6804,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5094,
+            0.8312
+          ],
+          "note": null
+        },
+        "ndcg@10": {
+          "value": 0.6749,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5384,
+            0.7915
+          ],
+          "note": null
+        },
+        "hit@1": {
+          "value": 0.5652,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.3478,
+            0.7391
+          ],
+          "note": null
+        },
+        "provision_recall@5": {
+          "value": 0.8571,
+          "n": 7,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5714,
+            1.0
+          ],
+          "note": null
+        },
+        "citation_acc": {
+          "value": 1.0,
+          "n": 2,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "note": null
+        },
+        "temporal_acc": {
+          "value": 0.5,
+          "n": 4,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.0,
+            1.0
+          ],
+          "note": null
+        },
+        "leakage@5": {
+          "value": 0.2286,
+          "n": 21,
+          "better": "lower",
+          "unit": "share",
+          "interval": [
+            0.1143,
+            0.3619
+          ],
+          "note": null
+        },
+        "entity_acc": {
+          "value": 0.9231,
+          "n": 26,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.8077,
+            1.0
+          ],
+          "note": null
+        },
+        "latency_p50_ms": {
+          "value": 490.3271,
+          "n": 28,
+          "better": "lower",
+          "unit": "ms",
+          "interval": null,
+          "note": null
+        },
+        "latency_p95_ms": {
+          "value": 668.6644,
+          "n": 28,
+          "better": "lower",
+          "unit": "ms",
+          "interval": null,
+          "note": null
+        }
+      },
+      "failure_kinds": {
+        "not_retrieved": 2,
+        "ranked_low": 1,
+        "incomplete": 4
+      },
+      "failed_ids": [
+        "amd-03",
+        "cmp-03",
+        "his-02",
+        "mp-02",
+        "mp-03",
+        "sem-03",
+        "xd-02"
+      ]
+    },
+    {
+      "arm": "A3",
+      "label": "+ ontology lists, concept expansion, definitions",
+      "skipped": null,
+      "metrics": {
+        "recall@5": {
+          "value": 0.6957,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5435,
+            0.8261
+          ],
+          "note": null
+        },
+        "recall@10": {
+          "value": 0.8043,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.6957,
+            0.913
+          ],
+          "note": null
+        },
+        "mrr@10": {
+          "value": 0.6638,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5014,
+            0.8087
+          ],
+          "note": null
+        },
+        "ndcg@10": {
+          "value": 0.6733,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5495,
+            0.7827
+          ],
+          "note": null
+        },
+        "hit@1": {
+          "value": 0.5217,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.3043,
+            0.7391
+          ],
+          "note": null
+        },
+        "provision_recall@5": {
+          "value": 0.8571,
+          "n": 7,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5714,
+            1.0
+          ],
+          "note": null
+        },
+        "citation_acc": {
+          "value": 1.0,
+          "n": 2,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "note": null
+        },
+        "temporal_acc": {
+          "value": 0.25,
+          "n": 4,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.0,
+            0.75
+          ],
+          "note": null
+        },
+        "leakage@5": {
+          "value": 0.2476,
+          "n": 21,
+          "better": "lower",
+          "unit": "share",
+          "interval": [
+            0.1238,
+            0.381
+          ],
+          "note": null
+        },
+        "entity_acc": {
+          "value": 0.9231,
+          "n": 26,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.8077,
+            1.0
+          ],
+          "note": null
+        },
+        "latency_p50_ms": {
+          "value": 468.6502,
+          "n": 28,
+          "better": "lower",
+          "unit": "ms",
+          "interval": null,
+          "note": null
+        },
+        "latency_p95_ms": {
+          "value": 659.422,
+          "n": 28,
+          "better": "lower",
+          "unit": "ms",
+          "interval": null,
+          "note": null
+        }
+      },
+      "failure_kinds": {
+        "ranked_low": 2,
+        "incomplete": 4,
+        "not_retrieved": 1
+      },
+      "failed_ids": [
+        "amd-03",
+        "cmp-03",
+        "his-02",
+        "mp-02",
+        "mp-03",
+        "sem-03",
+        "xd-02"
+      ]
+    },
+    {
+      "arm": "A4",
+      "label": "+ graph expansion",
+      "skipped": null,
+      "metrics": {
+        "recall@5": {
+          "value": 0.6957,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5435,
+            0.8261
+          ],
+          "note": null
+        },
+        "recall@10": {
+          "value": 0.8043,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.6957,
+            0.913
+          ],
+          "note": null
+        },
+        "mrr@10": {
+          "value": 0.6638,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5014,
+            0.8087
+          ],
+          "note": null
+        },
+        "ndcg@10": {
+          "value": 0.6733,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5495,
+            0.7827
+          ],
+          "note": null
+        },
+        "hit@1": {
+          "value": 0.5217,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.3043,
+            0.7391
+          ],
+          "note": null
+        },
+        "provision_recall@5": {
+          "value": 0.8571,
+          "n": 7,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5714,
+            1.0
+          ],
+          "note": null
+        },
+        "citation_acc": {
+          "value": 1.0,
+          "n": 2,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "note": null
+        },
+        "temporal_acc": {
+          "value": 0.25,
+          "n": 4,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.0,
+            0.75
+          ],
+          "note": null
+        },
+        "leakage@5": {
+          "value": 0.2571,
+          "n": 21,
+          "better": "lower",
+          "unit": "share",
+          "interval": [
+            0.1333,
+            0.3905
+          ],
+          "note": null
+        },
+        "entity_acc": {
+          "value": 0.9231,
+          "n": 26,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.8077,
+            1.0
+          ],
+          "note": null
+        },
+        "latency_p50_ms": {
+          "value": 620.1225,
+          "n": 28,
+          "better": "lower",
+          "unit": "ms",
+          "interval": null,
+          "note": null
+        },
+        "latency_p95_ms": {
+          "value": 933.8331,
+          "n": 28,
+          "better": "lower",
+          "unit": "ms",
+          "interval": null,
+          "note": null
+        }
+      },
+      "failure_kinds": {
+        "ranked_low": 2,
+        "incomplete": 4,
+        "not_retrieved": 1
+      },
+      "failed_ids": [
+        "amd-03",
+        "cmp-03",
+        "his-02",
+        "mp-02",
+        "mp-03",
+        "sem-03",
+        "xd-02"
+      ]
+    },
+    {
+      "arm": "A5",
+      "label": "A4 + cross-encoder reranking",
+      "skipped": "reranking not requested (--rerank; ~30 s/query)"
+    },
+    {
+      "arm": "A6",
+      "label": "A4 + temporal filter (the default pipeline)",
+      "skipped": null,
+      "metrics": {
+        "recall@5": {
+          "value": 0.7174,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5652,
+            0.8478
+          ],
+          "note": null
+        },
+        "recall@10": {
+          "value": 0.8043,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.6739,
+            0.913
+          ],
+          "note": null
+        },
+        "mrr@10": {
+          "value": 0.778,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.633,
+            0.912
+          ],
+          "note": null
+        },
+        "ndcg@10": {
+          "value": 0.7549,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.6315,
+            0.8674
+          ],
+          "note": null
+        },
+        "hit@1": {
+          "value": 0.6957,
+          "n": 23,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5217,
+            0.8696
+          ],
+          "note": null
+        },
+        "provision_recall@5": {
+          "value": 0.8571,
+          "n": 7,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5714,
+            1.0
+          ],
+          "note": null
+        },
+        "citation_acc": {
+          "value": 1.0,
+          "n": 2,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "note": null
+        },
+        "temporal_acc": {
+          "value": 0.75,
+          "n": 4,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.25,
+            1.0
+          ],
+          "note": null
+        },
+        "leakage@5": {
+          "value": 0.0667,
+          "n": 21,
+          "better": "lower",
+          "unit": "share",
+          "interval": [
+            0.0,
+            0.1714
+          ],
+          "note": null
+        },
+        "entity_acc": {
+          "value": 0.9231,
+          "n": 26,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.8077,
+            1.0
+          ],
+          "note": null
+        },
+        "latency_p50_ms": {
+          "value": 537.8333,
+          "n": 28,
+          "better": "lower",
+          "unit": "ms",
+          "interval": null,
+          "note": null
+        },
+        "latency_p95_ms": {
+          "value": 1037.6716,
+          "n": 28,
+          "better": "lower",
+          "unit": "ms",
+          "interval": null,
+          "note": null
+        }
+      },
+      "failure_kinds": {
+        "ranked_low": 2,
+        "not_retrieved": 1,
+        "incomplete": 2
+      },
+      "failed_ids": [
+        "cmp-03",
+        "mp-03",
+        "rep-03",
+        "sem-03",
+        "xd-02"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "from": "A0",
+      "to": "A1",
+      "recall@5": {
+        "diff": -0.08695652173913043,
+        "low": -0.2391304347826087,
+        "high": 0.043478260869565216,
+        "n": 23,
+        "wins": 2,
+        "losses": 4
+      },
+      "recall@10": {
+        "diff": -0.08695652173913043,
+        "low": -0.21739130434782608,
+        "high": 0.021739130434782608,
+        "n": 23,
+        "wins": 1,
+        "losses": 4
+      },
+      "mrr@10": {
+        "diff": 0.02342995169082126,
+        "low": -0.11932367149758454,
+        "high": 0.1630434782608696,
+        "n": 23,
+        "wins": 6,
+        "losses": 6
+      },
+      "ndcg@10": {
+        "diff": -0.02534741244115373,
+        "low": -0.12260637733899331,
+        "high": 0.06769046139887909,
+        "n": 23,
+        "wins": 7,
+        "losses": 7
+      },
+      "provision_recall@5": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 7,
+        "wins": 0,
+        "losses": 0
+      },
+      "citation_acc": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 2,
+        "wins": 0,
+        "losses": 0
+      },
+      "entity_acc": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 26,
+        "wins": 0,
+        "losses": 0
+      },
+      "temporal_acc": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 4,
+        "wins": 0,
+        "losses": 0
+      },
+      "leakage@5": {
+        "diff": -0.05714285714285714,
+        "low": -0.12380952380952381,
+        "high": 5.28677630773884e-18,
+        "n": 21,
+        "wins": 2,
+        "losses": 6
+      }
+    },
+    {
+      "from": "A1",
+      "to": "A2",
+      "recall@5": {
+        "diff": 0.10869565217391304,
+        "low": -0.021739130434782608,
+        "high": 0.2608695652173913,
+        "n": 23,
+        "wins": 3,
+        "losses": 1
+      },
+      "recall@10": {
+        "diff": 0.043478260869565216,
+        "low": -0.08695652173913043,
+        "high": 0.17391304347826086,
+        "n": 23,
+        "wins": 2,
+        "losses": 1
+      },
+      "mrr@10": {
+        "diff": 0.11014492753623188,
+        "low": -0.06231884057971015,
+        "high": 0.28405797101449276,
+        "n": 23,
+        "wins": 5,
+        "losses": 1
+      },
+      "ndcg@10": {
+        "diff": 0.09268361937576097,
+        "low": -0.05962987604595964,
+        "high": 0.2525521297049355,
+        "n": 23,
+        "wins": 5,
+        "losses": 1
+      },
+      "provision_recall@5": {
+        "diff": 0.14285714285714285,
+        "low": 0.0,
+        "high": 0.42857142857142855,
+        "n": 7,
+        "wins": 1,
+        "losses": 0
+      },
+      "citation_acc": {
+        "diff": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 2,
+        "wins": 2,
+        "losses": 0
+      },
+      "entity_acc": {
+        "diff": 0.38461538461538464,
+        "low": 0.19230769230769232,
+        "high": 0.5769230769230769,
+        "n": 26,
+        "wins": 10,
+        "losses": 0
+      },
+      "temporal_acc": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 4,
+        "wins": 0,
+        "losses": 0
+      },
+      "leakage@5": {
+        "diff": 0.019047619047619046,
+        "low": -0.028571428571428574,
+        "high": 0.0857142857142857,
+        "n": 21,
+        "wins": 1,
+        "losses": 1
+      }
+    },
+    {
+      "from": "A2",
+      "to": "A3",
+      "recall@5": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 23,
+        "wins": 0,
+        "losses": 0
+      },
+      "recall@10": {
+        "diff": 0.021739130434782608,
+        "low": 0.0,
+        "high": 0.06521739130434782,
+        "n": 23,
+        "wins": 1,
+        "losses": 0
+      },
+      "mrr@10": {
+        "diff": -0.016666666666666666,
+        "low": -0.06739130434782609,
+        "high": 0.017391304347826087,
+        "n": 23,
+        "wins": 1,
+        "losses": 2
+      },
+      "ndcg@10": {
+        "diff": -0.0016303615308960486,
+        "low": -0.040942882406348455,
+        "high": 0.037220076500760084,
+        "n": 23,
+        "wins": 1,
+        "losses": 2
+      },
+      "provision_recall@5": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 7,
+        "wins": 0,
+        "losses": 0
+      },
+      "citation_acc": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 2,
+        "wins": 0,
+        "losses": 0
+      },
+      "entity_acc": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 26,
+        "wins": 0,
+        "losses": 0
+      },
+      "temporal_acc": {
+        "diff": -0.25,
+        "low": -0.75,
+        "high": 0.0,
+        "n": 4,
+        "wins": 0,
+        "losses": 1
+      },
+      "leakage@5": {
+        "diff": 0.01904761904761905,
+        "low": 0.0,
+        "high": 0.05714285714285715,
+        "n": 21,
+        "wins": 1,
+        "losses": 0
+      }
+    },
+    {
+      "from": "A3",
+      "to": "A4",
+      "recall@5": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 23,
+        "wins": 0,
+        "losses": 0
+      },
+      "recall@10": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 23,
+        "wins": 0,
+        "losses": 0
+      },
+      "mrr@10": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 23,
+        "wins": 0,
+        "losses": 0
+      },
+      "ndcg@10": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 23,
+        "wins": 0,
+        "losses": 0
+      },
+      "provision_recall@5": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 7,
+        "wins": 0,
+        "losses": 0
+      },
+      "citation_acc": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 2,
+        "wins": 0,
+        "losses": 0
+      },
+      "entity_acc": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 26,
+        "wins": 0,
+        "losses": 0
+      },
+      "temporal_acc": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 4,
+        "wins": 0,
+        "losses": 0
+      },
+      "leakage@5": {
+        "diff": 0.009523809523809525,
+        "low": 0.0,
+        "high": 0.028571428571428574,
+        "n": 21,
+        "wins": 1,
+        "losses": 0
+      }
+    },
+    {
+      "from": "A4",
+      "to": "A6",
+      "recall@5": {
+        "diff": 0.021739130434782608,
+        "low": -0.13043478260869565,
+        "high": 0.17391304347826086,
+        "n": 23,
+        "wins": 4,
+        "losses": 3
+      },
+      "recall@10": {
+        "diff": 0.0,
+        "low": -0.13043478260869565,
+        "high": 0.10869565217391304,
+        "n": 23,
+        "wins": 3,
+        "losses": 2
+      },
+      "mrr@10": {
+        "diff": 0.11418219461697722,
+        "low": 0.02142857142857143,
+        "high": 0.23519668737060043,
+        "n": 23,
+        "wins": 7,
+        "losses": 3
+      },
+      "ndcg@10": {
+        "diff": 0.08158183371028067,
+        "low": 0.00017500941299745883,
+        "high": 0.17890464263842973,
+        "n": 23,
+        "wins": 10,
+        "losses": 3
+      },
+      "provision_recall@5": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 7,
+        "wins": 0,
+        "losses": 0
+      },
+      "citation_acc": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 2,
+        "wins": 0,
+        "losses": 0
+      },
+      "entity_acc": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 26,
+        "wins": 0,
+        "losses": 0
+      },
+      "temporal_acc": {
+        "diff": 0.5,
+        "low": 0.0,
+        "high": 1.0,
+        "n": 4,
+        "wins": 2,
+        "losses": 0
+      },
+      "leakage@5": {
+        "diff": -0.19047619047619047,
+        "low": -0.3238095238095238,
+        "high": -0.047619047619047616,
+        "n": 21,
+        "wins": 1,
+        "losses": 11
+      }
+    }
+  ],
+  "verifier": {
+    "name": "verifier",
+    "skipped": null,
+    "duration_s": 0.17,
+    "metrics": {
+      "clean_answers_accepted": {
+        "value": 1.0,
+        "n": 32,
+        "better": "higher",
+        "unit": "share",
+        "interval": [
+          0.8928,
+          1.0
+        ],
+        "note": "1 - false-alarm rate"
+      },
+      "detected_cited_before_in_force": {
+        "value": 1.0,
+        "n": 32,
+        "better": "higher",
+        "unit": "share",
+        "interval": [
+          0.8928,
+          1.0
+        ],
+        "note": null
+      },
+      "detected_cited_after_expiry": {
+        "value": 1.0,
+        "n": 5,
+        "better": "higher",
+        "unit": "share",
+        "interval": [
+          0.5655,
+          1.0
+        ],
+        "note": null
+      },
+      "detected_fabricated_quote": {
+        "value": 1.0,
+        "n": 32,
+        "better": "higher",
+        "unit": "share",
+        "interval": [
+          0.8928,
+          1.0
+        ],
+        "note": null
+      },
+      "detected_unknown_provision": {
+        "value": 1.0,
+        "n": 32,
+        "better": "higher",
+        "unit": "share",
+        "interval": [
+          0.8928,
+          1.0
+        ],
+        "note": null
+      },
+      "detected_not_retrieved": {
+        "value": 1.0,
+        "n": 32,
+        "better": "higher",
+        "unit": "share",
+        "interval": [
+          0.8928,
+          1.0
+        ],
+        "note": null
+      },
+      "detected_wrong_article_named": {
+        "value": 1.0,
+        "n": 32,
+        "better": "higher",
+        "unit": "share",
+        "interval": [
+          0.8928,
+          1.0
+        ],
+        "note": null
+      },
+      "detected_claim_without_basis": {
+        "value": 1.0,
+        "n": 32,
+        "better": "higher",
+        "unit": "share",
+        "interval": [
+          0.8928,
+          1.0
+        ],
+        "note": null
+      },
+      "detected_bad_basis_index": {
+        "value": 1.0,
+        "n": 32,
+        "better": "higher",
+        "unit": "share",
+        "interval": [
+          0.8928,
+          1.0
+        ],
+        "note": null
+      },
+      "faulty_answers_returned_temporal_off": {
+        "value": 1.0,
+        "n": 37,
+        "better": "info",
+        "unit": "share",
+        "interval": [
+          0.9059,
+          1.0
+        ],
+        "note": null
+      },
+      "faulty_answers_returned_temporal_on": {
+        "value": 0.0,
+        "n": 37,
+        "better": "lower",
+        "unit": "share",
+        "interval": [
+          0.0,
+          0.0941
+        ],
+        "note": null
+      },
+      "faulty_answers_returned_citation_off": {
+        "value": 1.0,
+        "n": 192,
+        "better": "info",
+        "unit": "share",
+        "interval": [
+          0.9804,
+          1.0
+        ],
+        "note": null
+      },
+      "faulty_answers_returned_citation_on": {
+        "value": 0.0,
+        "n": 192,
+        "better": "lower",
+        "unit": "share",
+        "interval": [
+          0.0,
+          0.0196
+        ],
+        "note": null
+      }
+    },
+    "failures": [],
+    "notes": [
+      "Faults are synthetic and single: one known defect per answer. Real model errors are messier (a paraphrase that changes meaning passes a verbatim-quote check on a different sentence), so 100% here is a floor on what the verifier must do, not proof that returned answers are right."
+    ],
+    "details": {
+      "injected": {
+        "cited_before_in_force": 32,
+        "cited_after_expiry": 5,
+        "fabricated_quote": 32,
+        "unknown_provision": 32,
+        "not_retrieved": 32,
+        "wrong_article_named": 32,
+        "claim_without_basis": 32,
+        "bad_basis_index": 32
+      }
+    }
+  },
+  "per_query": {
+    "A0": {
+      "cit-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714574,
+        "hit@1": 0.0,
+        "citation_acc": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "cit-03": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@1": 0.0,
+        "provision_recall@5": 0.0,
+        "citation_acc": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "sem-02": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9243382314975351,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "sem-03": {
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "mrr@10": 0.16666666666666666,
+        "ndcg@10": 0.2943107231069255,
+        "hit@1": 0.0,
+        "provision_recall@5": 0.0,
+        "leakage@5": 0.8,
+        "entity_acc": 1.0
+      },
+      "cur-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.6885288809404666,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "cur-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "his-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.4306765580733931,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "his-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714574,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "leakage@5": 0.6,
+        "entity_acc": 1.0
+      },
+      "cmp-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6934264036172708,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 0.0
+      },
+      "cmp-03": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.26406812257259094,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 0.0
+      },
+      "amd-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.2,
+        "entity_acc": 0.0
+      },
+      "amd-03": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.41311732856427996,
+        "hit@1": 0.0,
+        "leakage@5": 0.6,
+        "entity_acc": 0.0
+      },
+      "rep-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "rep-03": {
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.1,
+        "ndcg@10": 0.2890648263178878,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "xd-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "leakage@5": 0.2,
+        "entity_acc": 0.0
+      },
+      "xd-03": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.41311732856427996,
+        "hit@1": 0.0,
+        "leakage@5": 0.4,
+        "entity_acc": 0.0
+      },
+      "def-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.38685280723454163,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.2,
+        "entity_acc": 1.0
+      },
+      "def-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "mp-02": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.5714285040141098,
+        "hit@1": 0.0,
+        "leakage@5": 0.6,
+        "entity_acc": 1.0
+      },
+      "mp-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8772153153380493,
+        "hit@1": 1.0,
+        "leakage@5": 0.2,
+        "entity_acc": 1.0
+      },
+      "amb-02": {
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "mrr@10": 0.1111111111111111,
+        "ndcg@10": 0.24872141525284142,
+        "hit@1": 0.0,
+        "leakage@5": 0.0
+      },
+      "amb-03": {},
+      "ins-02": {
+        "entity_acc": 1.0
+      },
+      "ins-03": {
+        "entity_acc": 1.0
+      },
+      "con-02": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6042031670319338,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.6,
+        "entity_acc": 1.0
+      },
+      "con-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "oos-02": {
+        "entity_acc": 1.0
+      },
+      "oos-03": {
+        "entity_acc": 1.0
+      }
+    },
+    "A1": {
+      "cit-02": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@1": 0.0,
+        "citation_acc": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "cit-03": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@1": 0.0,
+        "provision_recall@5": 0.0,
+        "citation_acc": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "sem-02": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.4065138679803724,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.6,
+        "entity_acc": 1.0
+      },
+      "sem-03": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@1": 0.0,
+        "provision_recall@5": 0.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "cur-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "cur-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "his-02": {
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.16666666666666666,
+        "ndcg@10": 0.3562071871080222,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "his-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714574,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "cmp-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6934264036172708,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 0.0
+      },
+      "cmp-03": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.26406812257259094,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 0.0
+      },
+      "amd-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "amd-03": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.91311732856428,
+        "hit@1": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 0.0
+      },
+      "rep-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "rep-03": {
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.16666666666666666,
+        "ndcg@10": 0.3562071871080222,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "xd-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "leakage@5": 0.2,
+        "entity_acc": 0.0
+      },
+      "xd-03": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "def-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.5,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "def-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "mp-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "mp-03": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8175295903539446,
+        "hit@1": 1.0,
+        "leakage@5": 0.2,
+        "entity_acc": 1.0
+      },
+      "amb-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.11861329943102608,
+        "hit@1": 0.0,
+        "leakage@5": 0.0
+      },
+      "amb-03": {},
+      "ins-02": {
+        "entity_acc": 1.0
+      },
+      "ins-03": {
+        "entity_acc": 1.0
+      },
+      "con-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6590018048024133,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.6,
+        "entity_acc": 1.0
+      },
+      "con-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "oos-02": {
+        "entity_acc": 1.0
+      },
+      "oos-03": {
+        "entity_acc": 1.0
+      }
+    },
+    "A2": {
+      "cit-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "cit-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "sem-02": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.4065138679803724,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.6,
+        "entity_acc": 1.0
+      },
+      "sem-03": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@1": 0.0,
+        "provision_recall@5": 0.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "cur-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "cur-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "his-02": {
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.16666666666666666,
+        "ndcg@10": 0.3562071871080222,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "his-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714574,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "cmp-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "cmp-03": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.26406812257259094,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "amd-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "amd-03": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@1": 0.0,
+        "leakage@5": 1.0,
+        "entity_acc": 1.0
+      },
+      "rep-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "rep-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.38685280723454163,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "xd-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "xd-03": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "def-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.5,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "def-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "mp-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "mp-03": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8175295903539446,
+        "hit@1": 1.0,
+        "leakage@5": 0.2,
+        "entity_acc": 1.0
+      },
+      "amb-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "leakage@5": 0.0
+      },
+      "amb-03": {},
+      "ins-02": {
+        "entity_acc": 1.0
+      },
+      "ins-03": {
+        "entity_acc": 1.0
+      },
+      "con-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6590018048024133,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.6,
+        "entity_acc": 1.0
+      },
+      "con-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "oos-02": {
+        "entity_acc": 1.0
+      },
+      "oos-03": {
+        "entity_acc": 1.0
+      }
+    },
+    "A3": {
+      "cit-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "cit-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "sem-02": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.4065138679803724,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.6,
+        "entity_acc": 1.0
+      },
+      "sem-03": {
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "mrr@10": 0.16666666666666666,
+        "ndcg@10": 0.2943107231069255,
+        "hit@1": 0.0,
+        "provision_recall@5": 0.0,
+        "leakage@5": 0.8,
+        "entity_acc": 1.0
+      },
+      "cur-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "cur-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "his-02": {
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.16666666666666666,
+        "ndcg@10": 0.3562071871080222,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "his-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714574,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "cmp-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "cmp-03": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.23719771276929622,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "entity_acc": 1.0
+      },
+      "amd-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "amd-03": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@1": 0.0,
+        "leakage@5": 1.0,
+        "entity_acc": 1.0
+      },
+      "rep-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "rep-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.38685280723454163,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "xd-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "xd-03": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.52129602861432,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "def-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.5,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "def-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "mp-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "mp-03": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8175295903539446,
+        "hit@1": 1.0,
+        "leakage@5": 0.2,
+        "entity_acc": 1.0
+      },
+      "amb-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "leakage@5": 0.0
+      },
+      "amb-03": {},
+      "ins-02": {
+        "entity_acc": 1.0
+      },
+      "ins-03": {
+        "entity_acc": 1.0
+      },
+      "con-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6590018048024133,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.6,
+        "entity_acc": 1.0
+      },
+      "con-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "oos-02": {
+        "entity_acc": 1.0
+      },
+      "oos-03": {
+        "entity_acc": 1.0
+      }
+    },
+    "A4": {
+      "cit-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.2,
+        "entity_acc": 1.0
+      },
+      "cit-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "sem-02": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.4065138679803724,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.6,
+        "entity_acc": 1.0
+      },
+      "sem-03": {
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "mrr@10": 0.16666666666666666,
+        "ndcg@10": 0.2943107231069255,
+        "hit@1": 0.0,
+        "provision_recall@5": 0.0,
+        "leakage@5": 0.8,
+        "entity_acc": 1.0
+      },
+      "cur-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "cur-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "his-02": {
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.16666666666666666,
+        "ndcg@10": 0.3562071871080222,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "his-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714574,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "cmp-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "cmp-03": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.23719771276929622,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "entity_acc": 1.0
+      },
+      "amd-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "amd-03": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@1": 0.0,
+        "leakage@5": 1.0,
+        "entity_acc": 1.0
+      },
+      "rep-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "rep-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.38685280723454163,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "xd-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "xd-03": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.52129602861432,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "def-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.5,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "def-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "mp-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "mp-03": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8175295903539446,
+        "hit@1": 1.0,
+        "leakage@5": 0.2,
+        "entity_acc": 1.0
+      },
+      "amb-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "leakage@5": 0.0
+      },
+      "amb-03": {},
+      "ins-02": {
+        "entity_acc": 1.0
+      },
+      "ins-03": {
+        "entity_acc": 1.0
+      },
+      "con-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6590018048024133,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.6,
+        "entity_acc": 1.0
+      },
+      "con-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "oos-02": {
+        "entity_acc": 1.0
+      },
+      "oos-03": {
+        "entity_acc": 1.0
+      }
+    },
+    "A6": {
+      "cit-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "cit-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "sem-02": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.5112209029332552,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "sem-03": {
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "mrr@10": 0.14285714285714285,
+        "ndcg@10": 0.27541155237618664,
+        "hit@1": 0.0,
+        "provision_recall@5": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "cur-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 0.0
+      },
+      "cur-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "his-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.4306765580733931,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "his-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "cmp-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "cmp-03": {
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "mrr@10": 0.16666666666666666,
+        "ndcg@10": 0.21840743681816419,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "amd-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "amd-03": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "leakage@5": 0.6,
+        "entity_acc": 1.0
+      },
+      "rep-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "rep-03": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@1": 0.0,
+        "leakage@5": 0.8,
+        "entity_acc": 1.0
+      },
+      "xd-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "xd-03": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.52129602861432,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "def-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714574,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "def-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "mp-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8503449055347546,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "mp-03": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8315546295836226,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "amb-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "leakage@5": 0.0
+      },
+      "amb-03": {},
+      "ins-02": {
+        "entity_acc": 1.0
+      },
+      "ins-03": {
+        "entity_acc": 1.0
+      },
+      "con-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "con-03": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "oos-02": {
+        "entity_acc": 1.0
+      },
+      "oos-03": {
+        "entity_acc": 1.0
+      }
+    }
+  }
+}

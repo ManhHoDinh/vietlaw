@@ -23,9 +23,11 @@ from vietlaw.db.enums import (
     DocumentRole,
     DocumentType,
     EntityType,
+    FactStatus,
     LegalStatus,
     ProvisionType,
     RelationshipType,
+    TemporalCertainty,
     VersionStatus,
 )
 from vietlaw.ingest import ids
@@ -57,6 +59,25 @@ def _required[T](value: T | None, what: str) -> T:
     if value is None:
         raise ValueError(f"{what} is required at this point of ingestion")
     return value
+
+
+def effective_certainty(meta: DocumentMetadata) -> TemporalCertainty:
+    """The text is the authority: a date it states is STATED even when the source page disagrees (that conflict
+    is kept in the document's issues). "Có hiệu lực kể từ ngày ký" gives a DERIVED date."""
+    if meta.effective_date is None:
+        return TemporalCertainty.UNRESOLVED
+    return TemporalCertainty.DERIVED if meta.effective_on_signing else TemporalCertainty.STATED
+
+
+def _edge_status(relationship_type: RelationshipType, needs_review: bool) -> FactStatus:
+    if relationship_type in {RelationshipType.HAS_VERSION, RelationshipType.ISSUED_BY, RelationshipType.CONTAINS}:
+        return FactStatus.STRUCTURAL
+    return FactStatus.CANDIDATE if needs_review else FactStatus.VALIDATED
+
+
+def hint_conflicts(meta: DocumentMetadata, hints: dict[str, str]) -> list[str]:
+    """Where the source page's metadata disagrees with the text (the text wins; the disagreement is kept)."""
+    return IngestionService._hint_conflicts(meta, hints)  # pyright: ignore[reportPrivateUsage]
 
 
 class IngestOutcome(StrEnum):
@@ -106,7 +127,9 @@ class IngestionService:
 
     # -- entry point -----------------------------------------------------------------------------------
 
-    def ingest(self, raw: RawInput, *, actor: str) -> IngestResult:
+    def ingest(self, raw: RawInput, *, actor: str, hold_identity: str | None = None) -> IngestResult:
+        """Store a document. ``hold_identity`` (a reason) keeps it unattached to any work, for review: the grounding
+        pipeline passes it when identity is uncertain, so an uncertain document is never merged into a work."""
         if not raw.parts:
             raise ValueError("nothing to ingest")
         source = self.session.get(m.LegalSource, raw.source_id)
@@ -132,6 +155,9 @@ class IngestionService:
         issues = [*parsed.warnings, *meta.issues, *self._hint_conflicts(meta, raw.hints)]
 
         if meta.document_number is None or meta.document_type is None:
+            return self._store_unidentified(raw, stored, extracted, text_hash, meta, issues, actor)
+        if hold_identity:
+            issues.append(f"identity held for review: {hold_identity}")
             return self._store_unidentified(raw, stored, extracted, text_hash, meta, issues, actor)
 
         document_id = ids.document_id(raw.source_id, meta.document_number)
@@ -173,6 +199,7 @@ class IngestionService:
             issuing_authority_id=authority.id if authority else None,
             promulgation_date=meta.promulgation_date.value if meta.promulgation_date else None,
             effective_date=effective,
+            effective_date_certainty=effective_certainty(meta),
             source_id=raw.source_id,
             source_url=raw.source_url,
             raw_uri=";".join(uri for uri, _ in stored),
@@ -345,14 +372,18 @@ class IngestionService:
 
     def _work(self, number: str, meta: DocumentMetadata, authority: m.LegalAuthority | None) -> m.LegalWork:
         document_type = _required(meta.document_type, "document type")
-        work = self.session.get(m.LegalWork, ids.work_id(number))
+        issuer = authority.id if authority else None
+        work = self.session.get(m.LegalWork, ids.work_id(number, issuer))
         if work is None:
+            identity_key, identity_method = ids.work_identity_key(number, issuer)
             work = m.LegalWork(
-                id=ids.work_id(number),
+                id=ids.work_id(number, issuer),
                 canonical_title=meta.title or TYPE_NAMES[document_type],
                 document_type=document_type,
-                issuing_authority_id=authority.id if authority else None,
+                issuing_authority_id=issuer,
                 aliases=[number, f"{TYPE_NAMES[document_type]} số {number}"],
+                identity_key=identity_key,
+                identity_method=identity_method,
             )
             self.session.add(work)
             self.session.flush()
@@ -374,6 +405,7 @@ class IngestionService:
             valid_from=effective,
             valid_to=valid_to,
             status=VersionStatus.NEEDS_REVIEW if issues else VersionStatus.ACTIVE,
+            build_method=f"original_text:{PARSER_VERSION}",
             version_evidence=[
                 {
                     "kind": "effective_date",
@@ -456,6 +488,7 @@ class IngestionService:
         return count
 
     def _edge(self, values: dict[str, Any]) -> int:
+        values = {"status": _edge_status(values["relationship_type"], values.get("needs_review", False)), **values}
         statement = (
             pg_insert(m.LegalRelationship)
             .values(**values)
@@ -517,6 +550,7 @@ class IngestionService:
                         "target_document_number": candidate.target_document_number,
                         "target_title": candidate.target_title,
                     },
+                    "scope": {"text": candidate.scope} if candidate.scope else None,
                     "confidence": confidence,
                     "needs_review": needs_review,
                     "extracted_by": "parser",

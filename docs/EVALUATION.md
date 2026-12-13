@@ -4,6 +4,30 @@ How VietLaw is measured, how to run each evaluation, and what the current number
 
 **Rule:** no claim without a run behind it. Every number below names its dataset and results file.
 
+## M7 evaluation framework (current)
+
+Since M7 the entry point is `vietlaw quality`. Results: [M7 evaluation, ablation and error analysis](eval/M7_evaluation_and_ablation.md) and the generated [dashboard](eval/m7_dashboard.html). Concepts: [M7 learning notes](learning/M7_LEARNING_NOTES.md).
+
+| Command | What it does | Model call |
+| --- | --- | --- |
+| `vietlaw quality freeze` / `check` | Pin the benchmark files in `eval/benchmark_v3/manifest.json`; verify pins, gold ids and quotes against the store, and question overlap between files | no |
+| `vietlaw quality run --split dev\|test` | Seven deterministic suites: `data_quality`, `ontology`, `citation`, `temporal`, `verifier` (fault injection), `retrieval`, `update` | no |
+| `vietlaw quality ladder --split …` | Ablation arms A0–A7 with paired bootstrap differences (`--rerank` adds A5) | no |
+| `vietlaw quality answers --split … [--systems agent,baseline] [--ids …]` | `agent` and `end_to_end` suites | **yes, spends quota** |
+| `vietlaw quality gate [--update-baseline]` | Compare the latest dev run with `eval/baselines/m7_baseline.json`; exit 1 on a regression or a missing metric | no |
+| `vietlaw quality report` | Write `docs/eval/m7_dashboard.html` and print the Markdown summary | no |
+| `vietlaw trace <run_id>` / `--last N` | Readable, redacted trace of an agent run (also `GET /runs/{id}/trace`) | no |
+| `vietlaw feedback add\|list\|proposals\|review` | Record feedback; review the proposals it generates (also `/feedback` API) | no |
+
+Rules of use:
+
+- Tune on `dev`. Run `test` once per milestone; every run on it is logged in the manifest (`test_runs`).
+- A benchmark edit is a new benchmark version: edit, bump `VERSION` in `src/vietlaw/eval/benchmark.py`, `quality freeze`.
+- Before merging a change to retrieval, ontology, grounding, agent or update code: `quality run --split dev`, then `quality gate`. Which suites apply to which change is in the learning notes, section 7.
+- Result files are `eval/results/m7_<action>_<split>_<stamp>.json` and carry the benchmark digest, index, model and commit.
+
+The sections below describe the earlier, per-area evaluations. They still run and their datasets are pinned by the same manifest.
+
 ## Datasets (`eval/`)
 
 | File | Size | Used for |

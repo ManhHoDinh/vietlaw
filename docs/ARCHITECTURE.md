@@ -1,97 +1,179 @@
-# VietLaw Agent — Architecture
+# Architecture
 
-Status: written in M0 as a proposal and implemented in M1–M8. The design below is what was built, with two exceptions: tracing is stored in PostgreSQL only (no OpenTelemetry yet, see D-013), and the update workflow has no LLM step yet (D-009). Decisions are recorded in [DECISIONS.md](DECISIONS.md); where each part lives in the code is in [REPOSITORY_AUDIT.md](REPOSITORY_AUDIT.md) §4.
+As built at M8 (2026-11-29). About 31,000 lines of Python in `src/vietlaw`, 590 tests, 8 migrations, a Next.js UI. Decisions are numbered in [DECISIONS.md](DECISIONS.md); the original M0 proposal and audits are in [architecture/](architecture/README.md).
 
-## 1. System diagram
+## 1. The idea in one paragraph
+
+A legal answer is only as good as three facts: **which provision**, **which version of it**, and **where that text came from**. VietLaw stores those facts explicitly (an ontology in PostgreSQL), retrieves against them (hybrid search filtered by the date a question is about), lets one bounded LLM agent do the reading and writing, and has plain code check every citation before an answer is returned. Changes to the law arrive through a deterministic, human-approved pipeline, never through the agent.
+
+## 2. System
 
 ```mermaid
 flowchart LR
-  subgraph UI[Next.js web app]
-    Chat & Search & DocView[Document / Provision] & Diff[Old vs New] & Admin[Sources / Updates / Proposals] & Trace[Agent trace] & Eval[Eval dashboard]
+  subgraph clients[Clients]
+    UI[Next.js UI<br/>chat · search · documents · compare<br/>updates · traces · evaluation]
+    CLI[vietlaw CLI]
   end
 
-  UI -->|REST + SSE| API[FastAPI]
+  UI & CLI --> API[FastAPI<br/>request id · rate limit · auth on /admin]
 
-  subgraph Core[Deterministic Python services]
-    Retrieval[Retrieval service<br/>vector + lexical + RRF<br/>temporal + metadata filters]
-    Citation[Citation resolver]
-    Version[Version resolver<br/>as-of date]
-    Compare[Provision aligner + diff]
-    Verifier[Answer verifier]
-    Ingest[Ingestion + parser<br/>Điều / Khoản / Điểm]
-    Indexer[Incremental indexer<br/>staging / release / rollback]
+  subgraph app[One Python process: a modular monolith]
+    direction TB
+    Agent[Research agent<br/>PydanticAI · 14 read-only tools<br/>plan → research → verify]
+    Retrieval[Retrieval pipeline<br/>analysis · entities · temporal scope<br/>lexical + dense · fusion · graph · evidence]
+    Legal[Legal services<br/>version as-of · citation resolver<br/>provision alignment · diff]
+    Onto[Ontology layer<br/>vocabulary · repositories<br/>23 validation rules]
+    Ground[Grounding<br/>parse · normalise · resolve citations<br/>layered validation · review queue]
+    Update[Update workflow<br/>deterministic state machine<br/>gates · approval · publish · rollback]
+    Embed[Embedding adapter<br/>query / document prompts]
+    Eval[Evaluation framework<br/>8 suites · ablation · regression gate]
   end
 
-  API --> ResearchAgent[Legal Research Agent<br/>PydanticAI, typed tools,<br/>≤8 tool calls]
-  ResearchAgent -->|tools| Retrieval & Citation & Version & Compare
-  ResearchAgent --> Verifier
-  API --> UpdateFlow[Update workflow<br/>deterministic orchestrator<br/>+ bounded LLM steps]
-  UpdateFlow --> Ingest --> Indexer
+  API --> Agent & Retrieval & Legal & Onto & Update
+  Agent -->|tools| Retrieval & Legal & Onto
+  Retrieval --> Legal & Embed
+  Update --> Ground --> Onto
+  Update --> Retrieval
+  Eval -.measures.-> Agent & Retrieval & Onto & Update
 
-  Embed[Embedding service<br/>sentence-transformers<br/>query/document prompts]:::iso
-  Retrieval --> Embed
-  Indexer --> Embed
+  PG[(PostgreSQL 16<br/>ontology · versions · full-text search<br/>embedding cache · jobs · audit · traces)]
+  QD[(Qdrant<br/>one collection per index version<br/>production = alias)]
+  RAW[(Raw store<br/>source files by SHA-256)]
+  LLM[LLM provider]:::ext
+  SRC[Official gazette]:::ext
 
-  Retrieval --> Qdrant[(Qdrant<br/>collection per index version<br/>alias = production)]
-  Retrieval --> PG[(PostgreSQL<br/>legal graph, versions,<br/>FTS, jobs, traces)]
-  Indexer --> Qdrant & PG
-  Ingest --> Raw[(Raw store<br/>original HTML/PDF + hash)]
-  Sources[Allowlisted sources<br/>vbpl.vn, congbao, manual upload] --> UpdateFlow
+  Onto & Legal & Retrieval & Update & Agent --> PG
+  Retrieval --> QD
+  Update --> QD & RAW
+  Agent --> LLM
+  SRC --> Update
 
-  LLM[LLM provider<br/>env-configured]:::ext
-  ResearchAgent --> LLM
-  UpdateFlow -.optional.-> LLM
-
-  classDef iso fill:#eef,stroke:#66f
-  classDef ext fill:#fee,stroke:#c66
+  classDef ext fill:#fdecea,stroke:#c0392b
 ```
 
-## 2. Key design decisions
+| Package | Responsibility |
+| --- | --- |
+| `sources/` | Allowlisted, polite fetching (robots.txt, rate limit, redirect checks); source adapters |
+| `ingest/` | Text extraction, the Điều/Khoản/Điểm parser, identity, effective dates, consolidation of amendments into versions |
+| `grounding/` | Discover → Parse → Normalise → Ground → Resolve → Validate → Store; citation parser and resolver; review queue |
+| `ontology/` | Vocabulary, domain models, repositories, lookup services, validation rules |
+| `legal/` | Pure legal logic: in-force test, version resolution with evidence, citations, alignment, text diff |
+| `retrieval/` | Chunking, embedding adapter, lexical and dense retrievers, the pipeline, index versions, incremental builds |
+| `agent/` | Plan, tools, research loop, sufficiency checks, verifier, evidence grades, the RAG baseline |
+| `update/` | Workflow engine, change detection, impact analysis, gates, monitor, scheduler |
+| `eval/`, `feedback/` | Benchmark manifest, suites, metrics, fault injection, regression gate, dashboard; feedback → reviewable proposals |
+| `api/`, `cli.py` | Thin adapters over the services; no business logic |
+| `traces.py`, `observability.py`, `redaction.py`, `logs.py` | Run traces, OpenTelemetry spans, redaction on export, structured logs |
 
-### 2.1 Work / Document / Version / Provision (FR-3, FR-4)
+**Why a monolith (D-001).** One developer, one deployment, and every interesting operation (stage an update, verify an answer) needs a transaction that spans text, graph and audit. Module boundaries are imports, not network calls; the embedding adapter and the LLM are the only parts that would be worth moving out.
 
-- `LegalWork` = the instrument across time (e.g. "Bộ luật Lao động"). Stable ID from canonical identity (type + number root + issuer), never from text.
-- `LegalDocument` = a concrete publication (original, amending, consolidated). ID from source + document number.
-- `LegalVersion` = the consolidated state of a work over `[valid_from, valid_to)`. Built by applying amendment documents; never overwritten, only closed (`valid_to` set) and superseded.
-- `LegalProvision` = Chương / Mục / Điều / Khoản / Điểm node in one version. Provision ID = `version_id` + structural path (`d10.k2.a`); content hash stored separately so an unchanged provision across versions is detectable by hash.
-- Relationships (AMENDS, REPLACES, REPEALS, …) are rows with `effective_date`, `source_document_id`, `evidence`, `confidence`. Low-confidence identity or relationships go to a review queue (FR-3).
+## 3. Data: ontology and time
 
-Storage: PostgreSQL relational tables with an edge table for the ontology. No graph DB in MVP.
+Diagrams and tables: [ONTOLOGY.md](ONTOLOGY.md), [DATA_MODEL.md](DATA_MODEL.md).
 
-### 2.2 Temporal model (FR-5)
+```mermaid
+flowchart LR
+  W[LegalWork<br/>Bộ luật Lao động 45/2019] --> V1[Version<br/>2021-01-01 → open]
+  W --> D1[Document<br/>original]
+  D2[Document<br/>amending law] -->|AMENDS| W
+  D1 & D2 -->|built from| V1
+  V1 --> P[Provision<br/>#dieu-113/khoan-1<br/>exact text, immutable]
+  P -.-> C[Chunk → vector]
+  S[Source: gazette<br/>URL + SHA-256] --> D1
+```
 
-Each document carries `promulgation_date`, `publication_date`, `effective_date`, `expiration_date`, `observed_at`. A provision is applicable at date `d` iff its version satisfies `valid_from ≤ d < valid_to` **and** it is not repealed at `d`. The as-of query is a pure SQL/Python function, tested with fixtures, and is the single source of truth for both retrieval filters and the agent's `check_legal_status` tool.
+**Temporal model.** Each version holds a half-open interval `[valid_from, valid_to)`. A provision can carry its own window when a clause takes effect on its own date. "Which text applied on date *d*" is one predicate (`legal/temporal.in_force_clause`), used by the version resolver, by retrieval filters, by the agent's tools and by the answer verifier, so they cannot disagree. Old versions are closed, never edited: database triggers reject a change to stored text.
 
-### 2.3 Chunking (FR-6)
+Three dates are kept apart: the **valid time** of the law, the **fact date** a question is about (optional), and the **record time** at which the system learned something (`recorded_at`, `observed_at`).
 
-One chunk per Điều by default; split to Khoản when an Điều exceeds the token budget; Điểm stays inside its Khoản. Each chunk's embedded text = breadcrumb header (`<doc number> | <title> | Chương … | Điều N. <heading>`) + exact text. Chunk ID = `provision_id` + `chunking_version`. Deterministic, regex-based parser for Vietnamese legal markers, with fixtures from real documents.
+## 4. Retrieval
 
-### 2.4 Embedding (FR-7, AC-1)
+Detail and rules: [RETRIEVAL.md](RETRIEVAL.md).
 
-Isolated `EmbeddingService` with `encode_queries` / `encode_documents`, using `prompt_name="query"` / `"document"` exactly as the checkpoint defines, `normalize_embeddings=True`. Model version = `{model_id}@{sha256(config_sentence_transformers.json + modules.json)}`. VietLaw never imports `meddies_embedding` and never writes to the checkpoint directory. Backend selectable by env: public base model (default for the public repo) or a local fine-tuned checkpoint path.
+```mermaid
+flowchart LR
+  Q[Question] --> A[Analysis<br/>dates · intent · numbers]
+  A --> T[Temporal scope<br/>fact_date › as_of › date in text › today]
+  T --> E[Entities<br/>works · decrees · terms]
+  E --> Cit[Citations<br/>exact references pinned]
+  Cit --> L[Lexical<br/>PostgreSQL FTS + BM25]
+  Cit --> D[Dense<br/>Qdrant · EmbeddingGemma]
+  L & D --> F[Fusion<br/>RRF k=60]
+  F --> TC[Temporal check]
+  TC --> G[Graph expansion<br/>≤ 5 neighbours, 1 hop]
+  G --> R[Rerank<br/>optional, off]
+  R --> Ev[Evidence items<br/>identity · version · dates<br/>passages · provenance]
+```
 
-### 2.5 Index versioning and incremental updates (FR-8, FR-20)
+Every stage is a switch, which is what makes the ablation ladder possible. Each run returns a stage trace. The pipeline never assumes the newest document applies: applicability is computed from version intervals on the scope date.
 
-- Qdrant collection per index build (`vietlaw_chunks__v{N}`); production traffic reads through a Qdrant **alias** (`vietlaw_chunks_prod`). Release = alias swap; rollback = swap back. Old collections retained per retention policy.
-- Point ID = UUIDv5(chunk_id). Embedding cache keyed by `(chunk_content_hash, embedding_model_version, prompt)`: a staged build copies vectors for unchanged hashes and only encodes new/changed text. Metadata-only changes update payloads, no re-encode.
-- PostgreSQL FTS index is tied to the same index version via a `index_version` column + view.
+**Embedding integration (D-002, D-003).** The model sits behind one adapter (`retrieval/embedding.py`) with `encode_queries` and `encode_documents`, using the checkpoint's own `query` and `document` prompts and normalised vectors. The default is the public `google/embeddinggemma-2`; a local fine-tuned checkpoint is a configuration change (`VIETLAW_EMBEDDING_BACKEND=local`). VietLaw never imports the training project and never writes to a checkpoint. Vectors are cached in PostgreSQL by `(text hash, model version, prompt)`, so text is encoded once.
 
-### 2.6 Retrieval (FR-9, FR-10)
+**Index versions (D-008).** Each build is its own Qdrant collection; production reads through an alias. Release and rollback are alias swaps. PostgreSQL records which chunks belong to which index version, so lexical and dense search always read the same set.
 
-Baseline first: BM25-like PG FTS (`simple` config over accent-preserved and accent-stripped text) + dense Qdrant search, fused with RRF (k=60). Exact-citation fast path: regex detects document numbers / "Điều N" and goes to `resolve_citation` before semantic search. Re-ranking and weighted fusion only after the baseline is measured (M7 ablation).
+## 5. Research agent
 
-### 2.7 Research agent (FR-14–16, §10.1)
+Detail: [AGENT.md](AGENT.md).
 
-PydanticAI agent with dependency-injected services, typed tools, `UsageLimits` (tool calls ≤ 8, token budget), timeout, and a structured `LegalAnswer` output. The deterministic verifier checks every citation in the output against retrieved evidence IDs and the version resolver; a failed check triggers one repair attempt, then abstention. Tools are read-only. Source documents are wrapped and labelled as untrusted data in tool outputs.
+```mermaid
+flowchart TB
+  Q[Question + optional as_of] --> An[1 Analyse · code<br/>dates, citations, document numbers]
+  An --> Pl[2 Plan · one model call or rules<br/>intent, date, sub-questions, tools]
+  Pl --> Pre[Prefetch cited provisions · code]
+  Pre --> Loop{{3 Research loop<br/>model ⇄ typed read-only tools}}
+  Loop -->|draft answer| Suf[4 Sufficiency · code<br/>six criteria]
+  Suf -->|gaps, ≤ 2 rounds| Loop
+  Suf --> Ver[5 Verify citations · code<br/>exists · retrieved this run · verbatim<br/>right article · in force on the date]
+  Ver --> Cl[6 Validate claims · code<br/>failed claims removed]
+  Cl --> Fin[7 Finalise<br/>answered · partial · abstained · needs_clarification]
+  Loop -. budget: 8 tool calls · 180 s · 400k tokens<br/>repeated-call and stalled-search stops .-> Fin
+```
 
-### 2.8 Update workflow (FR-17–20, AC-3–5)
+The split is the design: **the model decides** what to look up and how to word the answer; **code decides** which tools exist, every limit, whether the evidence is sufficient, whether each citation is real, and how the run ends. Tools take ids, numbers, dates and search words, never SQL or URLs. Every step is stored (`agent_runs`, `agent_steps`) and exportable (`vietlaw trace`).
 
-A deterministic state machine persisted in `update_jobs`: `discovered → fetched → parsed → identified → diffed → impact_analyzed → proposed → staged → evaluated → awaiting_approval → released | rejected | rolled_back`. LLM assists only in relationship extraction, change classification and review summaries; its outputs are stored as proposals with confidence, never applied silently. Release requires passing regression gates **and** human approval (MVP).
+**Why one agent (D-009).** There is one task (research a question) and no measured need for delegation. A second agent would add a place where evidence can be lost between hand-offs, and nothing in the benchmark asks for it.
 
-## 3. Stack
+## 6. Update pipeline
 
-Python 3.12 (uv), FastAPI, Pydantic v2, PydanticAI, SQLAlchemy 2 + Alembic, PostgreSQL 16, Qdrant, sentence-transformers, httpx, APScheduler (or a simple cron worker), pytest, ruff, pyright. Frontend: Next.js + TypeScript. Tracing: OpenTelemetry → stored spans in PG (Logfire/Jaeger optional). Docker Compose for local setup.
+Detail: [UPDATE_PIPELINE.md](UPDATE_PIPELINE.md).
 
-## 4. Decisions
+```mermaid
+flowchart LR
+  M[Monitor] --> Di[Discover] --> Fe[Fetch] --> Pa[Parse] --> Gr[Ground] --> Va[Validate]
+  Va --> Ch[Detect changes] --> Im[Impact analysis]
+  Im --> St[Stage<br/>dry run in a savepoint] --> Ix[Incremental index] --> Ev[11 gates]
+  Ev --> Ap{Human approval}
+  Ap -->|approve| Pu[Publish<br/>re-apply · re-check fingerprint<br/>alias swap]
+  Ap -->|reject| X[Rejected]
+  Pu --> Rb[Rollback<br/>alias back · versions reopened]
+  Va -. unchanged text .-> Sk[Skipped duplicate]
+  St -. transient failure .-> Re[Retry with backoff<br/>→ dead letter → resume]
+```
 
-The three decisions open at M0 are closed: embedding model (D-003), LLM provider (D-004), seed corpus (official gazette, see `docs/INGESTION.md`). Open proposals (answer taxonomy D-012, observability D-013) are in [DECISIONS.md](DECISIONS.md).
+It is a state machine with a transition table, not an agent: no model call decides anything. Events are idempotent (a hash of source, identifier, content and metadata), each unit runs in a savepoint, failures are classified transient or permanent, and approval binds to a fingerprint of the reviewed plan so a stale approval cannot publish.
+
+**Why deterministic (D-009).** Publishing changes what every later answer says. That step has to be repeatable, auditable and reviewable; an LLM making the decision would be none of those.
+
+## 7. Cross-cutting
+
+| Concern | How |
+| --- | --- |
+| **Configuration** | One typed settings object (`config.py`), environment variables only, secrets as `SecretStr`; `prod` refuses weak settings |
+| **Errors** | Typed failures inside services; the API maps them to 4xx; anything else is a generic 500 with a request id and a logged traceback |
+| **Degradation** | Qdrant or the embedding runtime missing → lexical-only search with a `degraded` note; planner model fails → rule-based plan; a tool fails twice → withdrawn |
+| **Observability** | JSON logs with a request id; optional OTLP spans; full agent and update traces in PostgreSQL |
+| **Security** | [SECURITY.md](SECURITY.md): untrusted source text, read-only tools, admin token, rate limits, SSRF guards |
+| **Evaluation** | [EVALUATION.md](EVALUATION.md): a versioned benchmark with a manifest, eight suites, an ablation ladder, a regression gate |
+| **Deployment** | [DEPLOYMENT.md](DEPLOYMENT.md): Docker Compose, one host |
+
+## 8. Trade-offs taken
+
+| Chose | Over | Cost accepted |
+| --- | --- | --- |
+| PostgreSQL edge table | A graph database | Deep traversals would be awkward; none is needed (max: a short replacement chain) |
+| Abstain when unverified | Always answer | Some answerable questions are refused |
+| Code-verified citations | An LLM judge | Checks grounding only, not whether the reasoning is right |
+| One collection per index version | In-place index updates | Storage grows with versions; release and rollback become atomic |
+| Dry-run staging replayed at publish | A persistent staging area | Publishing repeats work; the plan fingerprint makes the replay safe |
+| A public base embedding model | The fine-tuned checkpoint | No domain adaptation gain; the result is reproducible by anyone |
+| A small hand-written benchmark | A large generated one | Wide intervals; every question was read by a person |

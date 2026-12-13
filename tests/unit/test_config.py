@@ -40,7 +40,10 @@ def test_local_backend_requires_a_checkpoint_path() -> None:
 def test_prod_requires_admin_token() -> None:
     with pytest.raises(ValidationError, match="ADMIN_API_TOKEN"):
         _settings(env=Environment.PROD)
-    assert _settings(env=Environment.PROD, admin_api_token="s3cret").env is Environment.PROD
+    prod = _settings(
+        env=Environment.PROD, admin_api_token="t" * 32, database_url="postgresql+psycopg://vietlaw:real-pw@db/vietlaw"
+    )
+    assert prod.env is Environment.PROD
 
 
 def test_secrets_are_not_exposed_in_repr() -> None:

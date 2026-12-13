@@ -1,0 +1,2903 @@
+{
+  "meta": {
+    "queries": "eval\\retrieval_v2\\dev.jsonl",
+    "query_count": 40,
+    "index_version_id": "idx-20261128061909650",
+    "embedding_model_version": "google/embeddinggemma-2@2d3bc11b1547",
+    "chunking_version": "chunk-v1",
+    "reference_date": "2026-11-29",
+    "configs": [
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "evaluated_at": "2026-11-29T09:28:57+00:00"
+  },
+  "summaries": [
+    {
+      "name": "R2 +entities/citations",
+      "overall": {
+        "recall@5": 0.89,
+        "recall@10": 0.969,
+        "mrr@10": 0.861,
+        "ndcg@10": 0.897,
+        "hit@1": 0.816,
+        "provision_recall@5": 0.905,
+        "citation_acc": 1.0,
+        "temporal_acc": 0.909,
+        "leakage@5": 0.011,
+        "entity_acc": 1.0
+      },
+      "counts": {
+        "recall@5": 38,
+        "recall@10": 38,
+        "mrr@10": 38,
+        "ndcg@10": 38,
+        "hit@1": 38,
+        "provision_recall@5": 21,
+        "citation_acc": 4,
+        "temporal_acc": 11,
+        "leakage@5": 37,
+        "entity_acc": 40
+      },
+      "by_category": {
+        "ambiguous": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 0.5,
+          "leakage@5": 0.0,
+          "mrr@10": 0.667,
+          "ndcg@10": 0.614,
+          "recall@10": 0.667,
+          "recall@5": 0.667
+        },
+        "amend_repeal": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.2,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.972,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "definition": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 0.5,
+          "leakage@5": 0.0,
+          "mrr@10": 0.625,
+          "ndcg@10": 0.816,
+          "provision_recall@5": 0.5,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "document_number": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.913,
+          "provision_recall@5": 1.0,
+          "recall@10": 0.75,
+          "recall@5": 0.75
+        },
+        "entity_alias": {
+          "n": 3,
+          "entity_acc": 1.0,
+          "hit@1": 0.667,
+          "leakage@5": 0.0,
+          "mrr@10": 0.704,
+          "ndcg@10": 0.855,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 0.889
+        },
+        "exact_citation": {
+          "n": 4,
+          "citation_acc": 1.0,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "multi_provision": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.96,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "named_old_law": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "provision_recall@5": 0.5,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 1.0
+        },
+        "no_accent": {
+          "n": 3,
+          "entity_acc": 1.0,
+          "hit@1": 0.333,
+          "leakage@5": 0.0,
+          "mrr@10": 0.442,
+          "ndcg@10": 0.637,
+          "recall@10": 1.0,
+          "recall@5": 0.667
+        },
+        "not_yet_effective": {
+          "n": 1,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 1.0
+        },
+        "out_of_corpus": {
+          "n": 2,
+          "entity_acc": 1.0
+        },
+        "semantic": {
+          "n": 7,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.97,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 0.833
+        },
+        "temporal_change": {
+          "n": 1,
+          "entity_acc": 1.0,
+          "hit@1": 0.0,
+          "mrr@10": 0.2,
+          "ndcg@10": 0.456,
+          "recall@10": 1.0,
+          "recall@5": 0.5,
+          "temporal_acc": 0.0
+        },
+        "temporal_current": {
+          "n": 3,
+          "entity_acc": 1.0,
+          "hit@1": 0.667,
+          "leakage@5": 0.0,
+          "mrr@10": 0.833,
+          "ndcg@10": 0.932,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 1.0
+        },
+        "temporal_historical": {
+          "n": 4,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 1.0
+        }
+      },
+      "latency_ms": {
+        "mean": 488.4,
+        "p50": 461.3,
+        "p95": 654.9
+      },
+      "degraded": [],
+      "config": {
+        "name": "R2 +entities/citations",
+        "dense": true,
+        "lexical": true,
+        "bigram_weight": 0.5,
+        "fusion": "rrf",
+        "rrf_k": 60,
+        "lexical_weight": 1.0,
+        "vector_weight": 1.0,
+        "ontology_weight": 1.0,
+        "temporal_filter": true,
+        "query_dates": true,
+        "entities": true,
+        "citations": true,
+        "ontology": "off",
+        "concept_expansion": false,
+        "definitions": false,
+        "graph": false,
+        "graph_config": {
+          "seeds": 5,
+          "per_seed": 2,
+          "budget": 5,
+          "decay": 0.5,
+          "statuses": [
+            "validated",
+            "structural"
+          ],
+          "kinds": [
+            "cites",
+            "cited_by",
+            "defines",
+            "lineage"
+          ]
+        },
+        "rerank": false,
+        "rerank_model": "BAAI/bge-reranker-v2-m3",
+        "rerank_depth": 20,
+        "rerank_alpha": 1.0,
+        "candidates": 100,
+        "passages_per_item": 2,
+        "passage_scoring": "coverage"
+      }
+    },
+    {
+      "name": "R3 +ontology filter/expansion",
+      "overall": {
+        "recall@5": 0.89,
+        "recall@10": 0.969,
+        "mrr@10": 0.868,
+        "ndcg@10": 0.901,
+        "hit@1": 0.816,
+        "provision_recall@5": 0.952,
+        "citation_acc": 1.0,
+        "temporal_acc": 0.909,
+        "leakage@5": 0.016,
+        "entity_acc": 1.0
+      },
+      "counts": {
+        "recall@5": 38,
+        "recall@10": 38,
+        "mrr@10": 38,
+        "ndcg@10": 38,
+        "hit@1": 38,
+        "provision_recall@5": 21,
+        "citation_acc": 4,
+        "temporal_acc": 11,
+        "leakage@5": 37,
+        "entity_acc": 40
+      },
+      "by_category": {
+        "ambiguous": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 0.5,
+          "leakage@5": 0.0,
+          "mrr@10": 0.667,
+          "ndcg@10": 0.614,
+          "recall@10": 0.667,
+          "recall@5": 0.667
+        },
+        "amend_repeal": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.3,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.972,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "definition": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "document_number": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.913,
+          "provision_recall@5": 1.0,
+          "recall@10": 0.75,
+          "recall@5": 0.75
+        },
+        "entity_alias": {
+          "n": 3,
+          "entity_acc": 1.0,
+          "hit@1": 0.667,
+          "leakage@5": 0.0,
+          "mrr@10": 0.704,
+          "ndcg@10": 0.855,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 0.889
+        },
+        "exact_citation": {
+          "n": 4,
+          "citation_acc": 1.0,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "multi_provision": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.96,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "named_old_law": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 0.5,
+          "leakage@5": 0.0,
+          "mrr@10": 0.75,
+          "ndcg@10": 0.898,
+          "provision_recall@5": 0.5,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 1.0
+        },
+        "no_accent": {
+          "n": 3,
+          "entity_acc": 1.0,
+          "hit@1": 0.333,
+          "leakage@5": 0.0,
+          "mrr@10": 0.442,
+          "ndcg@10": 0.637,
+          "recall@10": 1.0,
+          "recall@5": 0.667
+        },
+        "not_yet_effective": {
+          "n": 1,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 1.0
+        },
+        "out_of_corpus": {
+          "n": 2,
+          "entity_acc": 1.0
+        },
+        "semantic": {
+          "n": 7,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.971,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 0.833
+        },
+        "temporal_change": {
+          "n": 1,
+          "entity_acc": 1.0,
+          "hit@1": 0.0,
+          "mrr@10": 0.2,
+          "ndcg@10": 0.456,
+          "recall@10": 1.0,
+          "recall@5": 0.5,
+          "temporal_acc": 0.0
+        },
+        "temporal_current": {
+          "n": 3,
+          "entity_acc": 1.0,
+          "hit@1": 0.667,
+          "leakage@5": 0.0,
+          "mrr@10": 0.833,
+          "ndcg@10": 0.932,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 1.0
+        },
+        "temporal_historical": {
+          "n": 4,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 1.0
+        }
+      },
+      "latency_ms": {
+        "mean": 507.5,
+        "p50": 490.7,
+        "p95": 664.0
+      },
+      "degraded": [],
+      "config": {
+        "name": "R3 +ontology filter/expansion",
+        "dense": true,
+        "lexical": true,
+        "bigram_weight": 0.5,
+        "fusion": "rrf",
+        "rrf_k": 60,
+        "lexical_weight": 1.0,
+        "vector_weight": 1.0,
+        "ontology_weight": 1.0,
+        "temporal_filter": true,
+        "query_dates": true,
+        "entities": true,
+        "citations": true,
+        "ontology": "soft",
+        "concept_expansion": true,
+        "definitions": true,
+        "graph": false,
+        "graph_config": {
+          "seeds": 5,
+          "per_seed": 2,
+          "budget": 5,
+          "decay": 0.5,
+          "statuses": [
+            "validated",
+            "structural"
+          ],
+          "kinds": [
+            "cites",
+            "cited_by",
+            "defines",
+            "lineage"
+          ]
+        },
+        "rerank": false,
+        "rerank_model": "BAAI/bge-reranker-v2-m3",
+        "rerank_depth": 20,
+        "rerank_alpha": 1.0,
+        "candidates": 100,
+        "passages_per_item": 2,
+        "passage_scoring": "coverage"
+      }
+    },
+    {
+      "name": "R4 +graph expansion",
+      "overall": {
+        "recall@5": 0.877,
+        "recall@10": 0.969,
+        "mrr@10": 0.867,
+        "ndcg@10": 0.9,
+        "hit@1": 0.816,
+        "provision_recall@5": 0.952,
+        "citation_acc": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.016,
+        "entity_acc": 1.0
+      },
+      "counts": {
+        "recall@5": 38,
+        "recall@10": 38,
+        "mrr@10": 38,
+        "ndcg@10": 38,
+        "hit@1": 38,
+        "provision_recall@5": 21,
+        "citation_acc": 4,
+        "temporal_acc": 11,
+        "leakage@5": 37,
+        "entity_acc": 40
+      },
+      "by_category": {
+        "ambiguous": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 0.5,
+          "leakage@5": 0.0,
+          "mrr@10": 0.667,
+          "ndcg@10": 0.614,
+          "recall@10": 0.667,
+          "recall@5": 0.667
+        },
+        "amend_repeal": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.3,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.972,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "definition": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "document_number": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.913,
+          "provision_recall@5": 1.0,
+          "recall@10": 0.75,
+          "recall@5": 0.75
+        },
+        "entity_alias": {
+          "n": 3,
+          "entity_acc": 1.0,
+          "hit@1": 0.667,
+          "leakage@5": 0.0,
+          "mrr@10": 0.704,
+          "ndcg@10": 0.855,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 0.889
+        },
+        "exact_citation": {
+          "n": 4,
+          "citation_acc": 1.0,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "multi_provision": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.96,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "named_old_law": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 0.5,
+          "leakage@5": 0.0,
+          "mrr@10": 0.75,
+          "ndcg@10": 0.898,
+          "provision_recall@5": 0.5,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 1.0
+        },
+        "no_accent": {
+          "n": 3,
+          "entity_acc": 1.0,
+          "hit@1": 0.333,
+          "leakage@5": 0.0,
+          "mrr@10": 0.442,
+          "ndcg@10": 0.637,
+          "recall@10": 1.0,
+          "recall@5": 0.667
+        },
+        "not_yet_effective": {
+          "n": 1,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 1.0
+        },
+        "out_of_corpus": {
+          "n": 2,
+          "entity_acc": 1.0
+        },
+        "semantic": {
+          "n": 7,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.971,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 0.833
+        },
+        "temporal_change": {
+          "n": 1,
+          "entity_acc": 1.0,
+          "hit@1": 0.0,
+          "mrr@10": 0.167,
+          "ndcg@10": 0.423,
+          "recall@10": 1.0,
+          "recall@5": 0.0,
+          "temporal_acc": 1.0
+        },
+        "temporal_current": {
+          "n": 3,
+          "entity_acc": 1.0,
+          "hit@1": 0.667,
+          "leakage@5": 0.0,
+          "mrr@10": 0.833,
+          "ndcg@10": 0.932,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 1.0
+        },
+        "temporal_historical": {
+          "n": 4,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 1.0
+        }
+      },
+      "latency_ms": {
+        "mean": 609.9,
+        "p50": 559.9,
+        "p95": 828.9
+      },
+      "degraded": [],
+      "config": {
+        "name": "R4 +graph expansion",
+        "dense": true,
+        "lexical": true,
+        "bigram_weight": 0.5,
+        "fusion": "rrf",
+        "rrf_k": 60,
+        "lexical_weight": 1.0,
+        "vector_weight": 1.0,
+        "ontology_weight": 1.0,
+        "temporal_filter": true,
+        "query_dates": true,
+        "entities": true,
+        "citations": true,
+        "ontology": "soft",
+        "concept_expansion": true,
+        "definitions": true,
+        "graph": true,
+        "graph_config": {
+          "seeds": 5,
+          "per_seed": 2,
+          "budget": 5,
+          "decay": 0.5,
+          "statuses": [
+            "validated",
+            "structural"
+          ],
+          "kinds": [
+            "cites",
+            "cited_by",
+            "defines",
+            "lineage"
+          ]
+        },
+        "rerank": false,
+        "rerank_model": "BAAI/bge-reranker-v2-m3",
+        "rerank_depth": 20,
+        "rerank_alpha": 1.0,
+        "candidates": 100,
+        "passages_per_item": 2,
+        "passage_scoring": "coverage"
+      }
+    }
+  ],
+  "ladder": [
+    {
+      "from": "R2 +entities/citations",
+      "to": "R3 +ontology filter/expansion",
+      "recall@10": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 38,
+        "wins": 0,
+        "losses": 0
+      },
+      "mrr@10": {
+        "diff": 0.007,
+        "low": -0.039,
+        "high": 0.059,
+        "n": 38,
+        "wins": 1,
+        "losses": 1
+      },
+      "ndcg@10": {
+        "diff": 0.004,
+        "low": -0.016,
+        "high": 0.029,
+        "n": 38,
+        "wins": 2,
+        "losses": 1
+      }
+    },
+    {
+      "from": "R3 +ontology filter/expansion",
+      "to": "R4 +graph expansion",
+      "recall@10": {
+        "diff": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 38,
+        "wins": 0,
+        "losses": 0
+      },
+      "mrr@10": {
+        "diff": -0.001,
+        "low": -0.003,
+        "high": 0.0,
+        "n": 38,
+        "wins": 0,
+        "losses": 1
+      },
+      "ndcg@10": {
+        "diff": -0.001,
+        "low": -0.003,
+        "high": 0.0,
+        "n": 38,
+        "wins": 0,
+        "losses": 1
+      }
+    }
+  ],
+  "failures": {
+    "R2 +entities/citations": [
+      {
+        "id": "dev-alias-02",
+        "category": "entity_alias",
+        "query": "Luật BHXH hiện hành quy định điều kiện hưởng lương hưu thế nào?",
+        "gold": [
+          "ver:41-2024-qh15:2025-07-01#dieu-64"
+        ],
+        "top": [
+          "ver:41-2024-qh15:2025-07-01#dieu-65",
+          "ver:41-2024-qh15:2025-07-01#dieu-98",
+          "ver:41-2024-qh15:2025-07-01#dieu-69",
+          "ver:41-2024-qh15:2025-07-01#dieu-101",
+          "ver:41-2024-qh15:2025-07-01#dieu-66"
+        ]
+      },
+      {
+        "id": "dev-noacc-01",
+        "category": "no_accent",
+        "query": "luong thu viec it nhat bang bao nhieu phan tram",
+        "gold": [
+          "ver:45-2019-qh14:2021-01-01#dieu-26"
+        ],
+        "top": [
+          "ver:45-2019-qh14:2021-01-01#dieu-98",
+          "ver:145-2020-nd-cp:2021-02-01#dieu-55",
+          "ver:45-2019-qh14:2021-01-01#dieu-97",
+          "ver:145-2020-nd-cp:2021-02-01#dieu-57",
+          "ver:45-2019-qh14:2021-01-01#dieu-47"
+        ]
+      }
+    ],
+    "R3 +ontology filter/expansion": [
+      {
+        "id": "dev-alias-02",
+        "category": "entity_alias",
+        "query": "Luật BHXH hiện hành quy định điều kiện hưởng lương hưu thế nào?",
+        "gold": [
+          "ver:41-2024-qh15:2025-07-01#dieu-64"
+        ],
+        "top": [
+          "ver:41-2024-qh15:2025-07-01#dieu-98",
+          "ver:41-2024-qh15:2025-07-01#dieu-65",
+          "ver:41-2024-qh15:2025-07-01#dieu-69",
+          "ver:41-2024-qh15:2025-07-01#dieu-101",
+          "ver:41-2024-qh15:2025-07-01#dieu-23"
+        ]
+      },
+      {
+        "id": "dev-noacc-01",
+        "category": "no_accent",
+        "query": "luong thu viec it nhat bang bao nhieu phan tram",
+        "gold": [
+          "ver:45-2019-qh14:2021-01-01#dieu-26"
+        ],
+        "top": [
+          "ver:45-2019-qh14:2021-01-01#dieu-98",
+          "ver:145-2020-nd-cp:2021-02-01#dieu-55",
+          "ver:45-2019-qh14:2021-01-01#dieu-97",
+          "ver:145-2020-nd-cp:2021-02-01#dieu-57",
+          "ver:45-2019-qh14:2021-01-01#dieu-47"
+        ]
+      }
+    ],
+    "R4 +graph expansion": [
+      {
+        "id": "dev-alias-02",
+        "category": "entity_alias",
+        "query": "Luật BHXH hiện hành quy định điều kiện hưởng lương hưu thế nào?",
+        "gold": [
+          "ver:41-2024-qh15:2025-07-01#dieu-64"
+        ],
+        "top": [
+          "ver:41-2024-qh15:2025-07-01#dieu-98",
+          "ver:41-2024-qh15:2025-07-01#dieu-65",
+          "ver:41-2024-qh15:2025-07-01#dieu-69",
+          "ver:41-2024-qh15:2025-07-01#dieu-101",
+          "ver:41-2024-qh15:2025-07-01#dieu-23"
+        ]
+      },
+      {
+        "id": "dev-chg-01",
+        "category": "temporal_change",
+        "query": "Tuổi nghỉ hưu thay đổi thế nào giữa năm 2020 và năm 2022?",
+        "gold": [
+          "ver:10-2012-qh13:2013-05-01#dieu-187",
+          "ver:45-2019-qh14:2021-01-01#dieu-169"
+        ],
+        "top": [
+          "ver:58-2014-qh13:2016-01-01#dieu-56",
+          "ver:45-2019-qh14:2021-01-01#dieu-219",
+          "ver:58-2014-qh13:2016-01-01#dieu-74",
+          "ver:10-2012-qh13:2013-05-01#dieu-145",
+          "ver:58-2014-qh13:2016-01-01#dieu-55"
+        ]
+      },
+      {
+        "id": "dev-noacc-01",
+        "category": "no_accent",
+        "query": "luong thu viec it nhat bang bao nhieu phan tram",
+        "gold": [
+          "ver:45-2019-qh14:2021-01-01#dieu-26"
+        ],
+        "top": [
+          "ver:45-2019-qh14:2021-01-01#dieu-98",
+          "ver:145-2020-nd-cp:2021-02-01#dieu-55",
+          "ver:45-2019-qh14:2021-01-01#dieu-97",
+          "ver:145-2020-nd-cp:2021-02-01#dieu-57",
+          "ver:45-2019-qh14:2021-01-01#dieu-47"
+        ]
+      }
+    ]
+  },
+  "per_query": {
+    "R2 +entities/citations": {
+      "dev-sem-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-02": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.91311732856428,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-07": {
+        "recall@5": 0.3333333333333333,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8768965767378208,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cite-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cite-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cite-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cite-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-num-01": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-num-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-alias-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-alias-02": {
+        "recall@5": 0.6666666666666666,
+        "recall@10": 1.0,
+        "mrr@10": 0.1111111111111111,
+        "ndcg@10": 0.6134260061848246,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-alias-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9515234565959557,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cur-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cur-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cur-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-hist-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-hist-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-hist-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-hist-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-old-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 0.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-old-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-chg-01": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.4556051495874604,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-rep-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.944847956559586,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-rep-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "dev-def-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-def-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.631251450669265,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-multi-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9197207891481876,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-multi-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-noacc-01": {
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.125,
+        "ndcg@10": 0.3154648767857287,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-noacc-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.5950427489208391,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-noacc-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-amb-01": {
+        "recall@5": 0.3333333333333333,
+        "recall@10": 0.3333333333333333,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.4692787260227565,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-amb-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.7579237460681981,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-none-01": {
+        "entity_acc": 1.0
+      },
+      "dev-none-02": {
+        "entity_acc": 1.0
+      },
+      "dev-nye-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      }
+    },
+    "R3 +ontology filter/expansion": {
+      "dev-sem-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-02": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9180385079206221,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-07": {
+        "recall@5": 0.3333333333333333,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8768965767378208,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cite-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cite-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cite-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cite-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-num-01": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-num-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-alias-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-alias-02": {
+        "recall@5": 0.6666666666666666,
+        "recall@10": 1.0,
+        "mrr@10": 0.1111111111111111,
+        "ndcg@10": 0.6134260061848246,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-alias-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9515234565959557,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cur-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cur-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cur-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-hist-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-hist-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-hist-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-hist-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-old-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 0.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-old-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-chg-01": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.4556051495874604,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-rep-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.944847956559586,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-rep-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.6,
+        "entity_acc": 1.0
+      },
+      "dev-def-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-def-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-multi-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9197207891481876,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-multi-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-noacc-01": {
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.125,
+        "ndcg@10": 0.3154648767857287,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-noacc-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.5950427489208391,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-noacc-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-amb-01": {
+        "recall@5": 0.3333333333333333,
+        "recall@10": 0.3333333333333333,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.4692787260227565,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-amb-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.7579237460681981,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-none-01": {
+        "entity_acc": 1.0
+      },
+      "dev-none-02": {
+        "entity_acc": 1.0
+      },
+      "dev-nye-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      }
+    },
+    "R4 +graph expansion": {
+      "dev-sem-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-02": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9180385079206221,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-sem-07": {
+        "recall@5": 0.3333333333333333,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8768965767378208,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cite-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cite-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cite-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cite-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-num-01": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-num-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-alias-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-alias-02": {
+        "recall@5": 0.6666666666666666,
+        "recall@10": 1.0,
+        "mrr@10": 0.1111111111111111,
+        "ndcg@10": 0.6134260061848246,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-alias-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9515234565959557,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cur-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cur-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-cur-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-hist-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-hist-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-hist-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-hist-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-old-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 0.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-old-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-chg-01": {
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.16666666666666666,
+        "ndcg@10": 0.42278983440665036,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "dev-rep-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.944847956559586,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-rep-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.6,
+        "entity_acc": 1.0
+      },
+      "dev-def-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-def-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-multi-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9197207891481876,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-multi-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-noacc-01": {
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.125,
+        "ndcg@10": 0.3154648767857287,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-noacc-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.5950427489208391,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-noacc-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-amb-01": {
+        "recall@5": 0.3333333333333333,
+        "recall@10": 0.3333333333333333,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.4692787260227565,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-amb-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.7579237460681981,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "dev-none-01": {
+        "entity_acc": 1.0
+      },
+      "dev-none-02": {
+        "entity_acc": 1.0
+      },
+      "dev-nye-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      }
+    }
+  },
+  "top": {
+    "R2 +entities/citations": {
+      "dev-sem-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-17",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-5",
+        "ver:45-2019-qh14:2021-01-01#dieu-165",
+        "ver:45-2019-qh14:2021-01-01#dieu-14",
+        "ver:45-2019-qh14:2021-01-01#dieu-21"
+      ],
+      "dev-sem-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-43",
+        "ver:41-2024-qh15:2025-07-01#dieu-46",
+        "ver:41-2024-qh15:2025-07-01#dieu-44",
+        "ver:41-2024-qh15:2025-07-01#dieu-45",
+        "ver:41-2024-qh15:2025-07-01#dieu-49"
+      ],
+      "dev-sem-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-26",
+        "ver:45-2019-qh14:2021-01-01#dieu-25",
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:45-2019-qh14:2021-01-01#dieu-101",
+        "ver:45-2019-qh14:2021-01-01#dieu-24"
+      ],
+      "dev-sem-04": [
+        "ver:45-2019-qh14:2021-01-01#dieu-48",
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:45-2019-qh14:2021-01-01#dieu-115",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-65",
+        "ver:45-2019-qh14:2021-01-01#dieu-128"
+      ],
+      "dev-sem-05": [
+        "ver:45-2019-qh14:2021-01-01#dieu-111",
+        "ver:45-2019-qh14:2021-01-01#dieu-109",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-64",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-63"
+      ],
+      "dev-sem-06": [
+        "ver:45-2019-qh14:2021-01-01#dieu-123",
+        "ver:45-2019-qh14:2021-01-01#dieu-126",
+        "ver:45-2019-qh14:2021-01-01#dieu-122",
+        "ver:45-2019-qh14:2021-01-01#dieu-127",
+        "ver:45-2019-qh14:2021-01-01#dieu-125"
+      ],
+      "dev-sem-07": [
+        "ver:41-2024-qh15:2025-07-01#dieu-32",
+        "ver:41-2024-qh15:2025-07-01#dieu-66",
+        "ver:41-2024-qh15:2025-07-01#dieu-86",
+        "ver:41-2024-qh15:2025-07-01#dieu-111",
+        "ver:41-2024-qh15:2025-07-01#dieu-89"
+      ],
+      "dev-cite-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-98",
+        "ver:41-2024-qh15:2025-07-01#dieu-99",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-56",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-2"
+      ],
+      "dev-cite-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-85",
+        "ver:41-2024-qh15:2025-07-01#dieu-109",
+        "ver:41-2024-qh15:2025-07-01#dieu-23",
+        "ver:41-2024-qh15:2025-07-01#dieu-90",
+        "ver:41-2024-qh15:2025-07-01#dieu-84"
+      ],
+      "dev-cite-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-115",
+        "ver:41-2024-qh15:2025-07-01#dieu-115",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-115",
+        "ver:41-2024-qh15:2025-07-01#dieu-139",
+        "ver:45-2019-qh14:2021-01-01#dieu-36"
+      ],
+      "dev-cite-04": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-2",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-114",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-115",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-105"
+      ],
+      "dev-num-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-59",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-62",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-61",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55"
+      ],
+      "dev-num-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-7",
+        "ver:41-2024-qh15:2025-07-01#dieu-31",
+        "ver:41-2024-qh15:2025-07-01#dieu-141",
+        "ver:41-2024-qh15:2025-07-01#dieu-83",
+        "ver:41-2024-qh15:2025-07-01#dieu-67"
+      ],
+      "dev-alias-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-112",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-67",
+        "ver:41-2024-qh15:2025-07-01#dieu-57",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-66",
+        "ver:45-2019-qh14:2021-01-01#dieu-115"
+      ],
+      "dev-alias-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-65",
+        "ver:41-2024-qh15:2025-07-01#dieu-98",
+        "ver:41-2024-qh15:2025-07-01#dieu-69",
+        "ver:41-2024-qh15:2025-07-01#dieu-101",
+        "ver:41-2024-qh15:2025-07-01#dieu-66"
+      ],
+      "dev-alias-03": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-84",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-86",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-85",
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-69"
+      ],
+      "dev-cur-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-25",
+        "ver:45-2019-qh14:2021-01-01#dieu-27",
+        "ver:45-2019-qh14:2021-01-01#dieu-26",
+        "ver:45-2019-qh14:2021-01-01#dieu-53",
+        "ver:45-2019-qh14:2021-01-01#dieu-24"
+      ],
+      "dev-cur-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-109",
+        "ver:41-2024-qh15:2025-07-01#dieu-85",
+        "ver:41-2024-qh15:2025-07-01#dieu-90",
+        "ver:41-2024-qh15:2025-07-01#dieu-23",
+        "ver:41-2024-qh15:2025-07-01#dieu-110"
+      ],
+      "dev-cur-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-139",
+        "ver:41-2024-qh15:2025-07-01#dieu-53",
+        "ver:41-2024-qh15:2025-07-01#dieu-54",
+        "ver:41-2024-qh15:2025-07-01#dieu-55",
+        "ver:41-2024-qh15:2025-07-01#dieu-52"
+      ],
+      "dev-hist-01": [
+        "ver:10-2012-qh13:2013-05-01#dieu-104",
+        "ver:10-2012-qh13:2013-05-01#dieu-106",
+        "ver:10-2012-qh13:2013-05-01#dieu-110",
+        "ver:10-2012-qh13:2013-05-01#dieu-111",
+        "ver:10-2012-qh13:2013-05-01#dieu-97"
+      ],
+      "dev-hist-02": [
+        "ver:10-2012-qh13:2013-05-01#dieu-116",
+        "ver:10-2012-qh13:2013-05-01#dieu-111",
+        "ver:10-2012-qh13:2013-05-01#dieu-115",
+        "ver:10-2012-qh13:2013-05-01#dieu-155",
+        "ver:10-2012-qh13:2013-05-01#dieu-114"
+      ],
+      "dev-hist-03": [
+        "ver:58-2014-qh13:2016-01-01#dieu-60",
+        "ver:58-2014-qh13:2016-01-01#dieu-77",
+        "ver:58-2014-qh13:2016-01-01#dieu-110",
+        "ver:58-2014-qh13:2016-01-01#dieu-75",
+        "ver:58-2014-qh13:2016-01-01#dieu-58"
+      ],
+      "dev-hist-04": [
+        "ver:45-2019-qh14:2021-01-01#dieu-139",
+        "ver:58-2014-qh13:2016-01-01#dieu-34",
+        "ver:58-2014-qh13:2016-01-01#dieu-40",
+        "ver:58-2014-qh13:2016-01-01#dieu-32",
+        "ver:58-2014-qh13:2016-01-01#dieu-41"
+      ],
+      "dev-old-01": [
+        "ver:10-2012-qh13:2013-05-01#dieu-187",
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:10-2012-qh13:2013-05-01#dieu-166",
+        "ver:10-2012-qh13:2013-05-01#dieu-167",
+        "ver:45-2019-qh14:2021-01-01#dieu-219"
+      ],
+      "dev-old-02": [
+        "ver:58-2014-qh13:2016-01-01#dieu-54",
+        "ver:58-2014-qh13:2016-01-01#dieu-73",
+        "ver:41-2024-qh15:2025-07-01#dieu-141",
+        "ver:41-2024-qh15:2025-07-01#dieu-70",
+        "ver:58-2014-qh13:2016-01-01#dieu-76"
+      ],
+      "dev-chg-01": [
+        "ver:58-2014-qh13:2016-01-01#dieu-56",
+        "ver:45-2019-qh14:2021-01-01#dieu-219",
+        "ver:58-2014-qh13:2016-01-01#dieu-74",
+        "ver:58-2014-qh13:2016-01-01#dieu-55",
+        "ver:45-2019-qh14:2021-01-01#dieu-169"
+      ],
+      "dev-rep-01": [
+        "ver:41-2024-qh15:2025-07-01#dieu-140",
+        "ver:41-2024-qh15:2025-07-01#dieu-74",
+        "ver:41-2024-qh15:2025-07-01#dieu-6",
+        "ver:41-2024-qh15:2025-07-01#dieu-141",
+        "ver:41-2024-qh15:2025-07-01#dieu-17"
+      ],
+      "dev-rep-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-220",
+        "ver:10-2012-qh13:2013-05-01#dieu-240",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-114",
+        "ver:10-2012-qh13:2013-05-01#dieu-122",
+        "ver:45-2019-qh14:2021-01-01#dieu-121"
+      ],
+      "dev-def-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:45-2019-qh14:2021-01-01#dieu-164",
+        "ver:45-2019-qh14:2021-01-01#dieu-117",
+        "ver:45-2019-qh14:2021-01-01#dieu-5",
+        "ver:45-2019-qh14:2021-01-01#dieu-217"
+      ],
+      "dev-def-02": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-84",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-86",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-85",
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-69"
+      ],
+      "dev-multi-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-57",
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60"
+      ],
+      "dev-multi-02": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-66",
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-67",
+        "ver:45-2019-qh14:2021-01-01#dieu-114",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60"
+      ],
+      "dev-noacc-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55",
+        "ver:45-2019-qh14:2021-01-01#dieu-97",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-57",
+        "ver:45-2019-qh14:2021-01-01#dieu-47"
+      ],
+      "dev-noacc-02": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-8",
+        "ver:45-2019-qh14:2021-01-01#dieu-67",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-84",
+        "ver:45-2019-qh14:2021-01-01#dieu-74",
+        "ver:45-2019-qh14:2021-01-01#dieu-46"
+      ],
+      "dev-noacc-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:45-2019-qh14:2021-01-01#dieu-219",
+        "ver:45-2019-qh14:2021-01-01#dieu-149",
+        "ver:41-2024-qh15:2025-07-01#dieu-100",
+        "ver:41-2024-qh15:2025-07-01#dieu-66"
+      ],
+      "dev-amb-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-3",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-1",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-9",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-30",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-2"
+      ],
+      "dev-amb-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-89",
+        "ver:41-2024-qh15:2025-07-01#dieu-110",
+        "ver:41-2024-qh15:2025-07-01#dieu-88",
+        "ver:41-2024-qh15:2025-07-01#dieu-86",
+        "ver:41-2024-qh15:2025-07-01#dieu-115"
+      ],
+      "dev-none-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-154",
+        "ver:45-2019-qh14:2021-01-01#dieu-157",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-24",
+        "ver:45-2019-qh14:2021-01-01#dieu-151",
+        "ver:45-2019-qh14:2021-01-01#dieu-152"
+      ],
+      "dev-none-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-102",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-54",
+        "ver:45-2019-qh14:2021-01-01#dieu-96",
+        "ver:41-2024-qh15:2025-07-01#dieu-99",
+        "ver:41-2024-qh15:2025-07-01#dieu-104"
+      ],
+      "dev-nye-01": [
+        "ver:24-2026-qh16:2027-03-01#dieu-2",
+        "ver:41-2024-qh15:2025-07-01#dieu-140",
+        "ver:24-2026-qh16:2027-03-01#dieu-3",
+        "ver:24-2026-qh16:2027-03-01#dieu-1",
+        "ver:45-2019-qh14:2021-01-01#dieu-220"
+      ]
+    },
+    "R3 +ontology filter/expansion": {
+      "dev-sem-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-17",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-5",
+        "ver:45-2019-qh14:2021-01-01#dieu-21",
+        "ver:45-2019-qh14:2021-01-01#dieu-14",
+        "ver:45-2019-qh14:2021-01-01#dieu-30"
+      ],
+      "dev-sem-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-43",
+        "ver:41-2024-qh15:2025-07-01#dieu-46",
+        "ver:41-2024-qh15:2025-07-01#dieu-44",
+        "ver:41-2024-qh15:2025-07-01#dieu-45",
+        "ver:41-2024-qh15:2025-07-01#dieu-48"
+      ],
+      "dev-sem-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-26",
+        "ver:45-2019-qh14:2021-01-01#dieu-25",
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:45-2019-qh14:2021-01-01#dieu-101",
+        "ver:45-2019-qh14:2021-01-01#dieu-24"
+      ],
+      "dev-sem-04": [
+        "ver:45-2019-qh14:2021-01-01#dieu-48",
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:45-2019-qh14:2021-01-01#dieu-115",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-65",
+        "ver:45-2019-qh14:2021-01-01#dieu-128"
+      ],
+      "dev-sem-05": [
+        "ver:45-2019-qh14:2021-01-01#dieu-111",
+        "ver:45-2019-qh14:2021-01-01#dieu-109",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-64",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-63"
+      ],
+      "dev-sem-06": [
+        "ver:45-2019-qh14:2021-01-01#dieu-123",
+        "ver:45-2019-qh14:2021-01-01#dieu-126",
+        "ver:45-2019-qh14:2021-01-01#dieu-122",
+        "ver:45-2019-qh14:2021-01-01#dieu-127",
+        "ver:45-2019-qh14:2021-01-01#dieu-125"
+      ],
+      "dev-sem-07": [
+        "ver:41-2024-qh15:2025-07-01#dieu-32",
+        "ver:41-2024-qh15:2025-07-01#dieu-66",
+        "ver:41-2024-qh15:2025-07-01#dieu-86",
+        "ver:41-2024-qh15:2025-07-01#dieu-111",
+        "ver:41-2024-qh15:2025-07-01#dieu-89"
+      ],
+      "dev-cite-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:45-2019-qh14:2021-01-01#dieu-96",
+        "ver:45-2019-qh14:2021-01-01#dieu-207",
+        "ver:45-2019-qh14:2021-01-01#dieu-97",
+        "ver:45-2019-qh14:2021-01-01#dieu-102"
+      ],
+      "dev-cite-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-85",
+        "ver:41-2024-qh15:2025-07-01#dieu-109",
+        "ver:41-2024-qh15:2025-07-01#dieu-23",
+        "ver:41-2024-qh15:2025-07-01#dieu-90",
+        "ver:41-2024-qh15:2025-07-01#dieu-84"
+      ],
+      "dev-cite-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-115",
+        "ver:45-2019-qh14:2021-01-01#dieu-36",
+        "ver:45-2019-qh14:2021-01-01#dieu-201",
+        "ver:45-2019-qh14:2021-01-01#dieu-179",
+        "ver:45-2019-qh14:2021-01-01#dieu-219"
+      ],
+      "dev-cite-04": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-114",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-2",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-115",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-105"
+      ],
+      "dev-num-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-59",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-62",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-61",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55"
+      ],
+      "dev-num-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-7",
+        "ver:41-2024-qh15:2025-07-01#dieu-31",
+        "ver:41-2024-qh15:2025-07-01#dieu-141",
+        "ver:41-2024-qh15:2025-07-01#dieu-83",
+        "ver:41-2024-qh15:2025-07-01#dieu-67"
+      ],
+      "dev-alias-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-112",
+        "ver:45-2019-qh14:2021-01-01#dieu-115",
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:45-2019-qh14:2021-01-01#dieu-111",
+        "ver:45-2019-qh14:2021-01-01#dieu-98"
+      ],
+      "dev-alias-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-98",
+        "ver:41-2024-qh15:2025-07-01#dieu-65",
+        "ver:41-2024-qh15:2025-07-01#dieu-69",
+        "ver:41-2024-qh15:2025-07-01#dieu-101",
+        "ver:41-2024-qh15:2025-07-01#dieu-23"
+      ],
+      "dev-alias-03": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-84",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-86",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-85",
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-69"
+      ],
+      "dev-cur-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-25",
+        "ver:45-2019-qh14:2021-01-01#dieu-27",
+        "ver:45-2019-qh14:2021-01-01#dieu-26",
+        "ver:45-2019-qh14:2021-01-01#dieu-53",
+        "ver:45-2019-qh14:2021-01-01#dieu-24"
+      ],
+      "dev-cur-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-109",
+        "ver:41-2024-qh15:2025-07-01#dieu-85",
+        "ver:41-2024-qh15:2025-07-01#dieu-90",
+        "ver:41-2024-qh15:2025-07-01#dieu-23",
+        "ver:41-2024-qh15:2025-07-01#dieu-110"
+      ],
+      "dev-cur-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-139",
+        "ver:41-2024-qh15:2025-07-01#dieu-53",
+        "ver:41-2024-qh15:2025-07-01#dieu-54",
+        "ver:41-2024-qh15:2025-07-01#dieu-55",
+        "ver:41-2024-qh15:2025-07-01#dieu-52"
+      ],
+      "dev-hist-01": [
+        "ver:10-2012-qh13:2013-05-01#dieu-104",
+        "ver:10-2012-qh13:2013-05-01#dieu-106",
+        "ver:10-2012-qh13:2013-05-01#dieu-110",
+        "ver:10-2012-qh13:2013-05-01#dieu-111",
+        "ver:10-2012-qh13:2013-05-01#dieu-97"
+      ],
+      "dev-hist-02": [
+        "ver:10-2012-qh13:2013-05-01#dieu-116",
+        "ver:10-2012-qh13:2013-05-01#dieu-111",
+        "ver:10-2012-qh13:2013-05-01#dieu-115",
+        "ver:10-2012-qh13:2013-05-01#dieu-155",
+        "ver:10-2012-qh13:2013-05-01#dieu-114"
+      ],
+      "dev-hist-03": [
+        "ver:58-2014-qh13:2016-01-01#dieu-60",
+        "ver:58-2014-qh13:2016-01-01#dieu-77",
+        "ver:58-2014-qh13:2016-01-01#dieu-110",
+        "ver:58-2014-qh13:2016-01-01#dieu-75",
+        "ver:58-2014-qh13:2016-01-01#dieu-58"
+      ],
+      "dev-hist-04": [
+        "ver:45-2019-qh14:2021-01-01#dieu-139",
+        "ver:58-2014-qh13:2016-01-01#dieu-34",
+        "ver:58-2014-qh13:2016-01-01#dieu-40",
+        "ver:58-2014-qh13:2016-01-01#dieu-32",
+        "ver:58-2014-qh13:2016-01-01#dieu-41"
+      ],
+      "dev-old-01": [
+        "ver:10-2012-qh13:2013-05-01#dieu-187",
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:10-2012-qh13:2013-05-01#dieu-166",
+        "ver:10-2012-qh13:2013-05-01#dieu-167",
+        "ver:45-2019-qh14:2021-01-01#dieu-219"
+      ],
+      "dev-old-02": [
+        "ver:58-2014-qh13:2016-01-01#dieu-73",
+        "ver:58-2014-qh13:2016-01-01#dieu-54",
+        "ver:41-2024-qh15:2025-07-01#dieu-141",
+        "ver:41-2024-qh15:2025-07-01#dieu-70",
+        "ver:58-2014-qh13:2016-01-01#dieu-76"
+      ],
+      "dev-chg-01": [
+        "ver:58-2014-qh13:2016-01-01#dieu-56",
+        "ver:45-2019-qh14:2021-01-01#dieu-219",
+        "ver:58-2014-qh13:2016-01-01#dieu-74",
+        "ver:58-2014-qh13:2016-01-01#dieu-55",
+        "ver:45-2019-qh14:2021-01-01#dieu-169"
+      ],
+      "dev-rep-01": [
+        "ver:41-2024-qh15:2025-07-01#dieu-140",
+        "ver:41-2024-qh15:2025-07-01#dieu-74",
+        "ver:41-2024-qh15:2025-07-01#dieu-6",
+        "ver:41-2024-qh15:2025-07-01#dieu-141",
+        "ver:41-2024-qh15:2025-07-01#dieu-17"
+      ],
+      "dev-rep-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-220",
+        "ver:10-2012-qh13:2013-05-01#dieu-240",
+        "ver:10-2012-qh13:2013-05-01#dieu-122",
+        "ver:10-2012-qh13:2013-05-01#dieu-76",
+        "ver:45-2019-qh14:2021-01-01#dieu-121"
+      ],
+      "dev-def-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:45-2019-qh14:2021-01-01#dieu-164",
+        "ver:45-2019-qh14:2021-01-01#dieu-117",
+        "ver:45-2019-qh14:2021-01-01#dieu-5",
+        "ver:45-2019-qh14:2021-01-01#dieu-217"
+      ],
+      "dev-def-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-84",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-86",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-85",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-69"
+      ],
+      "dev-multi-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-57",
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60"
+      ],
+      "dev-multi-02": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-66",
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-67",
+        "ver:45-2019-qh14:2021-01-01#dieu-114",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60"
+      ],
+      "dev-noacc-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55",
+        "ver:45-2019-qh14:2021-01-01#dieu-97",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-57",
+        "ver:45-2019-qh14:2021-01-01#dieu-47"
+      ],
+      "dev-noacc-02": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-8",
+        "ver:45-2019-qh14:2021-01-01#dieu-67",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-84",
+        "ver:45-2019-qh14:2021-01-01#dieu-74",
+        "ver:45-2019-qh14:2021-01-01#dieu-46"
+      ],
+      "dev-noacc-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:45-2019-qh14:2021-01-01#dieu-219",
+        "ver:45-2019-qh14:2021-01-01#dieu-149",
+        "ver:41-2024-qh15:2025-07-01#dieu-100",
+        "ver:41-2024-qh15:2025-07-01#dieu-66"
+      ],
+      "dev-amb-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-3",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-1",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-9",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-30",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-2"
+      ],
+      "dev-amb-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-89",
+        "ver:41-2024-qh15:2025-07-01#dieu-110",
+        "ver:41-2024-qh15:2025-07-01#dieu-88",
+        "ver:41-2024-qh15:2025-07-01#dieu-86",
+        "ver:41-2024-qh15:2025-07-01#dieu-115"
+      ],
+      "dev-none-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-154",
+        "ver:45-2019-qh14:2021-01-01#dieu-157",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-24",
+        "ver:45-2019-qh14:2021-01-01#dieu-151",
+        "ver:45-2019-qh14:2021-01-01#dieu-153"
+      ],
+      "dev-none-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-102",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-54",
+        "ver:45-2019-qh14:2021-01-01#dieu-96",
+        "ver:41-2024-qh15:2025-07-01#dieu-99",
+        "ver:41-2024-qh15:2025-07-01#dieu-104"
+      ],
+      "dev-nye-01": [
+        "ver:24-2026-qh16:2027-03-01#dieu-2",
+        "ver:41-2024-qh15:2025-07-01#dieu-140",
+        "ver:24-2026-qh16:2027-03-01#dieu-3",
+        "ver:24-2026-qh16:2027-03-01#dieu-1",
+        "ver:45-2019-qh14:2021-01-01#dieu-220"
+      ]
+    },
+    "R4 +graph expansion": {
+      "dev-sem-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-17",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-5",
+        "ver:45-2019-qh14:2021-01-01#dieu-21",
+        "ver:45-2019-qh14:2021-01-01#dieu-14",
+        "ver:45-2019-qh14:2021-01-01#dieu-30"
+      ],
+      "dev-sem-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-43",
+        "ver:41-2024-qh15:2025-07-01#dieu-46",
+        "ver:41-2024-qh15:2025-07-01#dieu-44",
+        "ver:41-2024-qh15:2025-07-01#dieu-45",
+        "ver:41-2024-qh15:2025-07-01#dieu-48"
+      ],
+      "dev-sem-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-26",
+        "ver:45-2019-qh14:2021-01-01#dieu-25",
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:45-2019-qh14:2021-01-01#dieu-101",
+        "ver:45-2019-qh14:2021-01-01#dieu-24"
+      ],
+      "dev-sem-04": [
+        "ver:45-2019-qh14:2021-01-01#dieu-48",
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:45-2019-qh14:2021-01-01#dieu-115",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-65",
+        "ver:45-2019-qh14:2021-01-01#dieu-128"
+      ],
+      "dev-sem-05": [
+        "ver:45-2019-qh14:2021-01-01#dieu-111",
+        "ver:45-2019-qh14:2021-01-01#dieu-109",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-64",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-63"
+      ],
+      "dev-sem-06": [
+        "ver:45-2019-qh14:2021-01-01#dieu-123",
+        "ver:45-2019-qh14:2021-01-01#dieu-126",
+        "ver:45-2019-qh14:2021-01-01#dieu-122",
+        "ver:45-2019-qh14:2021-01-01#dieu-127",
+        "ver:45-2019-qh14:2021-01-01#dieu-125"
+      ],
+      "dev-sem-07": [
+        "ver:41-2024-qh15:2025-07-01#dieu-32",
+        "ver:41-2024-qh15:2025-07-01#dieu-66",
+        "ver:41-2024-qh15:2025-07-01#dieu-86",
+        "ver:41-2024-qh15:2025-07-01#dieu-111",
+        "ver:41-2024-qh15:2025-07-01#dieu-89"
+      ],
+      "dev-cite-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:45-2019-qh14:2021-01-01#dieu-96",
+        "ver:45-2019-qh14:2021-01-01#dieu-207",
+        "ver:45-2019-qh14:2021-01-01#dieu-97",
+        "ver:45-2019-qh14:2021-01-01#dieu-102"
+      ],
+      "dev-cite-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-85",
+        "ver:41-2024-qh15:2025-07-01#dieu-109",
+        "ver:41-2024-qh15:2025-07-01#dieu-23",
+        "ver:41-2024-qh15:2025-07-01#dieu-90",
+        "ver:41-2024-qh15:2025-07-01#dieu-84"
+      ],
+      "dev-cite-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-115",
+        "ver:45-2019-qh14:2021-01-01#dieu-36",
+        "ver:45-2019-qh14:2021-01-01#dieu-201",
+        "ver:45-2019-qh14:2021-01-01#dieu-179",
+        "ver:45-2019-qh14:2021-01-01#dieu-219"
+      ],
+      "dev-cite-04": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-114",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-2",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-115",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-105"
+      ],
+      "dev-num-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-59",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-62",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-61",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55"
+      ],
+      "dev-num-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-7",
+        "ver:41-2024-qh15:2025-07-01#dieu-31",
+        "ver:41-2024-qh15:2025-07-01#dieu-141",
+        "ver:41-2024-qh15:2025-07-01#dieu-83",
+        "ver:41-2024-qh15:2025-07-01#dieu-67"
+      ],
+      "dev-alias-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-112",
+        "ver:45-2019-qh14:2021-01-01#dieu-115",
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:45-2019-qh14:2021-01-01#dieu-111",
+        "ver:45-2019-qh14:2021-01-01#dieu-98"
+      ],
+      "dev-alias-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-98",
+        "ver:41-2024-qh15:2025-07-01#dieu-65",
+        "ver:41-2024-qh15:2025-07-01#dieu-69",
+        "ver:41-2024-qh15:2025-07-01#dieu-101",
+        "ver:41-2024-qh15:2025-07-01#dieu-23"
+      ],
+      "dev-alias-03": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-84",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-86",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-85",
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-69"
+      ],
+      "dev-cur-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-25",
+        "ver:45-2019-qh14:2021-01-01#dieu-27",
+        "ver:45-2019-qh14:2021-01-01#dieu-26",
+        "ver:45-2019-qh14:2021-01-01#dieu-53",
+        "ver:45-2019-qh14:2021-01-01#dieu-24"
+      ],
+      "dev-cur-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-109",
+        "ver:41-2024-qh15:2025-07-01#dieu-85",
+        "ver:41-2024-qh15:2025-07-01#dieu-90",
+        "ver:41-2024-qh15:2025-07-01#dieu-23",
+        "ver:41-2024-qh15:2025-07-01#dieu-110"
+      ],
+      "dev-cur-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-139",
+        "ver:41-2024-qh15:2025-07-01#dieu-53",
+        "ver:41-2024-qh15:2025-07-01#dieu-54",
+        "ver:41-2024-qh15:2025-07-01#dieu-55",
+        "ver:41-2024-qh15:2025-07-01#dieu-52"
+      ],
+      "dev-hist-01": [
+        "ver:10-2012-qh13:2013-05-01#dieu-104",
+        "ver:10-2012-qh13:2013-05-01#dieu-106",
+        "ver:10-2012-qh13:2013-05-01#dieu-110",
+        "ver:10-2012-qh13:2013-05-01#dieu-111",
+        "ver:10-2012-qh13:2013-05-01#dieu-97"
+      ],
+      "dev-hist-02": [
+        "ver:10-2012-qh13:2013-05-01#dieu-116",
+        "ver:10-2012-qh13:2013-05-01#dieu-111",
+        "ver:10-2012-qh13:2013-05-01#dieu-115",
+        "ver:10-2012-qh13:2013-05-01#dieu-155",
+        "ver:10-2012-qh13:2013-05-01#dieu-114"
+      ],
+      "dev-hist-03": [
+        "ver:58-2014-qh13:2016-01-01#dieu-60",
+        "ver:58-2014-qh13:2016-01-01#dieu-77",
+        "ver:58-2014-qh13:2016-01-01#dieu-110",
+        "ver:58-2014-qh13:2016-01-01#dieu-75",
+        "ver:58-2014-qh13:2016-01-01#dieu-58"
+      ],
+      "dev-hist-04": [
+        "ver:45-2019-qh14:2021-01-01#dieu-139",
+        "ver:58-2014-qh13:2016-01-01#dieu-34",
+        "ver:58-2014-qh13:2016-01-01#dieu-40",
+        "ver:58-2014-qh13:2016-01-01#dieu-32",
+        "ver:58-2014-qh13:2016-01-01#dieu-41"
+      ],
+      "dev-old-01": [
+        "ver:10-2012-qh13:2013-05-01#dieu-187",
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:10-2012-qh13:2013-05-01#dieu-166",
+        "ver:10-2012-qh13:2013-05-01#dieu-167",
+        "ver:45-2019-qh14:2021-01-01#dieu-219"
+      ],
+      "dev-old-02": [
+        "ver:58-2014-qh13:2016-01-01#dieu-73",
+        "ver:58-2014-qh13:2016-01-01#dieu-54",
+        "ver:41-2024-qh15:2025-07-01#dieu-141",
+        "ver:41-2024-qh15:2025-07-01#dieu-70",
+        "ver:58-2014-qh13:2016-01-01#dieu-76"
+      ],
+      "dev-chg-01": [
+        "ver:58-2014-qh13:2016-01-01#dieu-56",
+        "ver:45-2019-qh14:2021-01-01#dieu-219",
+        "ver:58-2014-qh13:2016-01-01#dieu-74",
+        "ver:10-2012-qh13:2013-05-01#dieu-145",
+        "ver:58-2014-qh13:2016-01-01#dieu-55"
+      ],
+      "dev-rep-01": [
+        "ver:41-2024-qh15:2025-07-01#dieu-140",
+        "ver:41-2024-qh15:2025-07-01#dieu-74",
+        "ver:41-2024-qh15:2025-07-01#dieu-6",
+        "ver:41-2024-qh15:2025-07-01#dieu-141",
+        "ver:41-2024-qh15:2025-07-01#dieu-17"
+      ],
+      "dev-rep-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-220",
+        "ver:10-2012-qh13:2013-05-01#dieu-240",
+        "ver:10-2012-qh13:2013-05-01#dieu-122",
+        "ver:10-2012-qh13:2013-05-01#dieu-76",
+        "ver:45-2019-qh14:2021-01-01#dieu-121"
+      ],
+      "dev-def-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:45-2019-qh14:2021-01-01#dieu-164",
+        "ver:45-2019-qh14:2021-01-01#dieu-117",
+        "ver:45-2019-qh14:2021-01-01#dieu-5",
+        "ver:45-2019-qh14:2021-01-01#dieu-217"
+      ],
+      "dev-def-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-84",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-86",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-85",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-69"
+      ],
+      "dev-multi-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-57",
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60"
+      ],
+      "dev-multi-02": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-66",
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-67",
+        "ver:45-2019-qh14:2021-01-01#dieu-114",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60"
+      ],
+      "dev-noacc-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55",
+        "ver:45-2019-qh14:2021-01-01#dieu-97",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-57",
+        "ver:45-2019-qh14:2021-01-01#dieu-47"
+      ],
+      "dev-noacc-02": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-8",
+        "ver:45-2019-qh14:2021-01-01#dieu-67",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-84",
+        "ver:45-2019-qh14:2021-01-01#dieu-74",
+        "ver:45-2019-qh14:2021-01-01#dieu-46"
+      ],
+      "dev-noacc-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:45-2019-qh14:2021-01-01#dieu-219",
+        "ver:45-2019-qh14:2021-01-01#dieu-149",
+        "ver:41-2024-qh15:2025-07-01#dieu-100",
+        "ver:41-2024-qh15:2025-07-01#dieu-66"
+      ],
+      "dev-amb-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-3",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-1",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-9",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-30",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-2"
+      ],
+      "dev-amb-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-89",
+        "ver:41-2024-qh15:2025-07-01#dieu-110",
+        "ver:41-2024-qh15:2025-07-01#dieu-88",
+        "ver:41-2024-qh15:2025-07-01#dieu-86",
+        "ver:41-2024-qh15:2025-07-01#dieu-115"
+      ],
+      "dev-none-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-154",
+        "ver:45-2019-qh14:2021-01-01#dieu-157",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-24",
+        "ver:45-2019-qh14:2021-01-01#dieu-151",
+        "ver:45-2019-qh14:2021-01-01#dieu-153"
+      ],
+      "dev-none-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-102",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-54",
+        "ver:45-2019-qh14:2021-01-01#dieu-96",
+        "ver:41-2024-qh15:2025-07-01#dieu-99",
+        "ver:41-2024-qh15:2025-07-01#dieu-104"
+      ],
+      "dev-nye-01": [
+        "ver:24-2026-qh16:2027-03-01#dieu-2",
+        "ver:41-2024-qh15:2025-07-01#dieu-140",
+        "ver:24-2026-qh16:2027-03-01#dieu-3",
+        "ver:24-2026-qh16:2027-03-01#dieu-1",
+        "ver:45-2019-qh14:2021-01-01#dieu-220"
+      ]
+    }
+  }
+}

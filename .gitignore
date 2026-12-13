@@ -16,3 +16,7 @@ data/models/
 node_modules/
 .next/
 npm-cache/
+
+deploy/.env.prod
+backups/
+deploy/.env.ci

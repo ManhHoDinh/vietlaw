@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "model": "openai:anthropic/claude-sonnet-5@default",
+    "agent_prompt": "research-v6",
+    "baseline": "rag-baseline-v2",
+    "planner": "llm",
+    "max_tool_calls": 8,
+    "cases": 1,
+    "today": "2026-11-29",
+    "cases_file": "C:\\Users\\DINHMA~1\\AppData\\Local\\Temp\\claude\\2a3321cbfbb10f8a\\535d0861-9e7e-4311-9daf-55a491bcb67e\\scratchpad\\cmp2.jsonl"
+  },
+  "summary": {
+    "agent": {
+      "cases": 1,
+      "answer_correct": null,
+      "answer_correct__n": 0,
+      "citation_accuracy": null,
+      "citation_accuracy__n": 0,
+      "provision_accuracy": null,
+      "provision_accuracy__n": 0,
+      "version_accuracy": null,
+      "version_accuracy__n": 0,
+      "temporal_accuracy": null,
+      "temporal_accuracy__n": 0,
+      "evidence_sufficiency": null,
+      "evidence_sufficiency__n": 0,
+      "unsupported_claims": null,
+      "unsupported_claims__n": 0,
+      "unsupported_caught": null,
+      "unsupported_caught__n": 0,
+      "abstained_correctly": null,
+      "abstained_correctly__n": 0,
+      "abstained_wrongly": null,
+      "abstained_wrongly__n": 0,
+      "tool_selection": null,
+      "tool_selection__n": 0,
+      "tool_argument_ok": null,
+      "tool_argument_ok__n": 0,
+      "tool_calls": null,
+      "tool_calls__n": 0,
+      "repeated_calls": null,
+      "repeated_calls__n": 0,
+      "input_tokens": null,
+      "input_tokens__n": 0,
+      "output_tokens": null,
+      "output_tokens__n": 0,
+      "cost_usd": null,
+      "cost_usd__n": 0,
+      "latency_ms": 163733.2,
+      "latency_ms__n": 1,
+      "failed_run": 1.0,
+      "failed_run__n": 1,
+      "latency_ms_p50": 163733.2,
+      "latency_ms_max": 163733.2
+    }
+  },
+  "by_category": {
+    "comparison": {
+      "agent": {
+        "cases": 1,
+        "answer_correct": null,
+        "failed_runs": 1,
+        "tool_calls": null
+      }
+    }
+  },
+  "results": {
+    "agent": [
+      {
+        "id": "dev-cmp-02",
+        "category": "comparison",
+        "status": "error",
+        "metrics": {
+          "answer_correct": null,
+          "citation_accuracy": null,
+          "provision_accuracy": null,
+          "version_accuracy": null,
+          "temporal_accuracy": null,
+          "evidence_sufficiency": null,
+          "unsupported_claims": null,
+          "unsupported_caught": null,
+          "abstained_correctly": null,
+          "abstained_wrongly": null,
+          "tool_selection": null,
+          "tool_argument_ok": null,
+          "tool_calls": null,
+          "repeated_calls": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cost_usd": null,
+          "latency_ms": 163733.2,
+          "failed_run": true
+        },
+        "cited": [],
+        "conclusion": "Chưa thể trả lời có căn cứ: câu trả lời dự thảo không vượt qua kiểm tra trích dẫn.",
+        "tools": [
+          "get_legal_work",
+          "get_legal_work",
+          "hybrid_search_legal",
+          "get_legal_work",
+          "resolve_citation",
+          "hybrid_search_legal",
+          "resolve_citation",
+          "get_provision",
+          "get_provision",
+          "compare_provisions"
+        ],
+        "open_issues": [],
+        "caught_issues": [],
+        "error": "Invalid response from openai chat completions endpoint: 1 validation error for ChatCompletion\nchoices.0.message\n  Input should be a valid dictionary or instance of _ChatCompletionMessage [type=model_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/model_type | cause: 1 validation error for ChatCompletion\nchoices.0.message\n  Input should be a valid dictionary or instance of _ChatCompletionMessage [type=model_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/model_type",
+        "run_id": "87f36da4-36ab-403c-a354-29af83f898bf",
+        "intent": "comparison",
+        "plan_source": "model",
+        "stop_reason": "model_error",
+        "evidence": "unknown",
+        "rounds": 0
+      }
+    ]
+  }
+}

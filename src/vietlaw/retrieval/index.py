@@ -112,15 +112,8 @@ def build_index(
     return BuildReport(index_id, collection, rows_count, encoded, reused, seconds)
 
 
-def _populate(
-    session: Session,
-    client: QdrantClient,
-    embedder: Embedder,
-    index_id: str,
-    collection: str,
-    version_ids: list[str],
-) -> tuple[int, int, int]:
-    """Fill a new collection and its membership rows. Returns (chunks, encoded, reused)."""
+def create_payload_indexes(client: QdrantClient, collection: str) -> None:
+    """The payload fields the temporal and type filters use (shared by full and incremental builds)."""
     for field_name, schema in (
         ("work_id", qm.PayloadSchemaType.KEYWORD),
         ("version_id", qm.PayloadSchemaType.KEYWORD),
@@ -130,6 +123,18 @@ def _populate(
         ("early_from", qm.PayloadSchemaType.DATETIME),
     ):
         client.create_payload_index(collection, field_name=field_name, field_schema=schema)
+
+
+def _populate(
+    session: Session,
+    client: QdrantClient,
+    embedder: Embedder,
+    index_id: str,
+    collection: str,
+    version_ids: list[str],
+) -> tuple[int, int, int]:
+    """Fill a new collection and its membership rows. Returns (chunks, encoded, reused)."""
+    create_payload_indexes(client, collection)
 
     rows = session.execute(
         sa.select(m.LegalChunk, m.LegalVersion, m.LegalWork)

@@ -55,6 +55,7 @@ def settings() -> Settings:
         qdrant_collection_prefix="agent_chunks",
         qdrant_production_alias="agent_prod",
         agent_timeout_seconds=30,
+        agent_planner="rules",  # these tests script the research loop only; planning is tested separately
     )
 
 
@@ -95,7 +96,7 @@ def _answer(**overrides: Any) -> dict[str, Any]:
 
 
 def _search_call(query: str = "thời gian nghỉ ngày", **extra: Any) -> ModelResponse:
-    return ModelResponse(parts=[ToolCallPart("hybrid_search", {"query": query, **extra})])
+    return ModelResponse(parts=[ToolCallPart("hybrid_search_legal", {"query": query, **extra})])
 
 
 def _final(info: AgentInfo, answer: dict[str, Any]) -> ModelResponse:
@@ -116,9 +117,9 @@ def scripted(*turns: Turn | ModelResponse) -> FunctionModel:
 def _run(
     session: Session, retriever: Retriever, settings: Settings, model: FunctionModel, **kw: Any
 ) -> ResearchOutcome:
+    question = kw.pop("question", "Người lao động được nghỉ bao nhiêu ngày?")
     outcome = run_research(
-        session, "Người lao động được nghỉ bao nhiêu ngày?", settings=settings, retriever=retriever, actor="test",
-        today=TODAY, model=model, **kw,
+        session, question, settings=settings, retriever=retriever, actor="test", today=TODAY, model=model, **kw,
     )  # fmt: skip
     session.commit()
     return outcome
@@ -131,12 +132,12 @@ def test_verified_answer_is_returned_and_traced(db_session: Session, retriever: 
     assert outcome.status == "answered"
     assert outcome.answer.legal_basis[0].provision_id == NEW_CLAUSE
     run = db_session.get(m.AgentRun, outcome.run_id)
-    assert run is not None and run.status == "answered" and run.prompt_version == "research-v5"
+    assert run is not None and run.status == "answered" and run.prompt_version == "research-v6"
     assert run.verification == []
     assert outcome.evidence.status.value == "confirmed"
     assert run.answer is not None and run.answer["evidence"]["status"] == "confirmed"
     steps = db_session.scalars(sa.select(m.AgentStep).where(m.AgentStep.run_id == run.id)).all()
-    assert [(s.seq, s.tool) for s in steps] == [(1, "hybrid_search")]
+    assert [(s.seq, s.tool) for s in steps] == [(1, "hybrid_search_legal")]
     assert NEW_ARTICLE in steps[0].summary["hits"]
 
 
@@ -203,12 +204,12 @@ def test_spent_tool_budget_leaves_the_model_only_the_answer(
     def keep_searching(_messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
         offered.append(len(info.function_tools))
         if info.function_tools:
-            return _search_call()
+            return _search_call(f"thời gian nghỉ ngày {len(offered)}")
         return _final(info, _answer())  # no tools left: the model has to answer
 
     outcome = _run(db_session, retriever, limited, FunctionModel(keep_searching, model_name="scripted"))
     assert outcome.status == "answered"
-    assert offered == [13, 13, 13, 0]
+    assert offered == [7, 7, 7, 0]  # the 7 tools a general question is offered, then none
     steps = db_session.scalars(sa.select(m.AgentStep).where(m.AgentStep.run_id == outcome.run_id)).all()
     assert len(steps) == 3
 
@@ -218,7 +219,7 @@ def test_parallel_batch_past_the_budget_is_still_capped(
 ) -> None:
     """A batch sent while one call was left can overshoot by the slack; beyond that the run is stopped."""
     limited = settings.model_copy(update={"agent_max_tool_calls": 3})
-    batch = ModelResponse(parts=[ToolCallPart("hybrid_search", {"query": f"nghỉ {i}"}) for i in range(12)])
+    batch = ModelResponse(parts=[ToolCallPart("hybrid_search_legal", {"query": f"nghỉ {i}"}) for i in range(12)])
     outcome = _run(db_session, retriever, limited, scripted(batch))
     assert outcome.status == "limit_exceeded"
     assert outcome.answer.status.value == "abstained"
@@ -235,17 +236,25 @@ def test_consecutive_web_calls_are_capped(db_session: Session, retriever: Retrie
             )
         ]
 
-    web = ModelResponse(parts=[ToolCallPart("search_official_sources", {"keywords": ["thử nghiệm"]})])
+    def web(word: str) -> ModelResponse:
+        arguments = {"keywords": ["thử nghiệm", word], "include_official_listing": True}
+        return ModelResponse(parts=[ToolCallPart("search_latest_documents", arguments)])
+
     abstain = _answer(status="abstained", key_points=[], legal_basis=[])
-    model = scripted(web, web, web, web, lambda _m, info: _final(info, abstain))
-    outcome = _run(db_session, retriever, settings, model, official_search=fake_search)
+    model = scripted(web("a1"), web("b2"), web("c3"), web("d4"), lambda _m, info: _final(info, abstain))
+    outcome = _run(
+        db_session, retriever, settings, model, official_search=fake_search,
+        question="Văn bản mới nhất về thử nghiệm là gì?",
+    )  # fmt: skip
 
     assert outcome.status == "abstained"
     assert len(calls) == 3  # the fourth consecutive call is refused without touching the source
     run = db_session.get(m.AgentRun, outcome.run_id)
     assert run is not None
     steps = db_session.scalars(sa.select(m.AgentStep).where(m.AgentStep.run_id == run.id).order_by(m.AgentStep.seq))
-    assert [s.summary.get("allowed") for s in steps] == [True, True, True, False]
+    rows = list(steps)
+    assert [bool(s.summary.get("official_listing")) for s in rows] == [True, True, True, False]
+    assert "consecutive gazette calls" in str(rows[-1].summary["notes"])
 
 
 def test_refusal_is_reported_not_raised(db_session: Session, retriever: Retriever, settings: Settings) -> None:
@@ -320,11 +329,8 @@ def test_boilerplate_quote_is_too_short(db_session: Session, retriever: Retrieve
 def test_old_new_comparison_uses_counterpart_and_diff_tools(
     db_session: Session, retriever: Retriever, settings: Settings
 ) -> None:
-    """UC3: the old provision is never searched for; find_counterpart retrieves it, so it can be cited."""
-    counterpart = ModelResponse(parts=[ToolCallPart("find_counterpart", {"provision_id": NEW_ARTICLE})])
-    compare = ModelResponse(
-        parts=[ToolCallPart("compare_provisions", {"old_provision_id": OLD_ARTICLE, "new_provision_id": NEW_ARTICLE})]
-    )
+    """UC3: the old provision is never searched for; compare_provisions finds it, so it can be cited."""
+    compare = ModelResponse(parts=[ToolCallPart("compare_provisions", {"provision_id": NEW_ARTICLE})])
     answer = _answer(
         conclusion="Thời gian nghỉ tăng từ 12 ngày lên 14 ngày.",
         key_points=[
@@ -342,18 +348,19 @@ def test_old_new_comparison_uses_counterpart_and_diff_tools(
             "changes": [{"description": "12 ngày → 14 ngày", "old_basis": 1, "new_basis": 0}],
         },
     )  # fmt: skip
-    model = scripted(_search_call(), counterpart, compare, lambda _m, info: _final(info, answer))
-    outcome = _run(db_session, retriever, settings, model)
+    model = scripted(_search_call(), compare, lambda _m, info: _final(info, answer))
+    outcome = _run(db_session, retriever, settings, model, question="Thời gian nghỉ thay đổi thế nào so với luật cũ?")
 
     assert outcome.status == "answered" and outcome.issues == []
     assert outcome.answer.comparison is not None
     steps = db_session.scalars(
         sa.select(m.AgentStep).where(m.AgentStep.run_id == outcome.run_id).order_by(m.AgentStep.seq)
     ).all()
-    assert [s.tool for s in steps] == ["hybrid_search", "find_counterpart", "compare_provisions"]
-    assert steps[1].summary["match_provision_id"] == OLD_ARTICLE
-    assert steps[2].summary["identical"] is False
-    assert "changed_deadline" in str(steps[2].summary["signals"])
+    assert [s.tool for s in steps] == ["hybrid_search_legal", "compare_provisions"]
+    assert steps[1].summary["old_provision_id"] == OLD_ARTICLE
+    assert steps[1].summary["identical"] is False
+    assert "changed_deadline" in str(steps[1].summary["signals"])
+    assert outcome.plan is not None and outcome.plan.intent.value == "comparison"
 
 
 def test_version_tools_report_the_law_that_applied_instead(
@@ -361,12 +368,12 @@ def test_version_tools_report_the_law_that_applied_instead(
 ) -> None:
     """UC4: asked about the new law on a date before it took effect, the tools name the law in force then."""
     as_of = "2020-06-01"
-    status = ModelResponse(parts=[ToolCallPart("check_legal_status", {"work": "2/2020/QH14", "as_of": as_of})])
-    version = ModelResponse(parts=[ToolCallPart("get_legal_version", {"work": "2/2020/QH14", "as_of": as_of})])
-    missing = ModelResponse(parts=[ToolCallPart("find_counterpart", {"provision_id": OLD_ARTICLE})])
+    status = ModelResponse(parts=[ToolCallPart("get_legal_status", {"reference": "2/2020/QH14", "as_of": as_of})])
+    version = ModelResponse(parts=[ToolCallPart("get_version_as_of_date", {"work": "2/2020/QH14", "as_of": as_of})])
+    missing = ModelResponse(parts=[ToolCallPart("compare_provisions", {"provision_id": OLD_ARTICLE})])
     abstain = _answer(status="abstained", key_points=[], legal_basis=[])
     model = scripted(status, version, missing, lambda _m, info: _final(info, abstain))
-    outcome = _run(db_session, retriever, settings, model)
+    outcome = _run(db_session, retriever, settings, model, question="Luật mới có hiệu lực chưa, khác gì luật cũ?")
 
     steps = db_session.scalars(
         sa.select(m.AgentStep).where(m.AgentStep.run_id == outcome.run_id).order_by(m.AgentStep.seq)
@@ -375,13 +382,13 @@ def test_version_tools_report_the_law_that_applied_instead(
     assert steps[0].summary["status"] == "not_yet_effective"
     assert "ver:1-2010-qh12:2011-01-01" in str(steps[0].summary["related"])
     assert steps[1].summary["in_force"] is None and "effective_date" in str(steps[1].summary["evidence"])
-    assert steps[2].summary["match_provision_id"] is None  # nothing stored before the 2010 law
+    assert steps[2].summary["counterpart_found"] is False  # nothing stored before the 2010 law
 
 
 def test_law_title_instead_of_number_gets_a_usable_hint(
     db_session: Session, retriever: Retriever, settings: Settings
 ) -> None:
-    by_title = ModelResponse(parts=[ToolCallPart("get_legal_version", {"work": "Luật Thử nghiệm"})])
+    by_title = ModelResponse(parts=[ToolCallPart("get_version_as_of_date", {"work": "Luật Thử nghiệm"})])
     abstain = _answer(status="abstained", key_points=[], legal_basis=[])
     outcome = _run(db_session, retriever, settings, scripted(by_title, lambda _m, info: _final(info, abstain)))
     [step] = db_session.scalars(sa.select(m.AgentStep).where(m.AgentStep.run_id == outcome.run_id)).all()
@@ -394,13 +401,13 @@ def test_unstored_document_number_is_a_result_not_a_retry(
 ) -> None:
     """Asking about a law the store does not hold must lead to an abstention, not exhaust tool retries."""
     lookups = [
-        ToolCallPart("get_document", {"document": "168/2024/NĐ-CP"}),
-        ToolCallPart("check_legal_status", {"work": "99/2099/QH99"}),
-        ToolCallPart("get_legal_version", {"work": "99/2099/QH99"}),
+        ToolCallPart("get_legal_work", {"reference": "168/2024/NĐ-CP"}),
+        ToolCallPart("get_legal_status", {"reference": "99/2099/QH99"}),
+        ToolCallPart("get_version_as_of_date", {"work": "99/2099/QH99"}),
     ]
     abstain = _answer(status="abstained", key_points=[], legal_basis=[])
     model = scripted(*(ModelResponse(parts=[part]) for part in lookups), lambda _m, info: _final(info, abstain))
-    outcome = _run(db_session, retriever, settings, model)
+    outcome = _run(db_session, retriever, settings, model, question="Luật 99/2099/QH99 còn hiệu lực không?")
 
     assert outcome.status == "abstained"
     steps = db_session.scalars(
@@ -409,11 +416,11 @@ def test_unstored_document_number_is_a_result_not_a_retry(
     assert [s.error for s in steps] == [None, None, None]
     assert all(s.summary["in_verified_store"] is False for s in steps)
 
-    # A malformed reference is still an argument error the model is asked to fix.
-    by_title = ModelResponse(parts=[ToolCallPart("get_document", {"document": "Luật Thuế thu nhập"})])
+    # A title the store does not hold is also a result: nothing found, nothing to cite.
+    by_title = ModelResponse(parts=[ToolCallPart("get_legal_work", {"reference": "Luật Thuế thu nhập"})])
     outcome = _run(db_session, retriever, settings, scripted(by_title, lambda _m, info: _final(info, abstain)))
     [step] = db_session.scalars(sa.select(m.AgentStep).where(m.AgentStep.run_id == outcome.run_id)).all()
-    assert step.error is not None and "pass a document id" in step.error
+    assert step.error is None and step.summary["found"] is False
 
 
 # --- master prompt §16: prompt injection, LLM timeout, conflicting sources -------------------------------------

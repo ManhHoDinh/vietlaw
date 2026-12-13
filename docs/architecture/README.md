@@ -6,7 +6,7 @@ This folder holds the v2 architecture proposal from the M0 re-audit of 2026-11-2
 - [../DATA_MODEL.md](../DATA_MODEL.md)
 - [../RETRIEVAL.md](../RETRIEVAL.md)
 - [../AGENT.md](../AGENT.md)
-- [../UPDATE.md](../UPDATE.md)
+- [../UPDATE_PIPELINE.md](../UPDATE_PIPELINE.md)
 - [../EVALUATION.md](../EVALUATION.md)
 - [../DECISIONS.md](../DECISIONS.md)
 
@@ -20,6 +20,8 @@ This folder holds the v2 architecture proposal from the M0 re-audit of 2026-11-2
 | [06_update_pipeline.md](06_update_pipeline.md) | Monitor → … → Publish / Rollback, with deltas and invariants |
 | [07_evaluation_plan.md](07_evaluation_plan.md) | Benchmark, ablation ladder A0–A6, metrics, statistics |
 | [08_application_layers.md](08_application_layers.md) | Modular-monolith layers, module guide, request lifecycle, safety rules (M1) |
+| [10_grounding.md](10_grounding.md) | **Built (M3):** grounding pipeline, citation parser and resolver, validation layers, review workflow, measurements |
+| [09_ontology_and_data_model.md](09_ontology_and_data_model.md) | **Built (M2):** ontology and ER diagrams, identity, time, immutability, validation rules, first run on real data |
 
 Related:
 

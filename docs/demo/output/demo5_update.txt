@@ -1,0 +1,54 @@
+1. A first law appears at the source; the workflow stages it, a reviewer approves it.
+   source check (first law): listed=1 already_known=0 new_jobs=1 removed_from_source=[] outcomes=['awaiting_approval']
+   staged awaiting_approval; gates passed=True
+   approved -> released; index idx-20261129145422954; encoded 2 chunks
+
+2. The same source is checked again: every record maps to a known event, nothing is re-processed.
+   source check (unchanged): listed=1 already_known=1 new_jobs=0 removed_from_source=[] outcomes=[]
+
+3. The source page's metadata changes, the text does not: recorded, nothing re-embedded.
+   source check (metadata only): listed=1 already_known=0 new_jobs=1 removed_from_source=[] outcomes=['skipped_duplicate']
+   skipped_duplicate / metadata_only; metadata diff={"class": "modified", "fields": {"title": {"source": "Luật Thử nghiệm (cập nhật)", "stored": null}}}; new embeddings=0
+
+4. A replacing law arrives while the embedding service has a hiccup (one injected failure).
+   source check (replacing law): listed=2 already_known=1 new_jobs=1 removed_from_source=[] outcomes=['awaiting_approval']
+   change levels: {'source': 'new', 'version': 'replaced', 'document': 'new', 'metadata': 'unchanged', 'provision': 'unchanged', 'structure': 'unchanged'}
+   versions: [('ver:2-2020-qh14:2021-01-01', 'new'), ('ver:1-2010-qh12:2011-01-01', 'replaced')]
+   incremental index: {'unchanged': 0, 'added_reused': 0, 'added_encoded': 2, 'payload_updated': 2} (encoded now: 2)
+   gates: [('parsing', 'passed'), ('ontology_validation', 'passed'), ('grounding', 'passed'), ('citation_validation', 'passed'), ('citation_lookup', 'passed'), ('temporal', 'passed'), ('change_review', 'passed'), ('consistency', 'passed'), ('smoke_retrieval', 'passed'), ('retrieval_regression', 'skipped'), ('agent_regression', 'skipped')]
+   trace:
+        1 discover        submitted         -> queued             
+        3 discover        completed         -> discovered         {"next": "fetch"}
+        5 fetch           completed         -> fetched            {"next": "parse"}
+        7 parse           completed         -> parsed             {"next": "ground"}
+        9 ground          completed         -> grounded           {"next": "validate"}
+       11 validate        completed         -> validated          {"next": "detect_changes"}
+       13 detect_changes  completed         -> diffed             {"next": "analyze_impact"}
+       15 analyze_impact  completed         -> impact_analyzed    {"next": "stage"}
+       17 stage           failed            -> impact_analyzed    {"error": "ConnectionError: embedding service unavailable (injected)"}
+       18 stage           retry_scheduled   -> impact_analyzed    {"delay_seconds": 0.0}
+       20 stage           completed         -> staged             {"next": "index"}
+       21 index           completed         -> indexed            {"next": "evaluate"}
+       22 evaluate        completed         -> evaluated          {"next": "approval"}
+   approved -> released; old law ends 2021-01-01; in force today: ver:2-2020-qh14:2021-01-01
+
+5. The old file disappears from the source: REMOVED_FROM_SOURCE, never read as a repeal.
+   source check (record removed): listed=1 already_known=1 new_jobs=0 removed_from_source=['luat-1-2010.txt'] outcomes=[]
+   versions touched: none (old law still ends 2021-01-01, as its replacement says)
+
+6. A problem is found after publication: roll the replacement back.
+   production index back to idx-20261129145422954; old law valid_to=None
+   publication history: [('rollback', 'idx-20261129145422954'), ('publish', 'idx-20261129145425302'), ('publish', 'idx-20261129145422954')]
+{
+  "first_job": "4d8b1d9d-c9d6-48c0-83dd-b829ba6e2948",
+  "replacement_job": "2ee90a31-2791-4aa2-813d-adeeafe1bce3",
+  "removed_from_source": [
+    "luat-1-2010.txt"
+  ],
+  "encoded_total": 4,
+  "publications": [
+    "rollback",
+    "publish",
+    "publish"
+  ]
+}

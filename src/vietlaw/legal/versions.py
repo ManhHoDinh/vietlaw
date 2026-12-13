@@ -21,7 +21,12 @@ from vietlaw.legal.citations import path_label
 from vietlaw.legal.temporal import in_force_clause, version_in_force, versions_of
 
 _CLOSING = (RelationshipType.REPLACES, RelationshipType.REPEALS)
-_PARTIAL = (RelationshipType.AMENDS, RelationshipType.SUPPLEMENTS, RelationshipType.REPEALS)
+_PARTIAL = (
+    RelationshipType.AMENDS,
+    RelationshipType.SUPPLEMENTS,
+    RelationshipType.REPEALS,
+    RelationshipType.PARTIALLY_REPEALS,
+)
 _SNIPPET_CHARS = 300
 
 
@@ -87,8 +92,16 @@ def _document_ids(session: Session, work_id: str) -> list[str]:
     return list(session.scalars(sa.select(m.LegalDocument.id).where(m.LegalDocument.legal_work_id == work_id)).all())
 
 
+def edge_scope(edge: m.LegalRelationship) -> str | None:
+    """The provisions an edge touches, as text: the scope column (v2), else the legacy JSON evidence."""
+    if edge.scope and edge.scope.get("text"):
+        return str(edge.scope["text"])
+    legacy = (edge.evidence or {}).get("scope")
+    return str(legacy) if legacy else None
+
+
 def _whole_document(edge: m.LegalRelationship) -> bool:
-    return (edge.evidence or {}).get("scope") is None
+    return edge_scope(edge) is None
 
 
 def _edge_evidence(edge: m.LegalRelationship) -> Evidence:
@@ -328,7 +341,7 @@ def resolve_version(session: Session, work: m.LegalWork, as_of: dt.date) -> Vers
         for edge in partial:
             if edge.source_document_id in merged:
                 continue  # applied: this version was consolidated from the amending document
-            scope = (edge.evidence or {}).get("scope")
+            scope = edge_scope(edge)
             if scope is None or (edge.effective_date is not None and edge.effective_date > as_of):
                 continue
             if edge.effective_date is not None and edge.effective_date <= current.valid_from:

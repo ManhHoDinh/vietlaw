@@ -32,6 +32,8 @@ class EvidenceStatus(StrEnum):
 class ClaimSupport(StrEnum):
     CONFIRMED = "confirmed"  # restates a verified provision in force on the answer's date
     INFERRED = "inferred"  # interprets or applies the law, or rests only on historical/context provisions
+    CONFLICTING = "conflicting"  # the model marked the point disputed: retrieved sources disagree on it
+    UNKNOWN = "unknown"  # could not be established; used for what the answer lists as missing
 
 
 class ClaimAssessment(BaseModel):
@@ -55,7 +57,9 @@ def assess(answer: LegalAnswer) -> EvidenceAssessment:
         ClaimAssessment(
             statement=point.statement,
             support=(
-                ClaimSupport.CONFIRMED
+                ClaimSupport.CONFLICTING
+                if point.disputed
+                else ClaimSupport.CONFIRMED
                 if not point.is_interpretation and set(point.basis) & applicable
                 else ClaimSupport.INFERRED
             ),
@@ -76,8 +80,9 @@ def assess(answer: LegalAnswer) -> EvidenceAssessment:
 def _classify(answer: LegalAnswer, claims: list[ClaimAssessment]) -> tuple[EvidenceStatus, str]:
     if answer.status is AnswerStatus.ABSTAINED:
         return EvidenceStatus.UNKNOWN, "no verified answer"
-    if answer.conflicts:
-        return EvidenceStatus.CONFLICTING, f"{len(answer.conflicts)} conflicting source(s)"
+    disputed = sum(claim.support is ClaimSupport.CONFLICTING for claim in claims)
+    if answer.conflicts or disputed:
+        return EvidenceStatus.CONFLICTING, f"{max(len(answer.conflicts), disputed)} conflicting source(s)"
     inferred = sum(claim.support is ClaimSupport.INFERRED for claim in claims)
     if answer.status is AnswerStatus.ANSWERED and claims and not inferred:
         return EvidenceStatus.CONFIRMED, "every point restates verified law in force"

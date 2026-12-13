@@ -22,10 +22,13 @@ from vietlaw.config import Settings, get_settings
 from vietlaw.db import models as m
 from vietlaw.db.enums import UpdateJobStatus
 from vietlaw.db.session import session_scope
+from vietlaw.eval import research as research_eval
 from vietlaw.eval.agent import load_cases, run_cases
 from vietlaw.eval.alignment import evaluate, load_gold
+from vietlaw.eval.framework import add_quality_parser, quality_command
 from vietlaw.eval.retrieval import load_queries, run_mode, summarize
 from vietlaw.eval.update import run_update_benchmark
+from vietlaw.feedback.cli import add_feedback_parser, feedback_command
 from vietlaw.ingest.effective import apply_split_dates
 from vietlaw.ingest.extract import media_type_for
 from vietlaw.ingest.raw_store import RawStore
@@ -34,6 +37,7 @@ from vietlaw.legal import compare as comparison
 from vietlaw.legal.versions import find_work, resolve_version
 from vietlaw.logs import configure_logging
 from vietlaw.observability import setup_tracing
+from vietlaw.retrieval.commands import ablation_command, add_retrieve_parser, retrieve_command
 from vietlaw.retrieval.embedding import Embedder
 from vietlaw.retrieval.index import build_index, release_index, released_index
 from vietlaw.retrieval.runtime import get_embedder, get_qdrant
@@ -41,6 +45,8 @@ from vietlaw.retrieval.search import Retriever, SearchMode, SearchRequest
 from vietlaw.sources import congbao
 from vietlaw.sources.fetch import NoParseableFileError, fetch_congbao
 from vietlaw.sources.registry import MANUAL_SOURCE_ID, ensure_default_sources
+from vietlaw.traces_cli import add_trace_parser, trace_command
+from vietlaw.update import cli as update_cli
 from vietlaw.update import monitor, scheduler
 from vietlaw.update.service import UpdateError, UpdateService
 
@@ -116,11 +122,18 @@ def main(argv: list[str] | None = None) -> int:
     search.add_argument("--mode", choices=[m.value for m in SearchMode], default=SearchMode.HYBRID.value)
     search.add_argument("--top-k", type=int, default=5)
     search.add_argument("--index", default=None)
+    add_retrieve_parser(commands)
 
     ask = commands.add_parser("ask", help="ask the research agent a legal question")
     ask.add_argument("question")
     ask.add_argument("--as-of", type=dt.date.fromisoformat, default=None)
     ask.add_argument("--json", action="store_true", help="print the full structured answer")
+
+    research = commands.add_parser("research", help="research a legal question: sectioned answer and its trace")
+    research.add_argument("question")
+    research.add_argument("--as-of", type=dt.date.fromisoformat, default=None)
+    research.add_argument("--trace", action="store_true", help="also print the workflow stages and tool calls")
+    research.add_argument("--json", action="store_true", help="print the full structured report as JSON")
 
     provisions_cmd = commands.add_parser("provisions", help="maintenance of stored provisions")
     provisions_cmd.add_argument(
@@ -160,9 +173,14 @@ def main(argv: list[str] | None = None) -> int:
         decision = update_actions.add_parser(name)
         decision.add_argument("job_id", type=uuid.UUID)
         decision.add_argument("--note", default=None)
+    update_cli.add_parsers(update_actions)  # M6: run, process, resume, trace, preview, publications, demo
 
     evaluation = commands.add_parser("eval", help="run evaluations")
-    evaluation.add_argument("kind", choices=["retrieval", "agent", "alignment", "update"])
+    evaluation.add_argument("kind", choices=["retrieval", "agent", "alignment", "update", "research", "ablation"])
+    evaluation.add_argument("--configs", default=None, help="ablation: comma-separated presets/variants (R0..R5)")
+    evaluation.add_argument("--systems", default="agent,baseline", help="research: agent, baseline or both")
+    evaluation.add_argument("--limit", type=int, default=None, help="research: only the first N cases")
+    evaluation.add_argument("--categories", default=None, help="research: comma-separated categories to run")
     evaluation.add_argument("--queries", type=Path, default=None, help="query/case file (default per kind)")
     evaluation.add_argument("--index", default=None)
     evaluation.add_argument("--out", type=Path, default=Path("eval/results"))
@@ -170,15 +188,83 @@ def main(argv: list[str] | None = None) -> int:
         "--min-hit-at-5", type=float, default=None, help="exit non-zero if hybrid+citations hit@5 is below this"
     )
 
+    add_quality_parser(commands)  # M7: benchmark, suites, ablation ladder, regression gate, report
+    add_trace_parser(commands)  # M7: readable trace export of one agent run
+    add_feedback_parser(commands)  # M7: feedback and reviewable improvement proposals
+
+    validate = commands.add_parser("validate", help="run the ontology integrity rules (exit 1 on blocking ones)")
+    validate.add_argument("--rule", action="append", default=None, help="run only this rule (repeatable)")
+    validate.add_argument("--json", action="store_true", help="print the full report as JSON")
+    validate.add_argument("--limit", type=int, default=20, help="violations shown per rule")
+
+    sample = commands.add_parser("sample", help="the synthetic ontology sample (development data, not law)")
+    sample.add_argument("action", choices=["load"])
+    sample.add_argument("--force", action="store_true", help="load even if real documents are stored")
+
+    ground = commands.add_parser("ground", help="run the grounding pipeline on a file (dry run unless --store)")
+    ground.add_argument("path", type=Path)
+    ground.add_argument("--source", default=MANUAL_SOURCE_ID)
+    ground.add_argument("--url", default=None, help="where the file came from, for provenance")
+    ground.add_argument("--store", action="store_true", help="store the document (default: dry run)")
+    ground.add_argument("--json", action="store_true")
+
+    citations_cmd = commands.add_parser("citations", help="parse, resolve and measure citations")
+    citation_actions = citations_cmd.add_subparsers(dest="action", required=True)
+    resolve_citations = citation_actions.add_parser("resolve", help="resolve and store citations of stored versions")
+    resolve_citations.add_argument("--version", default=None, help="one version id (default: every released version)")
+    metrics = citation_actions.add_parser("metrics", help="coverage over stored mentions, accuracy on the gold set")
+    metrics.add_argument("--gold", type=Path, default=None, help="gold file (default eval/citations/gold.jsonl)")
+    assist = citation_actions.add_parser("assist", help="advisory LLM verdicts on uncertain candidates")
+    assist.add_argument("--limit", type=int, default=10)
+
+    review_cmd = commands.add_parser("review", help="review citation resolutions")
+    review_actions = review_cmd.add_subparsers(dest="action", required=True)
+    review_list = review_actions.add_parser("list")
+    review_list.add_argument("--limit", type=int, default=20)
+    for name in ("approve", "reject"):
+        decision_cmd = review_actions.add_parser(name)
+        decision_cmd.add_argument("resolution_id")
+        decision_cmd.add_argument("--note", default=None)
+    correct_cmd = review_actions.add_parser("correct")
+    correct_cmd.add_argument("mention_id")
+    correct_cmd.add_argument("--target", required=True, help="provision id (or work id with --type work)")
+    correct_cmd.add_argument("--type", default="provision", choices=["provision", "work", "version", "document"])
+    correct_cmd.add_argument("--path", default=None)
+    correct_cmd.add_argument("--note", required=True)
+    group_cmd = review_actions.add_parser("approve-group", help="approve one instrument's candidates in one work")
+    group_cmd.add_argument("group_key", help="e.g. 'title:bo luat lao dong'")
+    group_cmd.add_argument("work_id")
+    group_cmd.add_argument("--note", required=True)
+
     args = parser.parse_args(argv)
+    if args.command == "ground":
+        return _ground_command(args, settings)
+    if args.command == "citations":
+        return _citations_command(args, settings)
+    if args.command == "review":
+        return _review_command(args)
+    if args.command == "validate":
+        return _validate_command(args)
+    if args.command == "sample":
+        return _sample_command(args)
     if args.command == "index":
         return _index_command(args, settings)
     if args.command == "search":
         return _search_command(args, settings)
+    if args.command == "retrieve":
+        return retrieve_command(args, settings)
+    if args.command == "quality":
+        return quality_command(args, settings)
+    if args.command == "trace":
+        return trace_command(args, settings)
+    if args.command == "feedback":
+        return feedback_command(args, settings)
     if args.command == "eval":
         return _eval_command(args, settings)
     if args.command == "ask":
         return _ask_command(args, settings)
+    if args.command == "research":
+        return _research_command(args, settings)
     if args.command == "update":
         return _update_command(args, settings)
     if args.command == "provisions":
@@ -214,6 +300,159 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if failures else 0
     parser.error("unknown command")
     return 2
+
+
+def _validate_command(args: argparse.Namespace) -> int:
+    from vietlaw.ontology.validation import run_validation
+
+    with session_scope() as session:
+        report = run_validation(session, args.rule, limit=args.limit)
+    if args.json:
+        print(report.model_dump_json(indent=2))
+        return 0 if report.ok else 1
+    for result in report.rules:
+        mark = "ok " if result.count == 0 else ("BLOCK" if result.severity.value == "block" else "warn")
+        print(f"{mark:5} {result.rule_id:7} {result.count:5}  {result.title}")
+        for violation in result.violations:
+            print(f"        - {violation.message}")
+        if result.count:
+            print(f"        fix: {result.violations[0].hint}")
+    print(f"\n{report.blocking} blocking, {report.warnings} warnings")
+    return 0 if report.ok else 1
+
+
+def _ground_command(args: argparse.Namespace, settings: Settings) -> int:
+    from vietlaw.grounding.pipeline import GroundingPipeline
+
+    path: Path = args.path
+    part = RawPart(path.read_bytes(), media_type_for(path.name), path.name, args.url)
+    with session_scope() as session:
+        ensure_default_sources(session)
+        report = GroundingPipeline(session, RawStore(settings.raw_store_dir)).run(
+            RawInput(args.source, [part], source_url=args.url), actor="cli", dry_run=not args.store
+        )
+        if not args.store:
+            session.rollback()
+    if args.json:
+        print(json.dumps(report.summary(), ensure_ascii=False, indent=2, default=str))
+        return 1 if report.blocked else 0
+    for stage in report.stages:
+        counts = ", ".join(f"{k}={v}" for k, v in stage.counts.items())
+        print(f"{stage.stage.value:10} {stage.status:8} {stage.duration_ms:8.1f} ms  {counts}")
+        for issue in stage.issues:
+            layer = f"[{issue.layer}] " if issue.layer else ""
+            print(f"           {issue.severity.value:5} {layer}{issue.code}: {issue.message}")
+    for decision in report.decisions:
+        print(
+            f"decision   {decision.entity:12} {decision.decision.value:10} {decision.canonical_id}  ({decision.reason})"
+        )
+    print("citations ", report.citation_outcomes, "(dry run: nothing stored)" if not args.store else "")
+    return 1 if report.blocked else 0
+
+
+def _citations_command(args: argparse.Namespace, settings: Settings) -> int:
+    from vietlaw.grounding.citation_resolver import CitationResolver, resolve_version
+    from vietlaw.grounding.metrics import GOLD_PATH, corpus_metrics, gold_metrics
+
+    if args.action == "resolve":
+        with session_scope() as session:
+            resolver = CitationResolver(session)
+            versions = (
+                [args.version]
+                if args.version
+                else list(
+                    session.scalars(
+                        sa.select(m.LegalVersion.id).where(m.LegalVersion.status != "draft").order_by(m.LegalVersion.id)
+                    )
+                )
+            )
+            for version_id in versions:
+                stats = resolve_version(session, version_id, resolver=resolver)
+                print(
+                    f"{version_id}: {stats.mentions} mentions {stats.by_outcome}"
+                    + (f", {stats.skipped_reviewed} reviewed kept" if stats.skipped_reviewed else "")
+                )
+        return 0
+    if args.action == "metrics":
+        with session_scope() as session:
+            corpus = corpus_metrics(session)
+            gold = gold_metrics(session, args.gold or GOLD_PATH).summary()
+        print(json.dumps({"corpus": corpus, "gold": gold}, ensure_ascii=False, indent=2, default=str))
+        return 0
+    from vietlaw.agent.research import resolve_model
+    from vietlaw.grounding.semantic import LLMSemanticJudge, advise_sync
+
+    with session_scope() as session:
+        judge = LLMSemanticJudge(resolve_model(settings, settings.llm_fast_model))
+        done = advise_sync(session, judge, limit=args.limit, model_name=settings.llm_fast_model or "llm")
+    print(f"advisory verdicts added to {done} candidate resolutions (nothing was approved)")
+    return 0
+
+
+def _review_command(args: argparse.Namespace) -> int:
+    from vietlaw.db.enums import EntityType
+    from vietlaw.grounding import review
+
+    with session_scope() as session:
+        try:
+            if args.action == "list":
+                for item in review.queue(session, limit=args.limit):
+                    print(
+                        f"{item.outcome:18} [{item.group_key} x{item.group_size}] {item.raw_text!r}  {item.mention_id}"
+                    )
+                    for c in item.candidates:
+                        mark = "*" if c["selected"] else " "
+                        print(f"     {mark} {c['confidence']:.2f} {c['method']:14} {c['target']}  {c['resolution_id']}")
+                return 0
+            if args.action in {"approve", "reject"}:
+                done = getattr(review, args.action)(session, args.resolution_id, actor="cli", note=args.note)
+                print(f"{args.action}d {done.id}")
+            elif args.action == "correct":
+                done = review.correct(
+                    session,
+                    args.mention_id,
+                    target_type=EntityType(args.type),
+                    target_id=args.target,
+                    target_path=args.path,
+                    actor="cli",
+                    note=args.note,
+                )
+                print(f"corrected {args.mention_id} -> {done.target_entity_id}")
+            else:
+                count = review.approve_group(session, args.group_key, args.work_id, actor="cli", note=args.note)
+                print(f"approved {count} mentions of {args.group_key} in {args.work_id}")
+        except review.ReviewError as exc:
+            session.rollback()
+            print(f"error: {exc}")
+            return 1
+    return 0
+
+
+def _sample_command(args: argparse.Namespace) -> int:
+    from vietlaw.ontology.sample import SampleError, load_sample
+
+    with session_scope() as session:
+        real = session.scalar(
+            sa.select(sa.func.count())
+            .select_from(m.LegalDocument)
+            .where(m.LegalDocument.source_id != "synthetic-sample")
+        )
+        if real and not args.force:
+            print(f"refusing: {real} real documents are stored here; the sample is invented data and would sit next")
+            print("to them. Use a separate database (VIETLAW_DATABASE_URL), or pass --force.")
+            return 1
+        try:
+            summary = load_sample(session)
+        except SampleError as exc:
+            session.rollback()  # nothing of a half-loaded sample is kept
+            print(f"error: {exc}")
+            return 1
+    print(
+        f"loaded synthetic sample: {summary.works} works, {summary.documents} documents, {summary.versions} versions,"
+    )
+    print(f"{summary.provisions} provisions, {summary.relationships} relationships, {summary.terms} terms, "
+          f"{summary.citations} citations, {summary.rules} transition rule(s)")  # fmt: skip
+    return 0
 
 
 def _require_embedder(settings: Settings) -> Embedder:
@@ -295,6 +534,68 @@ def _ask_command(args: argparse.Namespace, settings: Settings) -> int:
         if outcome.error:
             print(f"\n! {outcome.error[:300]}")
     return 0 if outcome.status not in {"error"} else 1
+
+
+def _research_command(args: argparse.Namespace, settings: Settings) -> int:
+    with session_scope() as session:
+        retriever = Retriever(session, qdrant=get_qdrant(settings), embedder=get_embedder(settings),
+                              rrf_k=settings.rrf_k, candidates=settings.retrieval_candidates)  # fmt: skip
+        outcome = run_research(
+            session, args.question, settings=settings, retriever=retriever, actor=CLI_ACTOR, as_of=args.as_of
+        )
+    if args.json:
+        print(outcome.report.model_dump_json(indent=2) if outcome.report else outcome.answer.model_dump_json(indent=2))
+        return 0 if outcome.status != "error" else 1
+    print(f"[{outcome.status}] run {outcome.run_id} · {outcome.duration_ms / 1000:.1f}s · {outcome.usage}")
+    if outcome.report is not None:
+        print("\n" + outcome.report.markdown)
+    if args.trace:
+        print("\n--- workflow ---")
+        for stage in outcome.stages:
+            print(f"{stage.name:<18} {stage.status:<8} {stage.duration_ms:>8.0f} ms")
+        print("--- tool calls ---")
+        for step in outcome.steps:
+            note = f"  ! {step.error[:80]}" if step.error else ""
+            arguments = json.dumps(step.args, ensure_ascii=False, default=str)[:90]
+            print(f"{step.seq:>2}. {step.tool:<32} {step.duration_ms:>7.0f} ms  {arguments}{note}")
+        print(f"stopped because: {outcome.stop_reason or 'the model answered'}")
+    if outcome.error:
+        print(f"\n! {outcome.error[:300]}")
+    return 0 if outcome.status != "error" else 1
+
+
+def _eval_research(args: argparse.Namespace, settings: Settings) -> int:
+    """Agent and non-agentic RAG baseline on the same cases; one JSON result file and a summary table."""
+    path = args.queries or Path("eval/benchmark_v1_dev.jsonl")
+    cases = research_eval.load_cases(path)
+    if args.categories:
+        wanted = {c.strip() for c in args.categories.split(",")}
+        cases = [case for case in cases if case.category in wanted]
+    if args.limit:
+        cases = cases[: args.limit]
+    systems = [name.strip() for name in args.systems.split(",") if name.strip() in research_eval.SYSTEMS]
+
+    def progress(system: str, case: research_eval.ResearchCase, row: dict[str, Any]) -> None:
+        metrics = row["metrics"]
+        mark = "ok  " if metrics["answer_correct"] else "MISS"
+        print(f"{system:<9}{case.id:<20}{row['status']:<22}{metrics['latency_ms'] / 1000:>6.1f}s  "
+              f"tools={len(row['tools']):<2} {mark}", flush=True)  # fmt: skip
+
+    with session_scope() as session:
+        retriever = Retriever(session, qdrant=get_qdrant(settings), embedder=get_embedder(settings),
+                              rrf_k=settings.rrf_k, candidates=settings.retrieval_candidates)  # fmt: skip
+        report = research_eval.run_benchmark(
+            session, cases, settings=settings, retriever=retriever, systems=systems, on_case=progress
+        )
+    report["meta"]["cases_file"] = str(path)
+    args.out.mkdir(parents=True, exist_ok=True)
+    stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%S")
+    out = args.out / f"research_{stamp}.json"
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+    print()
+    print(research_eval.markdown_table(report))
+    print(f"\nwritten {out}")
+    return 0
 
 
 def _eval_agent(args: argparse.Namespace, settings: Settings) -> int:
@@ -379,6 +680,8 @@ def _schedule_command(args: argparse.Namespace, settings: Settings) -> int:
 def _update_command(args: argparse.Namespace, settings: Settings) -> int:
     if args.action == "schedule":
         return _schedule_command(args, settings)
+    if args.action in update_cli.ACTIONS:
+        return update_cli.handle(args, settings, lambda session: _update_service(session, settings), _print_job)
     with session_scope() as session:
         if args.action == "list":
             jobs = session.scalars(sa.select(m.UpdateJob).order_by(m.UpdateJob.discovered_at.desc()).limit(30)).all()
@@ -546,8 +849,7 @@ def _eval_alignment(args: argparse.Namespace) -> int:
 
 
 def _eval_update(args: argparse.Namespace, settings: Settings) -> int:
-    with session_scope() as session:
-        report = run_update_benchmark(session, settings)
+    report = run_update_benchmark(settings)  # on a throwaway database: the configured corpus is never touched
     args.out.mkdir(parents=True, exist_ok=True)
     stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%S")
     out = args.out / f"update_{stamp}.json"
@@ -564,10 +866,14 @@ def _eval_update(args: argparse.Namespace, settings: Settings) -> int:
 def _eval_command(args: argparse.Namespace, settings: Settings) -> int:
     if args.kind == "agent":
         return _eval_agent(args, settings)
+    if args.kind == "research":
+        return _eval_research(args, settings)
     if args.kind == "alignment":
         return _eval_alignment(args)
     if args.kind == "update":
         return _eval_update(args, settings)
+    if args.kind == "ablation":
+        return ablation_command(args)
     query_path = args.queries or Path("eval/retrieval_smoke_v0.jsonl")
     queries = load_queries(query_path)
     runs = [

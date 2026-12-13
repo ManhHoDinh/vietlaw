@@ -25,6 +25,8 @@ COPY migrations ./migrations
 COPY alembic.ini ./
 # Eval datasets: the update pipeline's retrieval_regression gate reads them, and /eval lists them.
 COPY eval ./eval
+# Seed and sample manifests (`vietlaw seed`, `vietlaw sample load`); the raw store itself is a volume.
+COPY data ./data
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev $(printf -- '--extra %s ' $VIETLAW_EXTRAS)
 
@@ -36,6 +38,8 @@ ENV PATH="/app/.venv/bin:$PATH" \
     VIETLAW_API_PORT=8000
 
 EXPOSE 8000
+# Liveness only: a dependency outage must not get the container restarted. Readiness is GET /health/ready,
+# which the deploy smoke test uses.
 HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=3 \
     CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).status == 200 else 1)"
 

@@ -4,6 +4,8 @@ PostgreSQL 16 via SQLAlchemy 2 (`src/vietlaw/db/models.py`, vocabularies in `db/
 
 Closed vocabularies are `VARCHAR` + `CHECK` constraints rather than native PG enums, so adding a value is a cheap migration.
 
+> **v2 (M2, 2026-11-28):** migration 0005 adds evidence spans, citation mentions/resolutions, terms, concepts, transition rules, source observations, fact status, temporal certainty, identity keys and immutability triggers. See [architecture/09_ontology_and_data_model.md](architecture/09_ontology_and_data_model.md); the tables below describe the v1 core, which is unchanged.
+
 ## Legal ontology
 
 ```mermaid
@@ -61,13 +63,16 @@ A provision applies on day *d* iff its version is `active`, `valid_from ≤ d < 
 | `index_versions` | one per build: Qdrant `collection_name`, `status` (`building` → `staged` → `released` / `retired` / `rolled_back`), `embedding_model_version`, `chunking_version`, `build_stats`, `evaluation_report` |
 | `index_version_chunks` | which chunks an index holds, and whether each vector was reused |
 
-Production reads through the Qdrant alias `vietlaw_chunks_prod`; release and rollback swap the alias (D-008).
+Production reads through the Qdrant alias `vietlaw_chunks_prod`; release and rollback swap the alias (D-008). Since M6 each `index_version_chunks` row also records `content_hash`, `metadata_hash` and `change` (`unchanged`, `payload_updated`, `added_reused`, `added_encoded`) for incremental builds; `source_observations` records the source identifier, status (`listed`, `fetched`, `fetch_failed`, `removed_from_source`), raw URI, content hash and fetch error.
 
 ## Update workflow and audit
 
 | Table | Purpose |
 | --- | --- |
-| `update_jobs` | one proposal: `status` state machine (`discovered` … `awaiting_approval` → `released` / `rejected` / `rolled_back` / `failed` / `skipped_duplicate`), `change_kind`, previous vs new document/version/hash, `diff`, `impact_report`, `validation_report` (gate results), `staged_index_version_id`, approval fields |
+| `update_jobs` | one event's workflow (M6): `status` = last checkpoint (`queued` → `discovered` … `evaluated` → `awaiting_approval` → `released` / `rejected` / `rolled_back`; `failed`, `retry_wait`, `dead_letter`, `skipped_duplicate`, `proposed`), `stage` = next stage, `idempotency_key` (unique), `trigger`, `attempts`, `next_attempt_at`, `checkpoint` (completed stages, stage outputs, resume status), lease fields, `plan_fingerprint`, `change_kind`, previous vs new document/version/hash, `diff` (change set by level), `impact_report`, `validation_report` (gate results), `staged_index_version_id`, approval fields |
+| `update_job_events` | append-only trace per job: seq, stage, event (started, completed, failed, retry_scheduled, dead_lettered, duplicate_event, approved, stale_plan, published, …), attempt, status after, duration, detail, OTel trace id |
+| `update_reviews` | approval history: approve / reject / rollback / resume, actor, note, plan fingerprint and evaluation digest shown, outcome (released, superseded, gates_failed, …) |
+| `publication_events` | what production served: each publish and rollback, index version and the previous one, dataset changes (activated, closed, reopened, drafted versions) |
 | `audit_log` | every state-changing action: who, what, which entity, details |
 
 ## Agent traces

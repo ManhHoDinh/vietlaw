@@ -43,6 +43,9 @@ class KeyPoint(BaseModel):
     is_interpretation: bool = Field(
         default=False, description="True when the statement interprets or applies the law rather than restating it"
     )
+    disputed: bool = Field(
+        default=False, description="True when retrieved sources disagree on this point (also explain in conflicts)"
+    )
 
 
 class ChangeItem(BaseModel):
@@ -64,6 +67,17 @@ class LegalAnswer(BaseModel):
     key_points: list[KeyPoint] = Field(default_factory=list[KeyPoint])
     legal_basis: list[LegalBasis] = Field(default_factory=list[LegalBasis])
     analysis: str = Field(default="", description="Explanation in Vietnamese: conditions, exceptions, application")
+    effectivity: str = Field(
+        default="",
+        description="In Vietnamese: which version applies on applicable_date and since when; any "
+        "document promulgated but not yet in effect",
+    )
+    caveats: list[str] = Field(
+        default_factory=list[str], description="Exceptions, conditions and warnings a reader must not miss"
+    )
+    missing_evidence: list[str] = Field(
+        default_factory=list[str], description="What could not be found or verified; required when not 'answered'"
+    )
     comparison: Comparison | None = None
     assumptions: list[str] = Field(default_factory=list[str])
     uncertainties: list[str] = Field(default_factory=list[str])

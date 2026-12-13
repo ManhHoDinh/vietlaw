@@ -24,7 +24,7 @@ import sqlalchemy as sa
 from sqlalchemy.orm import Session
 
 from vietlaw.db import models as m
-from vietlaw.db.enums import DocumentRole, EntityType, ProvisionType, RelationshipType, VersionStatus
+from vietlaw.db.enums import DocumentRole, EntityType, FactStatus, ProvisionType, RelationshipType, VersionStatus
 from vietlaw.ingest import ids
 from vietlaw.ingest.parser import parse_legal_text
 from vietlaw.ingest.text import content_hash
@@ -467,6 +467,7 @@ def consolidate(
                 },
             ],
             resolution_confidence=0.5 if failed else 1.0,
+            build_method=CONSOLIDATOR_VERSION,
         )
         session.add(consolidated)
         session.flush()
@@ -486,7 +487,7 @@ def consolidate(
                 source_entity_type=EntityType.WORK, source_entity_id=work_id,
                 relationship_type=RelationshipType.HAS_VERSION, target_entity_type=EntityType.VERSION,
                 target_entity_id=new_id, effective_date=day, source_document_id=document.id,
-                extracted_by=CONSOLIDATOR_VERSION,
+                extracted_by=CONSOLIDATOR_VERSION, status=FactStatus.STRUCTURAL,
             )
         )  # fmt: skip
         provisions = _write(session, consolidated, tree.roots)

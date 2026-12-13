@@ -1,0 +1,107 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 688' role='img' aria-label='Ablation ladder on the held-out split'>
+<rect width='860' height='688' fill='#fcfcfb'/>
+<text x='20.0' y='28.0' font-size='16' fill='#0b0b0b' text-anchor='start' font-weight='600' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>Ablation ladder: what each retrieval stage adds</text>
+<text x='20.0' y='48.0' font-size='12' fill='#52514e' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>Held-out split, 28 questions, vietlaw-bench 3.0.0, evaluated 2026-11-29. Whiskers: 95% bootstrap interval.</text>
+<text x='20.0' y='74.0' font-size='13' fill='#0b0b0b' text-anchor='start' font-weight='600' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>Recall@5</text>
+<text x='20.0' y='90.0' font-size='11' fill='#52514e' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>higher is better</text>
+<line x1='230.0' y1='64' x2='230.0' y2='220' stroke='#e4e3df'/>
+<line x1='370.0' y1='64' x2='370.0' y2='220' stroke='#e4e3df'/>
+<line x1='510.0' y1='64' x2='510.0' y2='220' stroke='#e4e3df'/>
+<line x1='650.0' y1='64' x2='650.0' y2='220' stroke='#e4e3df'/>
+<line x1='790.0' y1='64' x2='790.0' y2='220' stroke='#e4e3df'/>
+<text x='222.0' y='86.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A0</text>
+<path d='M230,73.0 h373.4 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-373.4 z' fill='#8a897f'><title>A0 Basic RAG: dense only, no date filter: recall@5 = 0.674 (95% interval 0.522–0.826, n = 23)</title></path>
+<line x1='522.2' y1='81.5' x2='692.6' y2='81.5' stroke='#0b0b0b' stroke-width='1.5'><title>A0 Basic RAG: dense only, no date filter: recall@5 = 0.674 (95% interval 0.522–0.826, n = 23)</title></line>
+<text x='698.6' y='85.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.67</text>
+<text x='222.0' y='111.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A1</text>
+<path d='M230,98.0 h324.7 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-324.7 z' fill='#8a897f'><title>A1 + lexical search (hybrid, RRF): recall@5 = 0.587 (95% interval 0.435–0.739, n = 23)</title></path>
+<line x1='473.5' y1='106.5' x2='643.9' y2='106.5' stroke='#0b0b0b' stroke-width='1.5'><title>A1 + lexical search (hybrid, RRF): recall@5 = 0.587 (95% interval 0.435–0.739, n = 23)</title></line>
+<text x='649.9' y='110.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.59</text>
+<text x='222.0' y='136.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A2</text>
+<path d='M230,123.0 h385.6 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-385.6 z' fill='#8a897f'><title>A2 + entity / citation resolution: recall@5 = 0.696 (95% interval 0.543–0.826, n = 23)</title></path>
+<line x1='534.4' y1='131.5' x2='692.6' y2='131.5' stroke='#0b0b0b' stroke-width='1.5'><title>A2 + entity / citation resolution: recall@5 = 0.696 (95% interval 0.543–0.826, n = 23)</title></line>
+<text x='698.6' y='135.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.70</text>
+<text x='222.0' y='161.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A3</text>
+<path d='M230,148.0 h385.6 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-385.6 z' fill='#8a897f'><title>A3 + ontology lists, concept expansion, definitions: recall@5 = 0.696 (95% interval 0.543–0.826, n = 23)</title></path>
+<line x1='534.4' y1='156.5' x2='692.6' y2='156.5' stroke='#0b0b0b' stroke-width='1.5'><title>A3 + ontology lists, concept expansion, definitions: recall@5 = 0.696 (95% interval 0.543–0.826, n = 23)</title></line>
+<text x='698.6' y='160.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.70</text>
+<text x='222.0' y='186.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A4</text>
+<path d='M230,173.0 h385.6 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-385.6 z' fill='#8a897f'><title>A4 + graph expansion: recall@5 = 0.696 (95% interval 0.543–0.826, n = 23)</title></path>
+<line x1='534.4' y1='181.5' x2='692.6' y2='181.5' stroke='#0b0b0b' stroke-width='1.5'><title>A4 + graph expansion: recall@5 = 0.696 (95% interval 0.543–0.826, n = 23)</title></line>
+<text x='698.6' y='185.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.70</text>
+<text x='222.0' y='211.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A6</text>
+<path d='M230,198.0 h397.7 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-397.7 z' fill='#2a78d6'><title>A6 A4 + temporal filter (the default pipeline): recall@5 = 0.717 (95% interval 0.565–0.848, n = 23)</title></path>
+<line x1='546.5' y1='206.5' x2='704.8' y2='206.5' stroke='#0b0b0b' stroke-width='1.5'><title>A6 A4 + temporal filter (the default pipeline): recall@5 = 0.717 (95% interval 0.565–0.848, n = 23)</title></line>
+<text x='710.8' y='210.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.72</text>
+<text x='20.0' y='270.0' font-size='13' fill='#0b0b0b' text-anchor='start' font-weight='600' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>MRR@10</text>
+<text x='20.0' y='286.0' font-size='11' fill='#52514e' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>higher is better</text>
+<line x1='230.0' y1='260' x2='230.0' y2='416' stroke='#e4e3df'/>
+<line x1='370.0' y1='260' x2='370.0' y2='416' stroke='#e4e3df'/>
+<line x1='510.0' y1='260' x2='510.0' y2='416' stroke='#e4e3df'/>
+<line x1='650.0' y1='260' x2='650.0' y2='416' stroke='#e4e3df'/>
+<line x1='790.0' y1='260' x2='790.0' y2='416' stroke='#e4e3df'/>
+<text x='222.0' y='282.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A0</text>
+<path d='M230,269.0 h302.3 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-302.3 z' fill='#8a897f'><title>A0 Basic RAG: dense only, no date filter: mrr@10 = 0.547 (95% interval 0.399–0.703, n = 23)</title></path>
+<line x1='453.2' y1='277.5' x2='623.5' y2='277.5' stroke='#0b0b0b' stroke-width='1.5'><title>A0 Basic RAG: dense only, no date filter: mrr@10 = 0.547 (95% interval 0.399–0.703, n = 23)</title></line>
+<text x='629.5' y='281.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.55</text>
+<text x='222.0' y='307.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A1</text>
+<path d='M230,294.0 h315.4 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-315.4 z' fill='#8a897f'><title>A1 + lexical search (hybrid, RRF): mrr@10 = 0.570 (95% interval 0.401–0.733, n = 23)</title></path>
+<line x1='454.8' y1='302.5' x2='640.6' y2='302.5' stroke='#0b0b0b' stroke-width='1.5'><title>A1 + lexical search (hybrid, RRF): mrr@10 = 0.570 (95% interval 0.401–0.733, n = 23)</title></line>
+<text x='646.6' y='306.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.57</text>
+<text x='222.0' y='332.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A2</text>
+<path d='M230,319.0 h377.0 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-377.0 z' fill='#8a897f'><title>A2 + entity / citation resolution: mrr@10 = 0.680 (95% interval 0.509–0.831, n = 23)</title></path>
+<line x1='515.3' y1='327.5' x2='695.5' y2='327.5' stroke='#0b0b0b' stroke-width='1.5'><title>A2 + entity / citation resolution: mrr@10 = 0.680 (95% interval 0.509–0.831, n = 23)</title></line>
+<text x='701.5' y='331.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.68</text>
+<text x='222.0' y='357.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A3</text>
+<path d='M230,344.0 h367.7 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-367.7 z' fill='#8a897f'><title>A3 + ontology lists, concept expansion, definitions: mrr@10 = 0.664 (95% interval 0.501–0.809, n = 23)</title></path>
+<line x1='510.8' y1='352.5' x2='682.9' y2='352.5' stroke='#0b0b0b' stroke-width='1.5'><title>A3 + ontology lists, concept expansion, definitions: mrr@10 = 0.664 (95% interval 0.501–0.809, n = 23)</title></line>
+<text x='688.9' y='356.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.66</text>
+<text x='222.0' y='382.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A4</text>
+<path d='M230,369.0 h367.7 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-367.7 z' fill='#8a897f'><title>A4 + graph expansion: mrr@10 = 0.664 (95% interval 0.501–0.809, n = 23)</title></path>
+<line x1='510.8' y1='377.5' x2='682.9' y2='377.5' stroke='#0b0b0b' stroke-width='1.5'><title>A4 + graph expansion: mrr@10 = 0.664 (95% interval 0.501–0.809, n = 23)</title></line>
+<text x='688.9' y='381.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.66</text>
+<text x='222.0' y='407.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A6</text>
+<path d='M230,394.0 h431.7 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-431.7 z' fill='#2a78d6'><title>A6 A4 + temporal filter (the default pipeline): mrr@10 = 0.778 (95% interval 0.633–0.912, n = 23)</title></path>
+<line x1='584.5' y1='402.5' x2='740.7' y2='402.5' stroke='#0b0b0b' stroke-width='1.5'><title>A6 A4 + temporal filter (the default pipeline): mrr@10 = 0.778 (95% interval 0.633–0.912, n = 23)</title></line>
+<text x='746.7' y='406.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.78</text>
+<text x='20.0' y='466.0' font-size='13' fill='#0b0b0b' text-anchor='start' font-weight='600' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>Leakage@5: stale law in the top 5</text>
+<text x='20.0' y='482.0' font-size='11' fill='#52514e' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>lower is better</text>
+<line x1='230.0' y1='456' x2='230.0' y2='612' stroke='#e4e3df'/>
+<text x='230.0' y='628.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.00</text>
+<line x1='370.0' y1='456' x2='370.0' y2='612' stroke='#e4e3df'/>
+<text x='370.0' y='628.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.25</text>
+<line x1='510.0' y1='456' x2='510.0' y2='612' stroke='#e4e3df'/>
+<text x='510.0' y='628.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.50</text>
+<line x1='650.0' y1='456' x2='650.0' y2='612' stroke='#e4e3df'/>
+<text x='650.0' y='628.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.75</text>
+<line x1='790.0' y1='456' x2='790.0' y2='612' stroke='#e4e3df'/>
+<text x='790.0' y='628.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>1.00</text>
+<text x='222.0' y='478.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A0</text>
+<path d='M230,465.0 h145.4 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-145.4 z' fill='#8a897f'><title>A0 Basic RAG: dense only, no date filter: leakage@5 = 0.267 (95% interval 0.162–0.381, n = 21)</title></path>
+<line x1='320.7' y1='473.5' x2='443.4' y2='473.5' stroke='#0b0b0b' stroke-width='1.5'><title>A0 Basic RAG: dense only, no date filter: leakage@5 = 0.267 (95% interval 0.162–0.381, n = 21)</title></line>
+<text x='449.4' y='477.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.27</text>
+<text x='222.0' y='503.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A1</text>
+<path d='M230,490.0 h113.3 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-113.3 z' fill='#8a897f'><title>A1 + lexical search (hybrid, RRF): leakage@5 = 0.209 (95% interval 0.114–0.305, n = 21)</title></path>
+<line x1='294.0' y1='498.5' x2='400.7' y2='498.5' stroke='#0b0b0b' stroke-width='1.5'><title>A1 + lexical search (hybrid, RRF): leakage@5 = 0.209 (95% interval 0.114–0.305, n = 21)</title></line>
+<text x='406.7' y='502.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.21</text>
+<text x='222.0' y='528.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A2</text>
+<path d='M230,515.0 h124.0 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-124.0 z' fill='#8a897f'><title>A2 + entity / citation resolution: leakage@5 = 0.229 (95% interval 0.114–0.362, n = 21)</title></path>
+<line x1='294.0' y1='523.5' x2='432.7' y2='523.5' stroke='#0b0b0b' stroke-width='1.5'><title>A2 + entity / citation resolution: leakage@5 = 0.229 (95% interval 0.114–0.362, n = 21)</title></line>
+<text x='438.7' y='527.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.23</text>
+<text x='222.0' y='553.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A3</text>
+<path d='M230,540.0 h134.7 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-134.7 z' fill='#8a897f'><title>A3 + ontology lists, concept expansion, definitions: leakage@5 = 0.248 (95% interval 0.124–0.381, n = 21)</title></path>
+<line x1='299.3' y1='548.5' x2='443.4' y2='548.5' stroke='#0b0b0b' stroke-width='1.5'><title>A3 + ontology lists, concept expansion, definitions: leakage@5 = 0.248 (95% interval 0.124–0.381, n = 21)</title></line>
+<text x='449.4' y='552.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.25</text>
+<text x='222.0' y='578.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A4</text>
+<path d='M230,565.0 h140.0 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-140.0 z' fill='#8a897f'><title>A4 + graph expansion: leakage@5 = 0.257 (95% interval 0.133–0.391, n = 21)</title></path>
+<line x1='304.6' y1='573.5' x2='448.7' y2='573.5' stroke='#0b0b0b' stroke-width='1.5'><title>A4 + graph expansion: leakage@5 = 0.257 (95% interval 0.133–0.391, n = 21)</title></line>
+<text x='454.7' y='577.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.26</text>
+<text x='222.0' y='603.5' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A6</text>
+<path d='M230,590.0 h33.4 a4,4 0 0 1 4,4 v11.0 a4,4 0 0 1 -4,4 h-33.4 z' fill='#2a78d6'><title>A6 A4 + temporal filter (the default pipeline): leakage@5 = 0.067 (95% interval 0.000–0.171, n = 21)</title></path>
+<line x1='230.0' y1='598.5' x2='326.0' y2='598.5' stroke='#0b0b0b' stroke-width='1.5'><title>A6 A4 + temporal filter (the default pipeline): leakage@5 = 0.067 (95% interval 0.000–0.171, n = 21)</title></line>
+<text x='332.0' y='602.5' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0.07</text>
+<rect x='20' y='664' width='12' height='12' rx='2' fill='#2a78d6'/>
+<text x='38.0' y='674.0' font-size='11' fill='#52514e' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A6: the default pipeline</text>
+<rect x='220' y='664' width='12' height='12' rx='2' fill='#8a897f'/>
+<text x='238.0' y='674.0' font-size='11' fill='#52514e' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A0 dense only → A4, each adding one stage, all without the date filter</text>
+</svg>

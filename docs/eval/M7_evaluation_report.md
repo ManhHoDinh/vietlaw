@@ -1,3 +1,5 @@
+> This is the v1 evaluation report (2026-11-27). The M7 evaluation framework and its results are in [M7_evaluation_and_ablation.md](M7_evaluation_and_ablation.md).
+
 # M7 — Evaluation Report
 
 | | |

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import datetime as dt
 import uuid
+from dataclasses import asdict
 from typing import Annotated, Any
 
 import sqlalchemy as sa
@@ -24,9 +25,11 @@ from vietlaw.ingest.raw_store import RawStore
 from vietlaw.ingest.service import RawInput, RawPart
 from vietlaw.retrieval.runtime import get_embedder, get_qdrant
 from vietlaw.sources import congbao
+from vietlaw.sources.adapters import AdapterError, adapter_for
 from vietlaw.sources.registry import MANUAL_SOURCE_ID, ensure_default_sources
 from vietlaw.update import monitor
 from vietlaw.update.service import UpdateError, UpdateService
+from vietlaw.update.workflow import WorkflowBusyError, job_preview, job_trace, publication_history
 
 router = APIRouter(tags=["updates"])
 
@@ -69,6 +72,11 @@ class UpdateSummary(BaseModel):
 
 
 class UpdateDetail(UpdateSummary):
+    stage: str | None = None
+    trigger: str | None = None
+    attempts: int = 0
+    next_attempt_at: dt.datetime | None = None
+    plan_fingerprint: str | None = None
     discovered_document_id: str | None
     previous_document_id: str | None
     previous_version_id: str | None
@@ -115,6 +123,11 @@ def _detail(session: DbSession, job: m.UpdateJob) -> UpdateDetail:
     ).all()
     return UpdateDetail(
         **_summary(job).model_dump(),
+        stage=job.stage.value if job.stage else None,
+        trigger=job.trigger,
+        attempts=job.attempts,
+        next_attempt_at=job.next_attempt_at,
+        plan_fingerprint=job.plan_fingerprint,
         discovered_document_id=job.discovered_document_id,
         previous_document_id=job.previous_document_id,
         previous_version_id=job.previous_version_id,
@@ -246,9 +259,11 @@ def _decide(
             job = service.approve(job_id, actor=actor, note=body.note)
         elif action == "reject":
             job = service.reject(job_id, actor=actor, note=body.note)
+        elif action == "resume":
+            job = service.resume(job_id, actor=actor, note=body.note)
         else:
             job = service.rollback(job_id, actor=actor, note=body.note)
-    except UpdateError as exc:
+    except UpdateError as exc:  # includes WorkflowBusyError: another worker holds the job
         raise HTTPException(status.HTTP_409_CONFLICT, str(exc)) from exc
     session.commit()
     return _detail(session, job)
@@ -278,6 +293,76 @@ def rollback_update(
 ) -> UpdateDetail:  # fmt: skip
     """Put the previous index back in production and reopen the versions this update had ended."""
     return _decide(job_id, body, actor, session, settings, "rollback")
+
+
+@router.post("/admin/updates/{job_id}/resume", response_model=UpdateDetail)
+def resume_update(
+    job_id: uuid.UUID, body: DecisionBody, actor: AdminActor, session: DbSession,
+    settings: Annotated[Settings, Depends(get_app_settings)],
+) -> UpdateDetail:  # fmt: skip
+    """Restart a dead-lettered or parked job at the stage that failed (fetched bytes and embeddings are reused)."""
+    return _decide(job_id, body, actor, session, settings, "resume")
+
+
+@router.get("/updates/{job_id}/trace")
+def get_update_trace(job_id: uuid.UUID, session: DbSession) -> list[dict[str, Any]]:
+    """Every stage event of the job: start, completion, failure, retry, decision (oldest first)."""
+    _job(session, job_id)
+    return job_trace(session, job_id)
+
+
+@router.get("/updates/{job_id}/preview")
+def get_update_preview(job_id: uuid.UUID, session: DbSession) -> dict[str, Any]:
+    """What a reviewer reads before deciding: change levels, diff, impact, evaluation, approvals, publications."""
+    return job_preview(session, _job(session, job_id))
+
+
+@router.get("/publications")
+def list_publications(session: DbSession, limit: Annotated[int, Query(ge=1, le=200)] = 50) -> list[dict[str, Any]]:
+    """History of what production served: every publish and rollback."""
+    return publication_history(session, limit)
+
+
+@router.post("/admin/sources/{source_id}/run")
+def run_source(
+    source_id: str,
+    actor: AdminActor,
+    session: DbSession,
+    settings: Annotated[Settings, Depends(get_app_settings)],
+    execute: Annotated[bool, Query(alias="run", description="run new jobs up to the approval gate")] = True,
+) -> dict[str, Any]:
+    """Manual trigger for an adapter-backed source: discover, submit idempotent events, stage what is new."""
+    source = session.get(m.LegalSource, source_id)
+    if source is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"source {source_id} not found")
+    service = _service(session, settings)
+    try:
+        adapter = adapter_for(source)
+    except AdapterError as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+    try:
+        report = monitor.run_source(session, adapter, service, actor=actor, limit=settings.update_max_new_per_check,
+                                    trigger="manual", run=execute)  # fmt: skip
+    except monitor.MonitorError as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+    finally:
+        adapter.close()
+    session.commit()
+    return asdict(report)
+
+
+@router.post("/admin/updates/process", response_model=list[UpdateSummary])
+def process_updates(
+    actor: AdminActor, session: DbSession, settings: Annotated[Settings, Depends(get_app_settings)],
+    limit: Annotated[int, Query(ge=1, le=50)] = 10,
+) -> list[UpdateSummary]:  # fmt: skip
+    """Worker step: run queued jobs and parked retries whose time has come."""
+    try:
+        jobs = _service(session, settings).process_due(actor=actor, limit=limit)
+    except WorkflowBusyError as exc:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(exc)) from exc
+    session.commit()
+    return [_summary(job) for job in jobs]
 
 
 @router.get("/index/versions", response_model=list[IndexVersionOut])

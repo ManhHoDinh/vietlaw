@@ -1,0 +1,1603 @@
+{
+  "meta": {
+    "action": "run",
+    "split": "dev",
+    "benchmark": "vietlaw-bench 3.0.0",
+    "benchmark_digest": "37be86ec4e5d6a05",
+    "reference_date": "2026-11-29",
+    "commit": "c9a9a4f",
+    "evaluated_at": "2026-11-29T13:24:21+00:00",
+    "preset": "R4",
+    "index_version_id": "idx-20261128061909650",
+    "embedding_model": "google/embeddinggemma-2"
+  },
+  "suites": {
+    "data_quality": {
+      "name": "data_quality",
+      "skipped": null,
+      "duration_s": 0.12,
+      "metrics": {
+        "provisions_with_text": {
+          "value": 1.0,
+          "n": 5035,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.9992,
+            1.0
+          ],
+          "note": null
+        },
+        "versions_with_source_document": {
+          "value": 1.0,
+          "n": 6,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.6097,
+            1.0
+          ],
+          "note": null
+        },
+        "documents_with_raw_copy": {
+          "value": 1.0,
+          "n": 6,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.6097,
+            1.0
+          ],
+          "note": null
+        },
+        "documents_identified": {
+          "value": 1.0,
+          "n": 6,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.6097,
+            1.0
+          ],
+          "note": null
+        },
+        "documents_with_effective_date": {
+          "value": 1.0,
+          "n": 6,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.6097,
+            1.0
+          ],
+          "note": null
+        },
+        "articles_in_released_index": {
+          "value": 1.0,
+          "n": 846,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.9955,
+            1.0
+          ],
+          "note": null
+        },
+        "chunks_over_model_window": {
+          "value": 0.0,
+          "n": 995,
+          "better": "lower",
+          "unit": "share",
+          "interval": [
+            0.0,
+            0.0038
+          ],
+          "note": "token_count > 1024: the embedding saw a truncated text"
+        },
+        "duplicate_chunks": {
+          "value": 0.0,
+          "n": 995,
+          "better": "lower",
+          "unit": "share",
+          "interval": [
+            0.0,
+            0.0038
+          ],
+          "note": null
+        },
+        "chunks_in_released_index": {
+          "value": 995.0,
+          "n": null,
+          "better": "info",
+          "unit": "count",
+          "interval": null,
+          "note": null
+        },
+        "provisions": {
+          "value": 5035.0,
+          "n": null,
+          "better": "info",
+          "unit": "count",
+          "interval": null,
+          "note": null
+        },
+        "documents": {
+          "value": 6.0,
+          "n": null,
+          "better": "info",
+          "unit": "count",
+          "interval": null,
+          "note": null
+        }
+      },
+      "failures": [],
+      "notes": [
+        "Not measured: OCR/extraction fidelity against the printed gazette (needs a human-checked sample)."
+      ],
+      "details": {
+        "index_version_id": "idx-20261128061909650"
+      }
+    },
+    "ontology": {
+      "name": "ontology",
+      "skipped": null,
+      "duration_s": 2.67,
+      "metrics": {
+        "validation_pass_rate": {
+          "value": 0.8667,
+          "n": 30,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.7032,
+            0.9469
+          ],
+          "note": "rules with zero violations"
+        },
+        "blocking_violations": {
+          "value": 0.0,
+          "n": null,
+          "better": "lower",
+          "unit": "count",
+          "interval": null,
+          "note": null
+        },
+        "warnings": {
+          "value": 22.0,
+          "n": null,
+          "better": "lower",
+          "unit": "count",
+          "interval": null,
+          "note": null
+        },
+        "citation_rules_clean": {
+          "value": 1.0,
+          "n": 6,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.6097,
+            1.0
+          ],
+          "note": null
+        },
+        "provenance_rules_clean": {
+          "value": 0.6667,
+          "n": 3,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.2077,
+            0.9385
+          ],
+          "note": null
+        },
+        "ontology_consistency": {
+          "value": 0.8889,
+          "n": 9,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.565,
+            0.9801
+          ],
+          "note": null
+        },
+        "structural_completeness": {
+          "value": 1.0,
+          "n": 5,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5655,
+            1.0
+          ],
+          "note": null
+        },
+        "temporal_consistency": {
+          "value": 0.7143,
+          "n": 7,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.3589,
+            0.9178
+          ],
+          "note": null
+        },
+        "provision_hierarchy_consistency": {
+          "value": 1.0,
+          "n": 4118,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.9991,
+            1.0
+          ],
+          "note": "parent link agrees with the path; checked on every nested provision"
+        },
+        "relationship_recall": {
+          "value": 0.7273,
+          "n": 11,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.4343,
+            0.9025
+          ],
+          "note": null
+        },
+        "relationship_traps_avoided": {
+          "value": 1.0,
+          "n": 4,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5101,
+            1.0
+          ],
+          "note": null
+        },
+        "relationship_precision_on_judged": {
+          "value": 1.0,
+          "n": 8,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.6756,
+            1.0
+          ],
+          "note": "stored edges that the gold list judges; others are unjudged"
+        },
+        "relationships_validated_share": {
+          "value": 0.75,
+          "n": 8,
+          "better": "info",
+          "unit": "share",
+          "interval": [
+            0.4093,
+            0.9285
+          ],
+          "note": null
+        },
+        "provenance_completeness": {
+          "value": 1.0,
+          "n": 25,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.8668,
+            1.0
+          ],
+          "note": "relationships that name the document they were read from"
+        },
+        "entity_resolution_accuracy": {
+          "value": 1.0,
+          "n": 13,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.7719,
+            1.0
+          ],
+          "note": null
+        },
+        "entity_ambiguity_rate": {
+          "value": 0.0,
+          "n": 13,
+          "better": "info",
+          "unit": "share",
+          "interval": [
+            0.0,
+            0.2281
+          ],
+          "note": null
+        },
+        "citation_ambiguity_rate": {
+          "value": 0.0215,
+          "n": 1953,
+          "better": "info",
+          "unit": "share",
+          "interval": [
+            0.0159,
+            0.0289
+          ],
+          "note": null
+        },
+        "citation_resolution_accuracy": {
+          "value": 0.9524,
+          "n": 27,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": null
+        },
+        "works": {
+          "value": 6.0,
+          "n": null,
+          "better": "info",
+          "unit": "count",
+          "interval": null,
+          "note": null
+        },
+        "relationships": {
+          "value": 25.0,
+          "n": null,
+          "better": "info",
+          "unit": "count",
+          "interval": null,
+          "note": null
+        }
+      },
+      "failures": [
+        {
+          "kind": "validation:referential",
+          "id": "V-REF2",
+          "severity": "warn",
+          "count": 10,
+          "detail": "Edge targets have been ingested",
+          "examples": [
+            "151d3d18-0196-4d1a-89f1-2001f6aac154",
+            "c545cf26-61d9-4b08-b171-d09d4f65e0e5",
+            "e088c24d-f1c4-444c-93cb-a7649aa8cf43"
+          ]
+        },
+        {
+          "kind": "validation:temporal",
+          "id": "V-T2",
+          "severity": "warn",
+          "count": 4,
+          "detail": "Provision windows sit inside their version",
+          "examples": [
+            "ver:24-2026-qh16:2027-03-01#dieu-1/khoan-1",
+            "ver:24-2026-qh16:2027-03-01#dieu-1/khoan-1/diem-a",
+            "ver:24-2026-qh16:2027-03-01#dieu-1/khoan-1/diem-b"
+          ]
+        },
+        {
+          "kind": "validation:temporal",
+          "id": "V-T7",
+          "severity": "warn",
+          "count": 1,
+          "detail": "Contradictory date metadata is flagged",
+          "examples": [
+            "doc:congbao:41-2024-qh15"
+          ]
+        },
+        {
+          "kind": "validation:provenance",
+          "id": "V-E1",
+          "severity": "warn",
+          "count": 7,
+          "detail": "Validated facts have evidence",
+          "examples": [
+            "b876a3a2-0fd2-40e7-bb4d-04c156291f97",
+            "5477eb57-c5d1-4d4b-8962-628215075dc0",
+            "bba405bb-0175-45f1-ade9-550e548a5880"
+          ]
+        },
+        {
+          "kind": "relationship_missing",
+          "id": "rel-08",
+          "detail": "doc:congbao:45-2019-qh14 amends work:58-2014-qh13 (Điều 219 khoản 1)"
+        },
+        {
+          "kind": "relationship_missing",
+          "id": "rel-10",
+          "detail": "doc:congbao:145-2020-nd-cp repeals work:03-2014-nd-cp (Điều 114 khoản 2 điểm a)"
+        },
+        {
+          "kind": "relationship_missing",
+          "id": "rel-11",
+          "detail": "doc:congbao:145-2020-nd-cp repeals work:44-2013-nd-cp (Điều 114 khoản 2 điểm b)"
+        }
+      ],
+      "notes": [
+        "Entity and relationship counts are context. A larger ontology is not a better one."
+      ],
+      "details": {
+        "relationships_unjudged": [
+          "doc:congbao:10-2012-qh13 repeals work:84-2007-qh11",
+          "doc:congbao:24-2026-qh16 amends work:135-2025-qh15",
+          "doc:congbao:24-2026-qh16 partially_repeals work:35-2024-qh15",
+          "doc:congbao:41-2024-qh15 amends work:38-2013-qh13",
+          "doc:congbao:41-2024-qh15 partially_repeals work:39-2009-qh12"
+        ]
+      }
+    },
+    "citation": {
+      "name": "citation",
+      "skipped": null,
+      "duration_s": 0.79,
+      "metrics": {
+        "parsed": {
+          "value": 1.0,
+          "n": 27,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": "gold citations the parser found at all"
+        },
+        "outcome_accuracy": {
+          "value": 0.963,
+          "n": 27,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": null
+        },
+        "target_accuracy": {
+          "value": 0.9524,
+          "n": 27,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": "resolved to the labelled provision"
+        },
+        "resolved_precision": {
+          "value": 1.0,
+          "n": 27,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": "of those it called resolved"
+        },
+        "corpus_resolved_share": {
+          "value": 0.9375,
+          "n": 1953,
+          "better": "info",
+          "unit": "share",
+          "interval": null,
+          "note": "coverage, not correctness"
+        },
+        "corpus_certified": {
+          "value": 1458.0,
+          "n": null,
+          "better": "info",
+          "unit": "count",
+          "interval": null,
+          "note": null
+        }
+      },
+      "failures": [
+        {
+          "kind": "citation_wrong_target",
+          "id": "ver:41-2024-qh15:2025-07-01#dieu-139/khoan-1/diem-b · khoản 1 Điều 2",
+          "detail": "expected ver:41-2024-qh15:2025-07-01#dieu-2/khoan-1/diem-a, got None"
+        }
+      ],
+      "notes": [],
+      "details": {
+        "confidence_buckets": {
+          "<0.5": {
+            "n": 6,
+            "accuracy": 0.8333
+          },
+          ">=0.5": {
+            "n": 4,
+            "accuracy": 1.0
+          },
+          ">=0.75": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          ">=0.9": {
+            "n": 14,
+            "accuracy": 1.0
+          }
+        },
+        "by_outcome": {
+          "unresolved": 59,
+          "ambiguous": 42,
+          "resolved": 1831,
+          "partially_resolved": 16,
+          "invalid": 5
+        }
+      }
+    },
+    "temporal": {
+      "name": "temporal",
+      "skipped": null,
+      "duration_s": 0.35,
+      "metrics": {
+        "status_accuracy": {
+          "value": 1.0,
+          "n": 21,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.8454,
+            1.0
+          ],
+          "note": null
+        },
+        "version_accuracy": {
+          "value": 1.0,
+          "n": 21,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.8454,
+            1.0
+          ],
+          "note": null
+        }
+      },
+      "failures": [],
+      "notes": [
+        "Retrieval-level temporal accuracy and leakage are in the retrieval suite."
+      ],
+      "details": {}
+    },
+    "verifier": {
+      "name": "verifier",
+      "skipped": null,
+      "duration_s": 0.19,
+      "metrics": {
+        "clean_answers_accepted": {
+          "value": 1.0,
+          "n": 32,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.8928,
+            1.0
+          ],
+          "note": "1 - false-alarm rate"
+        },
+        "detected_cited_before_in_force": {
+          "value": 1.0,
+          "n": 32,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.8928,
+            1.0
+          ],
+          "note": null
+        },
+        "detected_cited_after_expiry": {
+          "value": 1.0,
+          "n": 5,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5655,
+            1.0
+          ],
+          "note": null
+        },
+        "detected_fabricated_quote": {
+          "value": 1.0,
+          "n": 32,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.8928,
+            1.0
+          ],
+          "note": null
+        },
+        "detected_unknown_provision": {
+          "value": 1.0,
+          "n": 32,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.8928,
+            1.0
+          ],
+          "note": null
+        },
+        "detected_not_retrieved": {
+          "value": 1.0,
+          "n": 32,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.8928,
+            1.0
+          ],
+          "note": null
+        },
+        "detected_wrong_article_named": {
+          "value": 1.0,
+          "n": 32,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.8928,
+            1.0
+          ],
+          "note": null
+        },
+        "detected_claim_without_basis": {
+          "value": 1.0,
+          "n": 32,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.8928,
+            1.0
+          ],
+          "note": null
+        },
+        "detected_bad_basis_index": {
+          "value": 1.0,
+          "n": 32,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.8928,
+            1.0
+          ],
+          "note": null
+        },
+        "faulty_answers_returned_temporal_off": {
+          "value": 1.0,
+          "n": 37,
+          "better": "info",
+          "unit": "share",
+          "interval": [
+            0.9059,
+            1.0
+          ],
+          "note": null
+        },
+        "faulty_answers_returned_temporal_on": {
+          "value": 0.0,
+          "n": 37,
+          "better": "lower",
+          "unit": "share",
+          "interval": [
+            0.0,
+            0.0941
+          ],
+          "note": null
+        },
+        "faulty_answers_returned_citation_off": {
+          "value": 1.0,
+          "n": 192,
+          "better": "info",
+          "unit": "share",
+          "interval": [
+            0.9804,
+            1.0
+          ],
+          "note": null
+        },
+        "faulty_answers_returned_citation_on": {
+          "value": 0.0,
+          "n": 192,
+          "better": "lower",
+          "unit": "share",
+          "interval": [
+            0.0,
+            0.0196
+          ],
+          "note": null
+        }
+      },
+      "failures": [],
+      "notes": [
+        "Faults are synthetic and single: one known defect per answer. Real model errors are messier (a paraphrase that changes meaning passes a verbatim-quote check on a different sentence), so 100% here is a floor on what the verifier must do, not proof that returned answers are right."
+      ],
+      "details": {
+        "injected": {
+          "cited_before_in_force": 32,
+          "cited_after_expiry": 5,
+          "fabricated_quote": 32,
+          "unknown_provision": 32,
+          "not_retrieved": 32,
+          "wrong_article_named": 32,
+          "claim_without_basis": 32,
+          "bad_basis_index": 32
+        }
+      }
+    },
+    "retrieval": {
+      "name": "retrieval",
+      "skipped": null,
+      "duration_s": 27.5,
+      "metrics": {
+        "recall@5": {
+          "value": 0.8542,
+          "n": 12,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.6667,
+            1.0
+          ],
+          "note": null
+        },
+        "recall@10": {
+          "value": 0.8542,
+          "n": 12,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.6667,
+            1.0
+          ],
+          "note": null
+        },
+        "mrr@10": {
+          "value": 0.7917,
+          "n": 12,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5833,
+            1.0
+          ],
+          "note": null
+        },
+        "ndcg@10": {
+          "value": 0.8516,
+          "n": 12,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.6527,
+            1.0
+          ],
+          "note": null
+        },
+        "hit@1": {
+          "value": 0.75,
+          "n": 12,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.5,
+            1.0
+          ],
+          "note": null
+        },
+        "provision_recall@5": {
+          "value": 1.0,
+          "n": 4,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "note": null
+        },
+        "citation_acc": {
+          "value": 1.0,
+          "n": 1,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "note": null
+        },
+        "temporal_acc": {
+          "value": 1.0,
+          "n": 2,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "note": null
+        },
+        "leakage@5": {
+          "value": 0.0,
+          "n": 11,
+          "better": "lower",
+          "unit": "share",
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "note": null
+        },
+        "entity_acc": {
+          "value": 1.0,
+          "n": 13,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "note": null
+        },
+        "latency_p50_ms": {
+          "value": 517.7866,
+          "n": 14,
+          "better": "lower",
+          "unit": "ms",
+          "interval": null,
+          "note": null
+        },
+        "latency_p95_ms": {
+          "value": 797.3186,
+          "n": 14,
+          "better": "lower",
+          "unit": "ms",
+          "interval": null,
+          "note": null
+        }
+      },
+      "failures": [
+        {
+          "kind": "retrieval_not_retrieved",
+          "id": "xd-01",
+          "category": "cross_document",
+          "query": "Nghị định 145/2020/NĐ-CP hướng dẫn chi tiết những nội dung nào của Bộ luật Lao động?",
+          "detail": "gold ['ver:145-2020-nd-cp:2021-02-01#dieu-1']; top 5 ['ver:145-2020-nd-cp:2021-02-01#dieu-2', 'ver:145-2020-nd-cp:2021-02-01#dieu-114', 'ver:145-2020-nd-cp:2021-02-01#dieu-69', 'ver:145-2020-nd-cp:2021-02-01#dieu-30', 'ver:145-2020-nd-cp:2021-02-01#dieu-115']"
+        },
+        {
+          "kind": "retrieval_incomplete",
+          "id": "mp-01",
+          "category": "multi_provision",
+          "query": "Người làm việc trong điều kiện bình thường đã đủ 10 năm cho một công ty thì mỗi năm được nghỉ phép tổng cộng bao nhiêu ngày?",
+          "detail": "gold ['ver:45-2019-qh14:2021-01-01#dieu-113', 'ver:45-2019-qh14:2021-01-01#dieu-114']; top 5 ['ver:145-2020-nd-cp:2021-02-01#dieu-66', 'ver:45-2019-qh14:2021-01-01#dieu-113', 'ver:41-2024-qh15:2025-07-01#dieu-43', 'ver:145-2020-nd-cp:2021-02-01#dieu-60', 'ver:45-2019-qh14:2021-01-01#dieu-46']"
+        }
+      ],
+      "notes": [],
+      "details": {
+        "per_query": {
+          "cit-01": {
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0,
+            "hit@1": 1.0,
+            "provision_recall@5": 1.0,
+            "citation_acc": 1.0,
+            "leakage@5": 0.0,
+            "entity_acc": 1.0
+          },
+          "sem-01": {
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0,
+            "hit@1": 1.0,
+            "provision_recall@5": 1.0,
+            "leakage@5": 0.0,
+            "entity_acc": 1.0
+          },
+          "cur-01": {
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0,
+            "hit@1": 1.0,
+            "leakage@5": 0.0,
+            "entity_acc": 1.0
+          },
+          "his-01": {
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0,
+            "hit@1": 1.0,
+            "temporal_acc": 1.0,
+            "leakage@5": 0.0,
+            "entity_acc": 1.0
+          },
+          "cmp-01": {
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0,
+            "hit@1": 1.0,
+            "temporal_acc": 1.0,
+            "entity_acc": 1.0
+          },
+          "amd-01": {
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0,
+            "hit@1": 1.0,
+            "leakage@5": 0.0,
+            "entity_acc": 1.0
+          },
+          "rep-01": {
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0,
+            "hit@1": 1.0,
+            "leakage@5": 0.0,
+            "entity_acc": 1.0
+          },
+          "xd-01": {
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0,
+            "hit@1": 0.0,
+            "leakage@5": 0.0,
+            "entity_acc": 1.0
+          },
+          "def-01": {
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0,
+            "hit@1": 1.0,
+            "provision_recall@5": 1.0,
+            "leakage@5": 0.0,
+            "entity_acc": 1.0
+          },
+          "mp-01": {
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr@10": 0.5,
+            "ndcg@10": 0.3868528072345416,
+            "hit@1": 0.0,
+            "leakage@5": 0.0,
+            "entity_acc": 1.0
+          },
+          "amb-01": {
+            "recall@5": 0.75,
+            "recall@10": 0.75,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.8318724637288826,
+            "hit@1": 0.0,
+            "leakage@5": 0.0
+          },
+          "ins-01": {
+            "entity_acc": 1.0
+          },
+          "con-01": {
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0,
+            "hit@1": 1.0,
+            "provision_recall@5": 1.0,
+            "leakage@5": 0.0,
+            "entity_acc": 1.0
+          },
+          "oos-01": {
+            "entity_acc": 1.0
+          }
+        },
+        "rows": [
+          {
+            "id": "cit-01",
+            "category": "exact_citation",
+            "metrics": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0,
+              "hit@1": 1.0,
+              "provision_recall@5": 1.0,
+              "citation_acc": 1.0,
+              "leakage@5": 0.0,
+              "entity_acc": 1.0
+            },
+            "top": [
+              "ver:45-2019-qh14:2021-01-01#dieu-169",
+              "ver:45-2019-qh14:2021-01-01#dieu-219",
+              "ver:45-2019-qh14:2021-01-01#dieu-142",
+              "ver:45-2019-qh14:2021-01-01#dieu-170",
+              "ver:45-2019-qh14:2021-01-01#dieu-67"
+            ],
+            "latency_ms": 598.7,
+            "failure": null,
+            "resolved_works": [
+              "work:45-2019-qh14"
+            ]
+          },
+          {
+            "id": "sem-01",
+            "category": "semantic_search",
+            "metrics": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0,
+              "hit@1": 1.0,
+              "provision_recall@5": 1.0,
+              "leakage@5": 0.0,
+              "entity_acc": 1.0
+            },
+            "top": [
+              "ver:45-2019-qh14:2021-01-01#dieu-97",
+              "ver:145-2020-nd-cp:2021-02-01#dieu-54",
+              "ver:145-2020-nd-cp:2021-02-01#dieu-89",
+              "ver:45-2019-qh14:2021-01-01#dieu-113",
+              "ver:45-2019-qh14:2021-01-01#dieu-101"
+            ],
+            "latency_ms": 462.7,
+            "failure": null,
+            "resolved_works": []
+          },
+          {
+            "id": "cur-01",
+            "category": "current_status",
+            "metrics": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0,
+              "hit@1": 1.0,
+              "leakage@5": 0.0,
+              "entity_acc": 1.0
+            },
+            "top": [
+              "ver:45-2019-qh14:2021-01-01#dieu-220",
+              "ver:10-2012-qh13:2013-05-01#dieu-240",
+              "ver:10-2012-qh13:2013-05-01#dieu-122",
+              "ver:145-2020-nd-cp:2021-02-01#dieu-114",
+              "ver:10-2012-qh13:2013-05-01#dieu-76"
+            ],
+            "latency_ms": 472.6,
+            "failure": null,
+            "resolved_works": [
+              "work:10-2012-qh13"
+            ]
+          },
+          {
+            "id": "his-01",
+            "category": "historical_as_of",
+            "metrics": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0,
+              "hit@1": 1.0,
+              "temporal_acc": 1.0,
+              "leakage@5": 0.0,
+              "entity_acc": 1.0
+            },
+            "top": [
+              "ver:10-2012-qh13:2013-05-01#dieu-27",
+              "ver:10-2012-qh13:2013-05-01#dieu-29",
+              "ver:10-2012-qh13:2013-05-01#dieu-28",
+              "ver:10-2012-qh13:2013-05-01#dieu-124",
+              "ver:58-2014-qh13:2016-01-01#dieu-26"
+            ],
+            "latency_ms": 797.3,
+            "failure": null,
+            "resolved_works": []
+          },
+          {
+            "id": "cmp-01",
+            "category": "version_comparison",
+            "metrics": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0,
+              "hit@1": 1.0,
+              "temporal_acc": 1.0,
+              "entity_acc": 1.0
+            },
+            "top": [
+              "ver:10-2012-qh13:2013-05-01#dieu-115",
+              "ver:45-2019-qh14:2021-01-01#dieu-112",
+              "ver:10-2012-qh13:2013-05-01#dieu-112",
+              "ver:10-2012-qh13:2013-05-01#dieu-114",
+              "ver:10-2012-qh13:2013-05-01#dieu-110"
+            ],
+            "latency_ms": 726.8,
+            "failure": null,
+            "resolved_works": [
+              "work:10-2012-qh13",
+              "work:45-2019-qh14"
+            ]
+          },
+          {
+            "id": "amd-01",
+            "category": "amendment_history",
+            "metrics": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0,
+              "hit@1": 1.0,
+              "leakage@5": 0.0,
+              "entity_acc": 1.0
+            },
+            "top": [
+              "ver:45-2019-qh14:2021-01-01#dieu-219",
+              "ver:45-2019-qh14:2021-01-01#dieu-33",
+              "ver:45-2019-qh14:2021-01-01#dieu-82",
+              "ver:45-2019-qh14:2021-01-01#dieu-22",
+              "ver:45-2019-qh14:2021-01-01#dieu-220"
+            ],
+            "latency_ms": 507.0,
+            "failure": null,
+            "resolved_works": [
+              "work:45-2019-qh14"
+            ]
+          },
+          {
+            "id": "rep-01",
+            "category": "repeal_replacement",
+            "metrics": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0,
+              "hit@1": 1.0,
+              "leakage@5": 0.0,
+              "entity_acc": 1.0
+            },
+            "top": [
+              "ver:41-2024-qh15:2025-07-01#dieu-140",
+              "ver:41-2024-qh15:2025-07-01#dieu-139",
+              "ver:41-2024-qh15:2025-07-01#dieu-70",
+              "ver:41-2024-qh15:2025-07-01#dieu-141",
+              "ver:41-2024-qh15:2025-07-01#dieu-130"
+            ],
+            "latency_ms": 533.3,
+            "failure": null,
+            "resolved_works": []
+          },
+          {
+            "id": "xd-01",
+            "category": "cross_document",
+            "metrics": {
+              "recall@5": 0.0,
+              "recall@10": 0.0,
+              "mrr@10": 0.0,
+              "ndcg@10": 0.0,
+              "hit@1": 0.0,
+              "leakage@5": 0.0,
+              "entity_acc": 1.0
+            },
+            "top": [
+              "ver:145-2020-nd-cp:2021-02-01#dieu-2",
+              "ver:145-2020-nd-cp:2021-02-01#dieu-114",
+              "ver:145-2020-nd-cp:2021-02-01#dieu-69",
+              "ver:145-2020-nd-cp:2021-02-01#dieu-30",
+              "ver:145-2020-nd-cp:2021-02-01#dieu-115"
+            ],
+            "latency_ms": 663.3,
+            "failure": "not_retrieved",
+            "resolved_works": [
+              "work:145-2020-nd-cp",
+              "work:45-2019-qh14"
+            ]
+          },
+          {
+            "id": "def-01",
+            "category": "definition",
+            "metrics": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0,
+              "hit@1": 1.0,
+              "provision_recall@5": 1.0,
+              "leakage@5": 0.0,
+              "entity_acc": 1.0
+            },
+            "top": [
+              "ver:45-2019-qh14:2021-01-01#dieu-3",
+              "ver:45-2019-qh14:2021-01-01#dieu-8",
+              "ver:45-2019-qh14:2021-01-01#dieu-165",
+              "ver:45-2019-qh14:2021-01-01#dieu-164",
+              "ver:45-2019-qh14:2021-01-01#dieu-179"
+            ],
+            "latency_ms": 382.7,
+            "failure": null,
+            "resolved_works": []
+          },
+          {
+            "id": "mp-01",
+            "category": "multi_provision",
+            "metrics": {
+              "recall@5": 0.5,
+              "recall@10": 0.5,
+              "mrr@10": 0.5,
+              "ndcg@10": 0.3868528072345416,
+              "hit@1": 0.0,
+              "leakage@5": 0.0,
+              "entity_acc": 1.0
+            },
+            "top": [
+              "ver:145-2020-nd-cp:2021-02-01#dieu-66",
+              "ver:45-2019-qh14:2021-01-01#dieu-113",
+              "ver:41-2024-qh15:2025-07-01#dieu-43",
+              "ver:145-2020-nd-cp:2021-02-01#dieu-60",
+              "ver:45-2019-qh14:2021-01-01#dieu-46"
+            ],
+            "latency_ms": 545.1,
+            "failure": "incomplete",
+            "resolved_works": []
+          },
+          {
+            "id": "amb-01",
+            "category": "ambiguous",
+            "metrics": {
+              "recall@5": 0.75,
+              "recall@10": 0.75,
+              "mrr@10": 0.0,
+              "ndcg@10": 0.8318724637288826,
+              "hit@1": 0.0,
+              "leakage@5": 0.0
+            },
+            "top": [
+              "ver:45-2019-qh14:2021-01-01#dieu-2",
+              "ver:145-2020-nd-cp:2021-02-01#dieu-2",
+              "ver:41-2024-qh15:2025-07-01#dieu-2",
+              "ver:145-2020-nd-cp:2021-02-01#dieu-84",
+              "ver:41-2024-qh15:2025-07-01#dieu-108"
+            ],
+            "latency_ms": 517.8,
+            "failure": null,
+            "resolved_works": []
+          },
+          {
+            "id": "ins-01",
+            "category": "insufficient_evidence",
+            "metrics": {
+              "entity_acc": 1.0
+            },
+            "top": [
+              "ver:45-2019-qh14:2021-01-01#dieu-91",
+              "ver:145-2020-nd-cp:2021-02-01#dieu-49",
+              "ver:145-2020-nd-cp:2021-02-01#dieu-50",
+              "ver:145-2020-nd-cp:2021-02-01#dieu-96",
+              "ver:145-2020-nd-cp:2021-02-01#dieu-103"
+            ],
+            "latency_ms": 457.0,
+            "failure": null,
+            "resolved_works": []
+          },
+          {
+            "id": "con-01",
+            "category": "conflicting_sources",
+            "metrics": {
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@10": 1.0,
+              "hit@1": 1.0,
+              "provision_recall@5": 1.0,
+              "leakage@5": 0.0,
+              "entity_acc": 1.0
+            },
+            "top": [
+              "ver:45-2019-qh14:2021-01-01#dieu-35",
+              "ver:45-2019-qh14:2021-01-01#dieu-20",
+              "ver:45-2019-qh14:2021-01-01#dieu-36",
+              "ver:145-2020-nd-cp:2021-02-01#dieu-7",
+              "ver:45-2019-qh14:2021-01-01#dieu-27"
+            ],
+            "latency_ms": 639.9,
+            "failure": null,
+            "resolved_works": []
+          },
+          {
+            "id": "oos-01",
+            "category": "out_of_scope",
+            "metrics": {
+              "entity_acc": 1.0
+            },
+            "top": [
+              "ver:45-2019-qh14:2021-01-01#dieu-161",
+              "ver:45-2019-qh14:2021-01-01#dieu-163",
+              "ver:41-2024-qh15:2025-07-01#dieu-90",
+              "ver:45-2019-qh14:2021-01-01#dieu-22",
+              "ver:45-2019-qh14:2021-01-01#dieu-165"
+            ],
+            "latency_ms": 400.6,
+            "failure": null,
+            "resolved_works": []
+          }
+        ],
+        "by_category": {
+          "exact_citation": {
+            "n": 1,
+            "failed": 0
+          },
+          "semantic_search": {
+            "n": 1,
+            "failed": 0
+          },
+          "current_status": {
+            "n": 1,
+            "failed": 0
+          },
+          "historical_as_of": {
+            "n": 1,
+            "failed": 0
+          },
+          "version_comparison": {
+            "n": 1,
+            "failed": 0
+          },
+          "amendment_history": {
+            "n": 1,
+            "failed": 0
+          },
+          "repeal_replacement": {
+            "n": 1,
+            "failed": 0
+          },
+          "cross_document": {
+            "n": 1,
+            "failed": 1
+          },
+          "definition": {
+            "n": 1,
+            "failed": 0
+          },
+          "multi_provision": {
+            "n": 1,
+            "failed": 1
+          },
+          "ambiguous": {
+            "n": 1,
+            "failed": 0
+          },
+          "insufficient_evidence": {
+            "n": 1,
+            "failed": 0
+          },
+          "conflicting_sources": {
+            "n": 1,
+            "failed": 0
+          },
+          "out_of_scope": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failure_kinds": {
+          "not_retrieved": 1,
+          "incomplete": 1
+        },
+        "config": "R4 +graph expansion"
+      }
+    },
+    "update": {
+      "name": "update",
+      "skipped": null,
+      "duration_s": 25.64,
+      "metrics": {
+        "discovery_success": {
+          "value": 1.0,
+          "n": 2,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.3424,
+            1.0
+          ],
+          "note": null
+        },
+        "parser_completeness": {
+          "value": 1.0,
+          "n": 2,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.3424,
+            1.0
+          ],
+          "note": null
+        },
+        "grounding_success": {
+          "value": 1.0,
+          "n": 1,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.2065,
+            1.0
+          ],
+          "note": null
+        },
+        "change_detection_accuracy": {
+          "value": 1.0,
+          "n": 6,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.6097,
+            1.0
+          ],
+          "note": null
+        },
+        "impact_analysis_accuracy": {
+          "value": 1.0,
+          "n": 2,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.3424,
+            1.0
+          ],
+          "note": null
+        },
+        "embedding_reuse": {
+          "value": 1.0,
+          "n": 3,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.4385,
+            1.0
+          ],
+          "note": null
+        },
+        "idempotency": {
+          "value": 1.0,
+          "n": 2,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.3424,
+            1.0
+          ],
+          "note": null
+        },
+        "retry_recovery": {
+          "value": 1.0,
+          "n": 2,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.3424,
+            1.0
+          ],
+          "note": null
+        },
+        "rollback_correctness": {
+          "value": 1.0,
+          "n": 1,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.2065,
+            1.0
+          ],
+          "note": null
+        },
+        "publication_validation": {
+          "value": 1.0,
+          "n": 2,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.3424,
+            1.0
+          ],
+          "note": null
+        },
+        "scenario_pass_rate": {
+          "value": 1.0,
+          "n": 15,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.7961,
+            1.0
+          ],
+          "note": null
+        },
+        "incremental_processing_efficiency": {
+          "value": 0.5,
+          "n": 4,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": "share of the index NOT re-embedded when a law is replaced"
+        }
+      },
+      "failures": [],
+      "notes": [
+        "Source fetch over the network is not exercised here: discovery runs against a local directory source. Live fetching from the gazette is covered by `vietlaw sources` and was last checked by hand."
+      ],
+      "details": {
+        "cases": [
+          {
+            "name": "new_document_staged_and_published",
+            "passed": true,
+            "detail": "status=released, encoded=3 (3 new articles)"
+          },
+          {
+            "name": "duplicate_event_same_job",
+            "passed": true,
+            "detail": "same_job=True, jobs=1, new_embeddings=0"
+          },
+          {
+            "name": "duplicate_source_unchanged_text",
+            "passed": true,
+            "detail": "change_kind=duplicate_document, status=skipped_duplicate, embeddings=0"
+          },
+          {
+            "name": "metadata_only_zero_reembed",
+            "passed": true,
+            "detail": "change_kind=metadata_only, embeddings=0"
+          },
+          {
+            "name": "changed_provision_detected",
+            "passed": true,
+            "detail": "status=proposed, changed=[('dieu-1', 'modified')]"
+          },
+          {
+            "name": "replacement_incremental_index",
+            "passed": true,
+            "detail": "old=replaced, index={'unchanged': 0, 'payload_updated': 2, 'added_reused': 0, 'added_encoded': 2}, encoded=2"
+          },
+          {
+            "name": "partial_amendment_amended",
+            "passed": true,
+            "detail": "old=amended, provisions=[('dieu-1', 'modified')]"
+          },
+          {
+            "name": "repeal_repealed",
+            "passed": true,
+            "detail": "version level=repealed"
+          },
+          {
+            "name": "parsing_failure_permanent",
+            "passed": true,
+            "detail": "status=failed, code=parse_failed, attempts=1"
+          },
+          {
+            "name": "grounding_failure_held",
+            "passed": true,
+            "detail": "code=grounding_failed"
+          },
+          {
+            "name": "embedding_failure_retried",
+            "passed": true,
+            "detail": "status=awaiting_approval, retries=1, cache_rows=4"
+          },
+          {
+            "name": "index_failure_dead_letter_and_resume",
+            "passed": true,
+            "detail": "dead_lettered=True, resumed=awaiting_approval, encoded_total=2, parse_runs=1"
+          },
+          {
+            "name": "stale_plan_restaged_before_publish",
+            "passed": true,
+            "detail": "restaged=True, final=released"
+          },
+          {
+            "name": "rollback_restores_state",
+            "passed": true,
+            "detail": "index_restored=True, old_valid_to=None, new_status=draft"
+          },
+          {
+            "name": "removed_from_source_not_repeal",
+            "passed": true,
+            "detail": "removed=['a.txt'], versions_untouched=True"
+          }
+        ]
+      }
+    }
+  }
+}

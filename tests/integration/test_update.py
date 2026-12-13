@@ -26,6 +26,7 @@ from vietlaw.db.enums import (
     MonitoringStatus,
     UpdateJobStatus,
     VersionStatus,
+    WorkflowStage,
 )
 from vietlaw.eval.retrieval import EvalQuery
 from vietlaw.ingest.extract import MediaType
@@ -123,21 +124,26 @@ def test_new_document_is_proposed_without_touching_production(
 
     impact = job.impact_report
     assert impact is not None and impact["version_id"] == NEW_VERSION
-    # Only the new law's chunks are embedded; the old law's embeddings come from the cache.
-    assert impact["index"] == {
-        "chunks_total": 4, "chunks_new": 2, "embeddings_generated": 2, "embeddings_reused": 2,
-        "chunks_leaving_current_law": 2,
-    }  # fmt: skip
+    # Incremental: only the new law's text is encoded; the old law's chunks keep their vectors and only get a
+    # new payload (their version now ends on 2021-01-01).
+    index = impact["index"]
+    assert index["changes"] == {"unchanged": 0, "payload_updated": 2, "added_reused": 0, "added_encoded": 2}
+    assert (index["embeddings_generated"], index["vectors_copied_from_parent"]) == (2, 2)
+    assert (index["chunks_of_new_version"], index["chunks_leaving_current_law"]) == (2, 2)
     assert [c["version_id"] for c in impact["closed_versions"]] == [OLD_VERSION]
     assert impact["closed_versions"][0]["valid_to"] == "2021-01-01"
     assert impact["provision_diff"][0]["counts"]["modified"] == 2
-    assert job.diff == {"provision_diff": impact["provision_diff"]}
+    assert impact["predicted"]["versions"] == [OLD_VERSION]  # known before staging, from the text alone
+    assert job.diff is not None and job.diff["levels"]["version"] == "replaced"
+    assert {v["version_id"]: v["class"] for v in job.diff["versions"]} == {NEW_VERSION: "new", OLD_VERSION: "replaced"}
+    assert job.plan_fingerprint is not None and job.stage is WorkflowStage.APPROVAL
 
     assert job.validation_report is not None and job.validation_report["passed"] is True
     statuses = {g["name"]: g["status"] for g in job.validation_report["gates"]}
     assert statuses == {
-        "consistency": "passed", "smoke_retrieval": "passed", "citation_lookup": "passed", "temporal": "passed",
-        "retrieval_regression": "passed",
+        "parsing": "passed", "ontology_validation": "passed", "grounding": "passed", "citation_validation": "passed",
+        "citation_lookup": "passed", "temporal": "passed", "change_review": "passed", "consistency": "passed",
+        "smoke_retrieval": "passed", "retrieval_regression": "passed", "agent_regression": "skipped",
     }  # fmt: skip
     regression = _gate(job, "retrieval_regression")["data"]
     assert regression["excluded"] == ["current"] and regression["queries"] == 1
@@ -200,7 +206,10 @@ def test_duplicate_and_metadata_only_changes_are_skipped(service: UpdateService,
 
     hinted = service.propose(raw_input(OLD_LAW, hints={"effective_date": "01/02/2011"}), actor="monitor")
     assert hinted.status is UpdateJobStatus.SKIPPED_DUPLICATE and hinted.change_kind is ChangeKind.METADATA_ONLY
-    assert hinted.diff == {"metadata": {"effective_date": {"stored": None, "source": "01/02/2011"}}}
+    assert hinted.diff is not None and hinted.diff["metadata"] == {
+        "class": "modified", "fields": {"effective_date": {"stored": None, "source": "01/02/2011"}}
+    }  # fmt: skip
+    assert hinted.diff["document"]["class"] == "unchanged"
     assert hinted.impact_report is not None and hinted.impact_report["index"]["embeddings_generated"] == 0
     assert db_session.scalar(sa.select(sa.func.count()).select_from(m.IndexVersion)) == 1
 
@@ -212,8 +221,11 @@ def test_changed_text_under_a_known_number_is_reported_not_applied(service: Upda
     assert job.status is UpdateJobStatus.PROPOSED and job.change_kind is ChangeKind.CHANGED_DOCUMENT
     assert job.previous_document_id == "doc:manual:1-2010-qh12" and job.previous_version_id == OLD_VERSION
     assert job.previous_hash != job.new_hash
-    assert job.diff is not None and job.diff["counts"] == {"changed": 1, "added": 0, "removed": 0}
-    assert job.diff["changed"] == ["dieu-1"]
+    assert job.diff is not None and job.diff["document"]["class"] == "modified"
+    [provisions] = job.diff["provision_changes"]
+    assert [item["path"] for item in provisions["items"]] == ["dieu-1"]
+    assert provisions["items"][0]["class"] == "modified" and provisions["items"][0]["text"]["words_added"] == 1
+    assert provisions["counts"] == {"modified": 1, "unchanged": 2}  # chapter I and Điều 2
     assert job.impact_report is not None and job.impact_report["chunks_needing_new_embeddings"] == 1
     stored = db_session.get(m.LegalProvision, f"{OLD_VERSION}#dieu-1")
     assert stored is not None and "12 ngày" in stored.exact_text  # history is not overwritten
@@ -227,7 +239,9 @@ def test_changed_text_under_a_known_number_is_reported_not_applied(service: Upda
 def test_unreadable_document_fails_with_a_reason(service: UpdateService) -> None:
     part = RawPart(b"Xin chao, day khong phai van ban phap luat.", MediaType.TEXT, "note.txt")
     job = service.propose(RawInput("manual", [part]), actor="monitor")
-    assert job.status is UpdateJobStatus.FAILED and job.error is not None and "number or type" in job.error
+    # Not a law at all: it fails at the parse stage (no article), with the parse report kept on the job.
+    assert job.status is UpdateJobStatus.FAILED and job.error is not None and "no article" in job.error
+    assert job.checkpoint["artifacts"]["failure"]["code"] == "parse_failed"
     with pytest.raises(UpdateError, match="unknown source"):
         service.propose(RawInput("nowhere", [part]), actor="monitor")
 
@@ -239,7 +253,7 @@ def _failing_gates(*_args: object, **_kwargs: object) -> ValidationReport:
 def test_failed_gates_reject_the_proposal_and_leave_no_trace(
     service: UpdateService, db_session: Session, qdrant: QdrantClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr("vietlaw.update.service.run_gates", _failing_gates)
+    monkeypatch.setattr("vietlaw.update.workflow.run_gates", _failing_gates)
     job = service.propose(raw_input(NEW_LAW), actor="monitor")
     db_session.commit()
 
@@ -259,7 +273,7 @@ def test_gates_run_again_at_approval(
     db_session.commit()
     assert job.status is UpdateJobStatus.AWAITING_APPROVAL
 
-    monkeypatch.setattr("vietlaw.update.service.run_gates", _failing_gates)
+    monkeypatch.setattr("vietlaw.update.workflow.run_gates", _failing_gates)
     service.approve(job.id, actor="reviewer")
     db_session.commit()
     assert job.status is UpdateJobStatus.REJECTED and job.error is not None and "nothing was released" in job.error

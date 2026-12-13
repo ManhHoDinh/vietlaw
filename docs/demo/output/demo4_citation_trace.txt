@@ -1,0 +1,37 @@
+QUESTION     Vào ngày 15/3/2019, tuổi nghỉ hưu của lao động nam và lao động nữ là bao nhiêu?
+run          5c587202-981c-42fc-ba0a-bbc3f1e80126  status=answered  answer date=2019-03-15
+ANSWER       Vào ngày 15/3/2019, theo Bộ luật Lao động 2012 (số 10/2012/QH13) đang có hiệu lực, tuổi nghỉ hưu trong điều kiện lao động bình thường là: lao động nam đủ 60 tuổi, lao động nữ đủ 55 tuổi (với điều kiện đã đóng đủ thời gian bảo hiểm xã hội theo quy định).
+
+CLAIM 1      Tại ngày 15/3/2019, Bộ luật Lao động 2012 (hiệu lực từ 01/5/2013 đến 31/12/2020) là văn bản đang điều chỉnh tuổi nghỉ hưu.  [interpretation]
+  CITATION     Khoản 1 Điều 187 Bộ luật Lao động (10/2012/QH13)  (role: applicable)
+    quote        Người lao động bảo đảm điều kiện về thời gian đóng bảo hiểm xã hội theo quy định của pháp luật về bảo hiểm xã hội được hưởng lương hưu khi nam đủ 60 tuổi, nữ đ…
+    PROVISION    ver:10-2012-qh13:2013-05-01#dieu-187/khoan-1  (clause 1)
+      text         1. Người lao động bảo đảm điều kiện về thời gian đóng bảo hiểm xã hội theo quy định của pháp luật về bảo hiểm xã hội được hưởng lương hưu khi nam đủ 60 tuổi, n…
+      text sha256  56acfc787356782c
+      quote check  verbatim in the stored text
+      VERSION      ver:10-2012-qh13:2013-05-01  [2013-05-01 → 2021-01-01)  status=active
+        built by     original_text:parser-v1; temporal certainty: stated
+        DOCUMENT     doc:congbao:10-2012-qh13  10/2012/QH13  (original)
+          title        Bộ luật Lao động
+          dates        promulgated 2012-06-18, effective 2013-05-01 (stated), expires None
+          raw file     sha256 86b16fbeba9dede5  86/86b16fbeba9dede5102161d790aa7f0f0317f8c2a5f1eed9ee6f7b41c8bd02eb.pdf
+          SOURCE       congbao  Công báo điện tử nước CHXHCN Việt Nam  trust=official
+            url          https://congbao.chinhphu.vn/van-ban/luat-so-10-2012-qh13-2771.htm
+        WORK         work:10-2012-qh13  Bộ luật Lao động  (identity vn:10-2012-qh13)
+
+CLAIM 2      Tuổi nghỉ hưu trong điều kiện lao động bình thường: nam đủ 60 tuổi, nữ đủ 55 tuổi, với điều kiện đã bảo đảm thời gian đóng BHXH theo quy định.  [restates the law]
+  CITATION     Khoản 1 Điều 187 Bộ luật Lao động (10/2012/QH13)  (role: applicable)
+    quote        Người lao động bảo đảm điều kiện về thời gian đóng bảo hiểm xã hội theo quy định của pháp luật về bảo hiểm xã hội được hưởng lương hưu khi nam đủ 60 tuổi, nữ đ…
+    PROVISION    ver:10-2012-qh13:2013-05-01#dieu-187/khoan-1  (clause 1)
+      text         1. Người lao động bảo đảm điều kiện về thời gian đóng bảo hiểm xã hội theo quy định của pháp luật về bảo hiểm xã hội được hưởng lương hưu khi nam đủ 60 tuổi, n…
+      text sha256  56acfc787356782c
+      quote check  verbatim in the stored text
+      VERSION      ver:10-2012-qh13:2013-05-01  [2013-05-01 → 2021-01-01)  status=active
+        built by     original_text:parser-v1; temporal certainty: stated
+        DOCUMENT     doc:congbao:10-2012-qh13  10/2012/QH13  (original)
+          title        Bộ luật Lao động
+          dates        promulgated 2012-06-18, effective 2013-05-01 (stated), expires None
+          raw file     sha256 86b16fbeba9dede5  86/86b16fbeba9dede5102161d790aa7f0f0317f8c2a5f1eed9ee6f7b41c8bd02eb.pdf
+          SOURCE       congbao  Công báo điện tử nước CHXHCN Việt Nam  trust=official
+            url          https://congbao.chinhphu.vn/van-ban/luat-so-10-2012-qh13-2771.htm
+        WORK         work:10-2012-qh13  Bộ luật Lao động  (identity vn:10-2012-qh13)

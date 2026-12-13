@@ -1,0 +1,117 @@
+# Production-style overlay for a single host. Use together with the base file:
+#
+#   docker compose --env-file deploy/.env.prod -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d --build
+#
+# What it changes: no database or vector-store ports on the host, passwords from the environment (compose refuses
+# to start without them), VIETLAW_ENV=prod (the API refuses weak settings), the web UI, and one reverse proxy
+# (Caddy) as the only published port. With SITE_ADDRESS set to a domain, Caddy obtains a TLS certificate itself.
+name: vietlaw-prod
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-api-env: &api-env
+  VIETLAW_ENV: prod
+  VIETLAW_DATABASE_URL: postgresql+psycopg://vietlaw:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/vietlaw
+  VIETLAW_QDRANT_URL: http://qdrant:6333
+  VIETLAW_QDRANT_API_KEY: ${QDRANT_API_KEY:?set QDRANT_API_KEY}
+  VIETLAW_ADMIN_API_TOKEN: ${VIETLAW_ADMIN_API_TOKEN:?set VIETLAW_ADMIN_API_TOKEN}
+  VIETLAW_RAW_STORE_DIR: /app/data/raw
+
+services:
+  postgres:
+    ports: !reset []
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    restart: unless-stopped
+    logging: *logging
+
+  qdrant:
+    ports: !reset []
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?set QDRANT_API_KEY}
+    restart: unless-stopped
+    logging: *logging
+
+  migrate:
+    image: ${VIETLAW_API_IMAGE:-vietlaw-api:local}
+    build:
+      args:
+        # "agent otel" is the light image: search runs lexical-only and says so. Add "embed" for hybrid search
+        # (CPU torch, about 3 GB more image, about 2 GB more memory, and the model is downloaded on first use).
+        VIETLAW_EXTRAS: ${VIETLAW_EXTRAS:-agent otel}
+    environment:
+      <<: *api-env
+    logging: *logging
+
+  api:
+    image: ${VIETLAW_API_IMAGE:-vietlaw-api:local}
+    build:
+      args:
+        VIETLAW_EXTRAS: ${VIETLAW_EXTRAS:-agent otel}
+    ports: !reset []
+    env_file: !reset []
+    environment:
+      <<: *api-env
+      VIETLAW_API_HOST: 0.0.0.0
+      VIETLAW_API_ACCESS_TOKEN: ${VIETLAW_API_ACCESS_TOKEN:-}
+      VIETLAW_CORS_ORIGINS: '["${PUBLIC_ORIGIN:-http://localhost:8080}"]'
+      # The only client that reaches this container is the proxy, on the private compose network.
+      VIETLAW_FORWARDED_ALLOW_IPS: "*"
+      VIETLAW_RATE_LIMIT_LLM_PER_MINUTE: ${VIETLAW_RATE_LIMIT_LLM_PER_MINUTE:-10}
+      VIETLAW_LLM_MODEL: ${VIETLAW_LLM_MODEL:-anthropic:claude-sonnet-5-5}
+      VIETLAW_LLM_FAST_MODEL: ${VIETLAW_LLM_FAST_MODEL:-anthropic:claude-haiku-5-5}
+      VIETLAW_LLM_BASE_URL: ${VIETLAW_LLM_BASE_URL:-}
+      VIETLAW_LLM_API_KEY: ${VIETLAW_LLM_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      VIETLAW_OTEL_ENDPOINT: ${VIETLAW_OTEL_ENDPOINT:-}
+    volumes:
+      - raw_store:/app/data/raw
+    restart: unless-stopped
+    stop_grace_period: 30s
+    logging: *logging
+
+  monitor:
+    env_file: !reset []
+    environment:
+      <<: *api-env
+    restart: unless-stopped
+    logging: *logging
+
+  web:
+    image: ${VIETLAW_WEB_IMAGE:-vietlaw-web:local}
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_API_BASE_URL: /api
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    logging: *logging
+
+  proxy:
+    image: caddy:2.10-alpine
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "${PROXY_BIND:-127.0.0.1:8080}:80"
+      - "${PROXY_TLS_BIND:-127.0.0.1:8443}:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_started
+    restart: unless-stopped
+    logging: *logging
+
+volumes:
+  caddy_data:
+  caddy_config:

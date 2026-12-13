@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "model": "openai:anthropic/claude-sonnet-5@default",
+    "agent_prompt": "research-v6",
+    "baseline": "rag-baseline-v2",
+    "planner": "llm",
+    "max_tool_calls": 8,
+    "cases": 1,
+    "today": "2026-11-29",
+    "cases_file": "C:\\Users\\DINHMA~1\\AppData\\Local\\Temp\\claude\\2a3321cbfbb10f8a\\535d0861-9e7e-4311-9daf-55a491bcb67e\\scratchpad\\cmp2.jsonl"
+  },
+  "summary": {
+    "agent": {
+      "cases": 1,
+      "answer_correct": 1.0,
+      "answer_correct__n": 1,
+      "citation_accuracy": 1.0,
+      "citation_accuracy__n": 1,
+      "provision_accuracy": 1.0,
+      "provision_accuracy__n": 1,
+      "version_accuracy": 1.0,
+      "version_accuracy__n": 1,
+      "temporal_accuracy": 1.0,
+      "temporal_accuracy__n": 1,
+      "evidence_sufficiency": 1.0,
+      "evidence_sufficiency__n": 1,
+      "unsupported_claims": 0.0,
+      "unsupported_claims__n": 1,
+      "unsupported_caught": 0.0,
+      "unsupported_caught__n": 1,
+      "abstained_correctly": null,
+      "abstained_correctly__n": 0,
+      "abstained_wrongly": 0.0,
+      "abstained_wrongly__n": 1,
+      "tool_selection": 0.0,
+      "tool_selection__n": 1,
+      "tool_argument_ok": 1.0,
+      "tool_argument_ok__n": 1,
+      "tool_calls": 8.0,
+      "tool_calls__n": 1,
+      "repeated_calls": 0.0,
+      "repeated_calls__n": 1,
+      "latency_ms": 66645.6,
+      "latency_ms__n": 1,
+      "input_tokens": 68441.0,
+      "input_tokens__n": 1,
+      "output_tokens": 4924.0,
+      "output_tokens__n": 1,
+      "cost_usd": null,
+      "cost_usd__n": 0,
+      "failed_run": 0.0,
+      "failed_run__n": 1,
+      "latency_ms_p50": 66645.6,
+      "latency_ms_max": 66645.6
+    }
+  },
+  "by_category": {
+    "comparison": {
+      "agent": {
+        "cases": 1,
+        "answer_correct": 1.0,
+        "failed_runs": 0,
+        "tool_calls": 8.0
+      }
+    }
+  },
+  "results": {
+    "agent": [
+      {
+        "id": "dev-cmp-02",
+        "category": "comparison",
+        "status": "answered",
+        "metrics": {
+          "answer_correct": true,
+          "citation_accuracy": 1.0,
+          "provision_accuracy": 1.0,
+          "version_accuracy": true,
+          "temporal_accuracy": true,
+          "evidence_sufficiency": true,
+          "unsupported_claims": 0,
+          "unsupported_caught": 0,
+          "abstained_correctly": null,
+          "abstained_wrongly": false,
+          "tool_selection": false,
+          "tool_argument_ok": 1.0,
+          "tool_calls": 8,
+          "repeated_calls": 0,
+          "latency_ms": 66645.6,
+          "input_tokens": 68441,
+          "output_tokens": 4924,
+          "cost_usd": null,
+          "failed_run": false
+        },
+        "cited": [
+          "ver:58-2014-qh13:2016-01-01#dieu-54",
+          "ver:41-2024-qh15:2025-07-01#dieu-64",
+          "ver:58-2014-qh13:2016-01-01#dieu-73",
+          "ver:41-2024-qh15:2025-07-01#dieu-98",
+          "ver:41-2024-qh15:2025-07-01#dieu-65"
+        ],
+        "conclusion": "Luật BHXH 2024 (số 41/2024/QH15, có hiệu lực từ 01/7/2025) đã thay thế Luật BHXH 2014 (số 58/2014/QH13). Điểm khác biệt lớn nhất về điều kiện hưởng lương hưu là: (1) số năm đóng BHXH tối thiểu giảm từ 20 năm (Luật 2014) xuống còn 15 năm (Luật 2014 vẫn giữ 20 năm là điều kiện chung, Luật 2024 hạ xuống 15 năm); (2) độ tuổi nghỉ hưu không còn quy định cứng \"nam 60, nữ 55\" trong luật BHXH mà dẫn chiếu theo lộ trình tăng dần tuổi nghỉ hưu tại khoản 2, khoản 3 Điều 169 Bộ luật Lao động.",
+        "tools": [
+          "get_legal_work",
+          "get_legal_work",
+          "get_legal_work",
+          "hybrid_search_legal",
+          "hybrid_search_legal",
+          "resolve_citation",
+          "get_provision",
+          "get_provision"
+        ],
+        "open_issues": [],
+        "caught_issues": [],
+        "error": null,
+        "run_id": "75bf3926-ffd6-414f-aa5b-d647e50b9314",
+        "intent": "comparison",
+        "plan_source": "model",
+        "stop_reason": "tool_budget_spent",
+        "evidence": "inferred",
+        "rounds": 1
+      }
+    ]
+  }
+}

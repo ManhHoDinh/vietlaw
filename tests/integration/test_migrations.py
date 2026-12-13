@@ -132,3 +132,52 @@ def test_duplicate_edges_rejected_and_raw_updates_bump_updated_at(database_url: 
     finally:
         engine.dispose()
         command.downgrade(config, "base")
+
+
+def test_ontology_migration_backfills_legacy_rows(database_url: str) -> None:
+    """0005 on a database that already holds v1 data: identity keys, edge status, partial repeals and scope."""
+    config = _alembic(database_url)
+    command.upgrade(config, "0004_update_input")
+    engine = sa.create_engine(database_url)
+    try:
+        with engine.begin() as connection:
+            connection.execute(sa.text(
+                "INSERT INTO legal_authorities (id, name) VALUES ('authority:ubnd-tinh-a', 'UBND tỉnh A');"
+                "INSERT INTO legal_works (id, canonical_title, document_type) VALUES "
+                "('work:45-2019-qh14', 'Bộ luật Lao động', 'bo_luat');"
+                "INSERT INTO legal_works (id, canonical_title, document_type, issuing_authority_id) VALUES "
+                "('work:01-2024-qd-ubnd', 'Quyết định', 'quyet_dinh', 'authority:ubnd-tinh-a'),"
+                "('work:02-2024-qd-ubnd', 'Quyết định', 'quyet_dinh', NULL);"
+                "INSERT INTO legal_relationships (id, source_entity_type, source_entity_id, relationship_type, "
+                "target_entity_type, target_entity_id, evidence, needs_review) VALUES "
+                "(gen_random_uuid(), 'document', 'd1', 'repeals', 'work', 'w1', "
+                "'{\"scope\": \"khoản 2 Điều 17\", \"snippet\": \"Bãi bỏ khoản 2 Điều 17\"}', false),"
+                "(gen_random_uuid(), 'document', 'd1', 'repeals', 'work', 'w2', "
+                "'{\"snippet\": \"hết hiệu lực\"}', false),"
+                "(gen_random_uuid(), 'document', 'd1', 'implements', 'work', 'w3', '{}', true),"
+                "(gen_random_uuid(), 'work', 'w1', 'has_version', 'version', 'v1', '{}', false)"
+            ))  # fmt: skip
+        command.upgrade(config, "head")
+        with engine.connect() as connection:
+            keys = dict(connection.execute(sa.text("SELECT id, identity_key FROM legal_works")).all())
+            edges = connection.execute(sa.text(
+                "SELECT target_entity_id, relationship_type, status, scope FROM legal_relationships ORDER BY 1"
+            )).all()  # fmt: skip
+        assert keys == {
+            "work:45-2019-qh14": "vn:45-2019-qh14",
+            "work:01-2024-qd-ubnd": "vn:ubnd-tinh-a:01-2024-qd-ubnd",
+            "work:02-2024-qd-ubnd": None,  # local number, no issuer: left for review (V-I2), never guessed
+        }
+        assert [tuple(e) for e in edges] == [
+            ("v1", "has_version", "structural", None),
+            ("w1", "partially_repeals", "validated", {"text": "khoản 2 Điều 17"}),
+            ("w2", "repeals", "validated", None),
+            ("w3", "implements", "candidate", None),
+        ]
+        command.downgrade(config, "0004_update_input")
+        with engine.connect() as connection:
+            kinds = connection.execute(sa.text("SELECT DISTINCT relationship_type FROM legal_relationships")).scalars()
+            assert set(kinds) == {"repeals", "implements", "has_version"}
+    finally:
+        engine.dispose()
+        command.downgrade(config, "base")

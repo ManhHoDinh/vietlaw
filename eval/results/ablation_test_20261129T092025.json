@@ -1,0 +1,3794 @@
+{
+  "meta": {
+    "queries": "eval\\retrieval_v2\\test.jsonl",
+    "query_count": 96,
+    "index_version_id": "idx-20261128061909650",
+    "embedding_model_version": "google/embeddinggemma-2@2d3bc11b1547",
+    "chunking_version": "chunk-v1",
+    "reference_date": "2026-11-29",
+    "configs": [
+      "R4",
+      "R5"
+    ],
+    "evaluated_at": "2026-11-29T09:20:24+00:00"
+  },
+  "summaries": [
+    {
+      "name": "R4 +graph expansion",
+      "overall": {
+        "recall@5": 0.939,
+        "recall@10": 0.962,
+        "mrr@10": 0.849,
+        "ndcg@10": 0.878,
+        "hit@1": 0.774,
+        "provision_recall@5": 0.875,
+        "citation_acc": 1.0,
+        "temporal_acc": 0.833,
+        "leakage@5": 0.011,
+        "entity_acc": 1.0
+      },
+      "counts": {
+        "recall@5": 93,
+        "recall@10": 93,
+        "mrr@10": 93,
+        "ndcg@10": 93,
+        "hit@1": 93,
+        "provision_recall@5": 32,
+        "citation_acc": 10,
+        "temporal_acc": 30,
+        "leakage@5": 88,
+        "entity_acc": 96
+      },
+      "by_category": {
+        "ambiguous": {
+          "n": 4,
+          "entity_acc": 1.0,
+          "hit@1": 0.75,
+          "leakage@5": 0.0,
+          "mrr@10": 0.792,
+          "ndcg@10": 0.909,
+          "recall@10": 1.0,
+          "recall@5": 0.838
+        },
+        "amend_repeal": {
+          "n": 5,
+          "entity_acc": 1.0,
+          "hit@1": 0.8,
+          "leakage@5": 0.12,
+          "mrr@10": 0.85,
+          "ndcg@10": 0.886,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "definition": {
+          "n": 5,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "document_number": {
+          "n": 6,
+          "entity_acc": 1.0,
+          "hit@1": 0.833,
+          "leakage@5": 0.0,
+          "mrr@10": 0.917,
+          "ndcg@10": 0.96,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "entity_alias": {
+          "n": 8,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.971,
+          "provision_recall@5": 0.5,
+          "recall@10": 0.938,
+          "recall@5": 0.938
+        },
+        "exact_citation": {
+          "n": 10,
+          "citation_acc": 1.0,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.04,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "multi_provision": {
+          "n": 5,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.977,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "named_old_law": {
+          "n": 5,
+          "entity_acc": 1.0,
+          "hit@1": 0.8,
+          "leakage@5": 0.0,
+          "mrr@10": 0.85,
+          "ndcg@10": 0.886,
+          "provision_recall@5": 0.5,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 0.8
+        },
+        "no_accent": {
+          "n": 5,
+          "entity_acc": 1.0,
+          "hit@1": 0.2,
+          "leakage@5": 0.0,
+          "mrr@10": 0.44,
+          "ndcg@10": 0.516,
+          "recall@10": 0.8,
+          "recall@5": 0.7
+        },
+        "not_yet_effective": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 1.0
+        },
+        "out_of_corpus": {
+          "n": 3,
+          "entity_acc": 1.0
+        },
+        "semantic": {
+          "n": 15,
+          "entity_acc": 1.0,
+          "hit@1": 0.8,
+          "leakage@5": 0.0,
+          "mrr@10": 0.883,
+          "ndcg@10": 0.921,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "temporal_change": {
+          "n": 5,
+          "entity_acc": 1.0,
+          "hit@1": 0.4,
+          "mrr@10": 0.517,
+          "ndcg@10": 0.468,
+          "recall@10": 0.6,
+          "recall@5": 0.6,
+          "temporal_acc": 0.6
+        },
+        "temporal_current": {
+          "n": 8,
+          "entity_acc": 1.0,
+          "hit@1": 0.625,
+          "leakage@5": 0.0,
+          "mrr@10": 0.764,
+          "ndcg@10": 0.849,
+          "provision_recall@5": 0.875,
+          "recall@10": 1.0,
+          "recall@5": 0.938,
+          "temporal_acc": 0.875
+        },
+        "temporal_historical": {
+          "n": 10,
+          "entity_acc": 1.0,
+          "hit@1": 0.6,
+          "leakage@5": 0.0,
+          "mrr@10": 0.767,
+          "ndcg@10": 0.825,
+          "provision_recall@5": 0.833,
+          "recall@10": 1.0,
+          "recall@5": 0.95,
+          "temporal_acc": 0.9
+        }
+      },
+      "latency_ms": {
+        "mean": 586.5,
+        "p50": 553.7,
+        "p95": 875.0
+      },
+      "degraded": [],
+      "config": {
+        "name": "R4 +graph expansion",
+        "dense": true,
+        "lexical": true,
+        "bigram_weight": 0.5,
+        "fusion": "rrf",
+        "rrf_k": 60,
+        "lexical_weight": 1.0,
+        "vector_weight": 1.0,
+        "ontology_weight": 1.0,
+        "temporal_filter": true,
+        "query_dates": true,
+        "entities": true,
+        "citations": true,
+        "ontology": "soft",
+        "concept_expansion": true,
+        "definitions": true,
+        "graph": true,
+        "graph_config": {
+          "seeds": 5,
+          "per_seed": 2,
+          "budget": 5,
+          "decay": 0.5,
+          "statuses": [
+            "validated",
+            "structural"
+          ],
+          "kinds": [
+            "cites",
+            "cited_by",
+            "defines",
+            "lineage"
+          ]
+        },
+        "rerank": false,
+        "rerank_model": "BAAI/bge-reranker-v2-m3",
+        "rerank_depth": 20,
+        "rerank_alpha": 1.0,
+        "candidates": 100,
+        "passages_per_item": 2,
+        "passage_scoring": "coverage"
+      }
+    },
+    {
+      "name": "R5 +reranking",
+      "overall": {
+        "recall@5": 0.953,
+        "recall@10": 0.973,
+        "mrr@10": 0.891,
+        "ndcg@10": 0.913,
+        "hit@1": 0.828,
+        "provision_recall@5": 0.922,
+        "citation_acc": 1.0,
+        "temporal_acc": 0.833,
+        "leakage@5": 0.009,
+        "entity_acc": 1.0
+      },
+      "counts": {
+        "recall@5": 93,
+        "recall@10": 93,
+        "mrr@10": 93,
+        "ndcg@10": 93,
+        "hit@1": 93,
+        "provision_recall@5": 32,
+        "citation_acc": 10,
+        "temporal_acc": 30,
+        "leakage@5": 88,
+        "entity_acc": 96
+      },
+      "by_category": {
+        "ambiguous": {
+          "n": 4,
+          "entity_acc": 1.0,
+          "hit@1": 0.5,
+          "leakage@5": 0.0,
+          "mrr@10": 0.708,
+          "ndcg@10": 0.879,
+          "recall@10": 1.0,
+          "recall@5": 0.9
+        },
+        "amend_repeal": {
+          "n": 5,
+          "entity_acc": 1.0,
+          "hit@1": 0.4,
+          "leakage@5": 0.16,
+          "mrr@10": 0.667,
+          "ndcg@10": 0.752,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "definition": {
+          "n": 5,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "document_number": {
+          "n": 6,
+          "entity_acc": 1.0,
+          "hit@1": 0.5,
+          "leakage@5": 0.0,
+          "mrr@10": 0.672,
+          "ndcg@10": 0.815,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "entity_alias": {
+          "n": 8,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.978,
+          "provision_recall@5": 0.5,
+          "recall@10": 0.938,
+          "recall@5": 0.938
+        },
+        "exact_citation": {
+          "n": 10,
+          "citation_acc": 1.0,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "multi_provision": {
+          "n": 5,
+          "entity_acc": 1.0,
+          "hit@1": 1.0,
+          "leakage@5": 0.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.993,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "named_old_law": {
+          "n": 5,
+          "entity_acc": 1.0,
+          "hit@1": 0.8,
+          "leakage@5": 0.0,
+          "mrr@10": 0.9,
+          "ndcg@10": 0.959,
+          "provision_recall@5": 0.5,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 1.0
+        },
+        "no_accent": {
+          "n": 5,
+          "entity_acc": 1.0,
+          "hit@1": 0.6,
+          "leakage@5": 0.0,
+          "mrr@10": 0.667,
+          "ndcg@10": 0.675,
+          "recall@10": 0.9,
+          "recall@5": 0.7
+        },
+        "not_yet_effective": {
+          "n": 2,
+          "entity_acc": 1.0,
+          "hit@1": 0.5,
+          "leakage@5": 0.0,
+          "mrr@10": 0.75,
+          "ndcg@10": 0.815,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 1.0
+        },
+        "out_of_corpus": {
+          "n": 3,
+          "entity_acc": 1.0
+        },
+        "semantic": {
+          "n": 15,
+          "entity_acc": 1.0,
+          "hit@1": 0.933,
+          "leakage@5": 0.0,
+          "mrr@10": 0.967,
+          "ndcg@10": 0.976,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        },
+        "temporal_change": {
+          "n": 5,
+          "entity_acc": 1.0,
+          "hit@1": 0.8,
+          "mrr@10": 0.825,
+          "ndcg@10": 0.668,
+          "recall@10": 0.7,
+          "recall@5": 0.6,
+          "temporal_acc": 0.4
+        },
+        "temporal_current": {
+          "n": 8,
+          "entity_acc": 1.0,
+          "hit@1": 0.875,
+          "leakage@5": 0.0,
+          "mrr@10": 0.938,
+          "ndcg@10": 0.968,
+          "provision_recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 0.875
+        },
+        "temporal_historical": {
+          "n": 10,
+          "entity_acc": 1.0,
+          "hit@1": 0.9,
+          "leakage@5": 0.0,
+          "mrr@10": 0.925,
+          "ndcg@10": 0.943,
+          "provision_recall@5": 0.917,
+          "recall@10": 1.0,
+          "recall@5": 1.0,
+          "temporal_acc": 0.9
+        }
+      },
+      "latency_ms": {
+        "mean": 30850.1,
+        "p50": 30593.5,
+        "p95": 39011.7
+      },
+      "degraded": [],
+      "config": {
+        "name": "R5 +reranking",
+        "dense": true,
+        "lexical": true,
+        "bigram_weight": 0.5,
+        "fusion": "rrf",
+        "rrf_k": 60,
+        "lexical_weight": 1.0,
+        "vector_weight": 1.0,
+        "ontology_weight": 1.0,
+        "temporal_filter": true,
+        "query_dates": true,
+        "entities": true,
+        "citations": true,
+        "ontology": "soft",
+        "concept_expansion": true,
+        "definitions": true,
+        "graph": true,
+        "graph_config": {
+          "seeds": 5,
+          "per_seed": 2,
+          "budget": 5,
+          "decay": 0.5,
+          "statuses": [
+            "validated",
+            "structural"
+          ],
+          "kinds": [
+            "cites",
+            "cited_by",
+            "defines",
+            "lineage"
+          ]
+        },
+        "rerank": true,
+        "rerank_model": "BAAI/bge-reranker-v2-m3",
+        "rerank_depth": 20,
+        "rerank_alpha": 1.0,
+        "candidates": 100,
+        "passages_per_item": 2,
+        "passage_scoring": "coverage"
+      }
+    }
+  ],
+  "ladder": [
+    {
+      "from": "R4 +graph expansion",
+      "to": "R5 +reranking",
+      "recall@10": {
+        "diff": 0.011,
+        "low": 0.0,
+        "high": 0.027,
+        "n": 93,
+        "wins": 2,
+        "losses": 0
+      },
+      "mrr@10": {
+        "diff": 0.042,
+        "low": -0.017,
+        "high": 0.104,
+        "n": 93,
+        "wins": 16,
+        "losses": 10
+      },
+      "ndcg@10": {
+        "diff": 0.035,
+        "low": -0.006,
+        "high": 0.077,
+        "n": 93,
+        "wins": 20,
+        "losses": 12
+      }
+    }
+  ],
+  "failures": {
+    "R4 +graph expansion": [
+      {
+        "id": "test-cur-03",
+        "category": "temporal_current",
+        "query": "Phải đóng bảo hiểm xã hội bao nhiêu năm thì được hưởng lương hưu?",
+        "gold": [
+          "ver:41-2024-qh15:2025-07-01#dieu-64"
+        ],
+        "top": [
+          "ver:41-2024-qh15:2025-07-01#dieu-68",
+          "ver:41-2024-qh15:2025-07-01#dieu-100",
+          "ver:41-2024-qh15:2025-07-01#dieu-66",
+          "ver:41-2024-qh15:2025-07-01#dieu-98",
+          "ver:41-2024-qh15:2025-07-01#dieu-141"
+        ]
+      },
+      {
+        "id": "test-chg-03",
+        "category": "temporal_change",
+        "query": "Số năm đóng bảo hiểm xã hội tối thiểu để hưởng lương hưu năm 2024 và năm 2026 khác nhau thế nào?",
+        "gold": [
+          "ver:41-2024-qh15:2025-07-01#dieu-64",
+          "ver:58-2014-qh13:2016-01-01#dieu-54"
+        ],
+        "top": [
+          "ver:41-2024-qh15:2025-07-01#dieu-141",
+          "ver:58-2014-qh13:2016-01-01#dieu-123",
+          "ver:41-2024-qh15:2025-07-01#dieu-66",
+          "ver:41-2024-qh15:2025-07-01#dieu-99",
+          "ver:41-2024-qh15:2025-07-01#dieu-70"
+        ]
+      },
+      {
+        "id": "test-noacc-05",
+        "category": "no_accent",
+        "query": "dieu kien huong luong huu",
+        "gold": [
+          "ver:41-2024-qh15:2025-07-01#dieu-64"
+        ],
+        "top": [
+          "ver:41-2024-qh15:2025-07-01#dieu-105",
+          "ver:41-2024-qh15:2025-07-01#dieu-101",
+          "ver:41-2024-qh15:2025-07-01#dieu-79",
+          "ver:41-2024-qh15:2025-07-01#dieu-69",
+          "ver:41-2024-qh15:2025-07-01#dieu-75"
+        ]
+      },
+      {
+        "id": "test-amb-03",
+        "category": "ambiguous",
+        "query": "Quy định về trợ cấp một lần",
+        "gold": [
+          "ver:41-2024-qh15:2025-07-01#dieu-58",
+          "ver:41-2024-qh15:2025-07-01#dieu-68"
+        ],
+        "top": [
+          "ver:41-2024-qh15:2025-07-01#dieu-110",
+          "ver:41-2024-qh15:2025-07-01#dieu-89",
+          "ver:41-2024-qh15:2025-07-01#dieu-76",
+          "ver:41-2024-qh15:2025-07-01#dieu-115",
+          "ver:41-2024-qh15:2025-07-01#dieu-88"
+        ]
+      }
+    ],
+    "R5 +reranking": [
+      {
+        "id": "test-chg-03",
+        "category": "temporal_change",
+        "query": "Số năm đóng bảo hiểm xã hội tối thiểu để hưởng lương hưu năm 2024 và năm 2026 khác nhau thế nào?",
+        "gold": [
+          "ver:41-2024-qh15:2025-07-01#dieu-64",
+          "ver:58-2014-qh13:2016-01-01#dieu-54"
+        ],
+        "top": [
+          "ver:41-2024-qh15:2025-07-01#dieu-141",
+          "ver:41-2024-qh15:2025-07-01#dieu-72",
+          "ver:41-2024-qh15:2025-07-01#dieu-66",
+          "ver:41-2024-qh15:2025-07-01#dieu-99",
+          "ver:41-2024-qh15:2025-07-01#dieu-5"
+        ]
+      },
+      {
+        "id": "test-noacc-05",
+        "category": "no_accent",
+        "query": "dieu kien huong luong huu",
+        "gold": [
+          "ver:41-2024-qh15:2025-07-01#dieu-64"
+        ],
+        "top": [
+          "ver:41-2024-qh15:2025-07-01#dieu-101",
+          "ver:41-2024-qh15:2025-07-01#dieu-67",
+          "ver:41-2024-qh15:2025-07-01#dieu-69",
+          "ver:41-2024-qh15:2025-07-01#dieu-105",
+          "ver:41-2024-qh15:2025-07-01#dieu-66"
+        ]
+      }
+    ]
+  },
+  "per_query": {
+    "R4 +graph expansion": {
+      "test-sem-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714574,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9639404333166532,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-07": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-08": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-09": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-10": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-11": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-12": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-13": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-14": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.4306765580733931,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-15": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.4,
+        "entity_acc": 1.0
+      },
+      "test-cite-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-07": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-08": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-09": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-10": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-num-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-num-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9639404333166532,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-num-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-num-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-num-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-num-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-alias-01": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-alias-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-alias-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-alias-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-alias-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.940914767159646,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-alias-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-alias-07": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-alias-08": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cur-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cur-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cur-03": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 0.1111111111111111,
+        "ndcg@10": 0.36733471468386747,
+        "hit@1": 0.0,
+        "provision_recall@5": 0.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cur-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714574,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cur-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cur-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cur-07": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cur-08": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-01": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8175295903539446,
+        "hit@1": 1.0,
+        "provision_recall@5": 0.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.5,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-07": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.5,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-08": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-09": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714574,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-10": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-old-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-old-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-old-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-old-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-old-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.4306765580733931,
+        "hit@1": 0.0,
+        "provision_recall@5": 0.0,
+        "temporal_acc": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-chg-01": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.26406812257259094,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-chg-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9197207891481876,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "test-chg-03": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "test-chg-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.5437713091520254,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "test-chg-05": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "temporal_acc": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-rep-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.4306765580733931,
+        "hit@1": 0.0,
+        "leakage@5": 0.6,
+        "entity_acc": 1.0
+      },
+      "test-rep-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-rep-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-rep-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-rep-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-def-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-def-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-def-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-def-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-def-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-multi-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9197207891481876,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-multi-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-multi-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9639404333166532,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-multi-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-multi-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-noacc-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-noacc-02": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.23719771276929622,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-noacc-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714574,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-noacc-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714574,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-noacc-05": {
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0829071384176138,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-amb-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-amb-02": {
+        "recall@5": 0.75,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9747431774211747,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-amb-03": {
+        "recall@5": 0.6,
+        "recall@10": 1.0,
+        "mrr@10": 0.16666666666666666,
+        "ndcg@10": 0.6606168779644724,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-amb-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-none-01": {
+        "entity_acc": 1.0
+      },
+      "test-none-02": {
+        "entity_acc": 1.0
+      },
+      "test-none-03": {
+        "entity_acc": 1.0
+      },
+      "test-nye-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-nye-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      }
+    },
+    "R5 +reranking": {
+      "test-sem-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9639404333166532,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-07": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-08": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8772153153380493,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-09": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-10": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-11": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-12": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-13": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-14": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-sem-15": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-07": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-08": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-09": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cite-10": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "citation_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-num-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-num-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-num-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.5950427489208391,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-num-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-num-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-num-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.5,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-alias-01": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-alias-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-alias-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-alias-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-alias-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-alias-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-alias-07": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-alias-08": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cur-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cur-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cur-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.944847956559586,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cur-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cur-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cur-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cur-07": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-cur-08": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 0.5,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.4306765580733931,
+        "hit@1": 0.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-06": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-07": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-08": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-09": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-hist-10": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-old-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-old-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.7967075809905066,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-old-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-old-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-old-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 0.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-chg-01": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "temporal_acc": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-chg-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9197207891481876,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "test-chg-03": {
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "mrr@10": 0.125,
+        "ndcg@10": 0.1934264036172708,
+        "hit@1": 0.0,
+        "temporal_acc": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-chg-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "entity_acc": 1.0
+      },
+      "test-chg-05": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6131471927654584,
+        "hit@1": 1.0,
+        "temporal_acc": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-rep-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714574,
+        "hit@1": 0.0,
+        "leakage@5": 0.8,
+        "entity_acc": 1.0
+      },
+      "test-rep-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-rep-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.5,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-rep-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-rep-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714574,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-def-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-def-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-def-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-def-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-def-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-multi-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-multi-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-multi-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9639404333166532,
+        "hit@1": 1.0,
+        "provision_recall@5": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-multi-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-multi-05": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-noacc-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.5,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-noacc-02": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.7977228895450267,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-noacc-03": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-noacc-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-noacc-05": {
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.07961179255356228,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-amb-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-amb-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.8381840863879982,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-amb-03": {
+        "recall@5": 0.6,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.6766670016594373,
+        "hit@1": 0.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-amb-04": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-none-01": {
+        "entity_acc": 1.0
+      },
+      "test-none-02": {
+        "entity_acc": 1.0
+      },
+      "test-none-03": {
+        "entity_acc": 1.0
+      },
+      "test-nye-01": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "hit@1": 1.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      },
+      "test-nye-02": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714574,
+        "hit@1": 0.0,
+        "temporal_acc": 1.0,
+        "leakage@5": 0.0,
+        "entity_acc": 1.0
+      }
+    }
+  },
+  "top": {
+    "R4 +graph expansion": {
+      "test-sem-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-102",
+        "ver:45-2019-qh14:2021-01-01#dieu-129",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-72",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-71",
+        "ver:45-2019-qh14:2021-01-01#dieu-100"
+      ],
+      "test-sem-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-99",
+        "ver:45-2019-qh14:2021-01-01#dieu-207",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-113",
+        "ver:45-2019-qh14:2021-01-01#dieu-217",
+        "ver:45-2019-qh14:2021-01-01#dieu-48"
+      ],
+      "test-sem-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-101",
+        "ver:45-2019-qh14:2021-01-01#dieu-97",
+        "ver:45-2019-qh14:2021-01-01#dieu-128",
+        "ver:45-2019-qh14:2021-01-01#dieu-99",
+        "ver:45-2019-qh14:2021-01-01#dieu-40"
+      ],
+      "test-sem-04": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-64",
+        "ver:45-2019-qh14:2021-01-01#dieu-109",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-63",
+        "ver:45-2019-qh14:2021-01-01#dieu-111",
+        "ver:45-2019-qh14:2021-01-01#dieu-110"
+      ],
+      "test-sem-05": [
+        "ver:45-2019-qh14:2021-01-01#dieu-17",
+        "ver:45-2019-qh14:2021-01-01#dieu-14",
+        "ver:45-2019-qh14:2021-01-01#dieu-18",
+        "ver:45-2019-qh14:2021-01-01#dieu-55",
+        "ver:45-2019-qh14:2021-01-01#dieu-162"
+      ],
+      "test-sem-06": [
+        "ver:45-2019-qh14:2021-01-01#dieu-137",
+        "ver:45-2019-qh14:2021-01-01#dieu-138",
+        "ver:45-2019-qh14:2021-01-01#dieu-37",
+        "ver:45-2019-qh14:2021-01-01#dieu-35",
+        "ver:41-2024-qh15:2025-07-01#dieu-54"
+      ],
+      "test-sem-07": [
+        "ver:45-2019-qh14:2021-01-01#dieu-128",
+        "ver:45-2019-qh14:2021-01-01#dieu-155",
+        "ver:45-2019-qh14:2021-01-01#dieu-101",
+        "ver:45-2019-qh14:2021-01-01#dieu-205",
+        "ver:45-2019-qh14:2021-01-01#dieu-113"
+      ],
+      "test-sem-08": [
+        "ver:41-2024-qh15:2025-07-01#dieu-40",
+        "ver:41-2024-qh15:2025-07-01#dieu-38",
+        "ver:41-2024-qh15:2025-07-01#dieu-33",
+        "ver:41-2024-qh15:2025-07-01#dieu-35",
+        "ver:41-2024-qh15:2025-07-01#dieu-37"
+      ],
+      "test-sem-09": [
+        "ver:41-2024-qh15:2025-07-01#dieu-66",
+        "ver:41-2024-qh15:2025-07-01#dieu-99",
+        "ver:41-2024-qh15:2025-07-01#dieu-23",
+        "ver:41-2024-qh15:2025-07-01#dieu-110",
+        "ver:41-2024-qh15:2025-07-01#dieu-87"
+      ],
+      "test-sem-10": [
+        "ver:41-2024-qh15:2025-07-01#dieu-23",
+        "ver:41-2024-qh15:2025-07-01#dieu-21",
+        "ver:41-2024-qh15:2025-07-01#dieu-24",
+        "ver:41-2024-qh15:2025-07-01#dieu-22",
+        "ver:41-2024-qh15:2025-07-01#dieu-141"
+      ],
+      "test-sem-11": [
+        "ver:41-2024-qh15:2025-07-01#dieu-21",
+        "ver:41-2024-qh15:2025-07-01#dieu-23",
+        "ver:41-2024-qh15:2025-07-01#dieu-22",
+        "ver:41-2024-qh15:2025-07-01#dieu-100",
+        "ver:41-2024-qh15:2025-07-01#dieu-68"
+      ],
+      "test-sem-12": [
+        "ver:45-2019-qh14:2021-01-01#dieu-155",
+        "ver:45-2019-qh14:2021-01-01#dieu-156",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-23",
+        "ver:45-2019-qh14:2021-01-01#dieu-157",
+        "ver:45-2019-qh14:2021-01-01#dieu-151"
+      ],
+      "test-sem-13": [
+        "ver:45-2019-qh14:2021-01-01#dieu-209",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-105",
+        "ver:45-2019-qh14:2021-01-01#dieu-208",
+        "ver:45-2019-qh14:2021-01-01#dieu-205",
+        "ver:45-2019-qh14:2021-01-01#dieu-203"
+      ],
+      "test-sem-14": [
+        "ver:45-2019-qh14:2021-01-01#dieu-84",
+        "ver:45-2019-qh14:2021-01-01#dieu-81",
+        "ver:45-2019-qh14:2021-01-01#dieu-68",
+        "ver:45-2019-qh14:2021-01-01#dieu-19",
+        "ver:45-2019-qh14:2021-01-01#dieu-85"
+      ],
+      "test-sem-15": [
+        "ver:45-2019-qh14:2021-01-01#dieu-104",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-103",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89",
+        "ver:45-2019-qh14:2021-01-01#dieu-94"
+      ],
+      "test-cite-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:45-2019-qh14:2021-01-01#dieu-170",
+        "ver:45-2019-qh14:2021-01-01#dieu-219",
+        "ver:45-2019-qh14:2021-01-01#dieu-143",
+        "ver:45-2019-qh14:2021-01-01#dieu-114"
+      ],
+      "test-cite-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:45-2019-qh14:2021-01-01#dieu-219",
+        "ver:45-2019-qh14:2021-01-01#dieu-148",
+        "ver:45-2019-qh14:2021-01-01#dieu-149",
+        "ver:45-2019-qh14:2021-01-01#dieu-139"
+      ],
+      "test-cite-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-35",
+        "ver:45-2019-qh14:2021-01-01#dieu-16",
+        "ver:45-2019-qh14:2021-01-01#dieu-36",
+        "ver:45-2019-qh14:2021-01-01#dieu-139",
+        "ver:45-2019-qh14:2021-01-01#dieu-162"
+      ],
+      "test-cite-04": [
+        "ver:41-2024-qh15:2025-07-01#dieu-7",
+        "ver:41-2024-qh15:2025-07-01#dieu-17",
+        "ver:41-2024-qh15:2025-07-01#dieu-70",
+        "ver:41-2024-qh15:2025-07-01#dieu-140",
+        "ver:41-2024-qh15:2025-07-01#dieu-130"
+      ],
+      "test-cite-05": [
+        "ver:41-2024-qh15:2025-07-01#dieu-64",
+        "ver:41-2024-qh15:2025-07-01#dieu-3",
+        "ver:41-2024-qh15:2025-07-01#dieu-65",
+        "ver:58-2014-qh13:2016-01-01#dieu-60",
+        "ver:58-2014-qh13:2016-01-01#dieu-62"
+      ],
+      "test-cite-06": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-57",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-114",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-2",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-105",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-115"
+      ],
+      "test-cite-07": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-7",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-2",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-68",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-114",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-8"
+      ],
+      "test-cite-08": [
+        "ver:45-2019-qh14:2021-01-01#dieu-124",
+        "ver:45-2019-qh14:2021-01-01#dieu-122",
+        "ver:45-2019-qh14:2021-01-01#dieu-125",
+        "ver:45-2019-qh14:2021-01-01#dieu-126",
+        "ver:45-2019-qh14:2021-01-01#dieu-127"
+      ],
+      "test-cite-09": [
+        "ver:41-2024-qh15:2025-07-01#dieu-85",
+        "ver:41-2024-qh15:2025-07-01#dieu-3",
+        "ver:41-2024-qh15:2025-07-01#dieu-84",
+        "ver:41-2024-qh15:2025-07-01#dieu-23",
+        "ver:41-2024-qh15:2025-07-01#dieu-92"
+      ],
+      "test-cite-10": [
+        "ver:45-2019-qh14:2021-01-01#dieu-107",
+        "ver:45-2019-qh14:2021-01-01#dieu-108",
+        "ver:45-2019-qh14:2021-01-01#dieu-201",
+        "ver:45-2019-qh14:2021-01-01#dieu-24",
+        "ver:45-2019-qh14:2021-01-01#dieu-37"
+      ],
+      "test-num-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-76",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-80",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-87",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-81",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-114"
+      ],
+      "test-num-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-49",
+        "ver:45-2019-qh14:2021-01-01#dieu-50",
+        "ver:45-2019-qh14:2021-01-01#dieu-51",
+        "ver:45-2019-qh14:2021-01-01#dieu-88",
+        "ver:45-2019-qh14:2021-01-01#dieu-86"
+      ],
+      "test-num-03": [
+        "ver:41-2024-qh15:2025-07-01#dieu-41",
+        "ver:41-2024-qh15:2025-07-01#dieu-39",
+        "ver:41-2024-qh15:2025-07-01#dieu-9",
+        "ver:41-2024-qh15:2025-07-01#dieu-40",
+        "ver:41-2024-qh15:2025-07-01#dieu-35"
+      ],
+      "test-num-04": [
+        "ver:58-2014-qh13:2016-01-01#dieu-67",
+        "ver:58-2014-qh13:2016-01-01#dieu-68",
+        "ver:41-2024-qh15:2025-07-01#dieu-89",
+        "ver:41-2024-qh15:2025-07-01#dieu-141",
+        "ver:41-2024-qh15:2025-07-01#dieu-86"
+      ],
+      "test-num-05": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-30",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-13",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-29",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-24",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-28"
+      ],
+      "test-num-06": [
+        "ver:45-2019-qh14:2021-01-01#dieu-148",
+        "ver:45-2019-qh14:2021-01-01#dieu-149",
+        "ver:45-2019-qh14:2021-01-01#dieu-143",
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:45-2019-qh14:2021-01-01#dieu-146"
+      ],
+      "test-alias-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-118",
+        "ver:45-2019-qh14:2021-01-01#dieu-121",
+        "ver:45-2019-qh14:2021-01-01#dieu-117",
+        "ver:45-2019-qh14:2021-01-01#dieu-134",
+        "ver:45-2019-qh14:2021-01-01#dieu-120"
+      ],
+      "test-alias-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-44",
+        "ver:41-2024-qh15:2025-07-01#dieu-43",
+        "ver:41-2024-qh15:2025-07-01#dieu-53",
+        "ver:41-2024-qh15:2025-07-01#dieu-42",
+        "ver:41-2024-qh15:2025-07-01#dieu-45"
+      ],
+      "test-alias-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-106",
+        "ver:45-2019-qh14:2021-01-01#dieu-109",
+        "ver:45-2019-qh14:2021-01-01#dieu-146",
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:45-2019-qh14:2021-01-01#dieu-107"
+      ],
+      "test-alias-04": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-67",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-66",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-65",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-52",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55"
+      ],
+      "test-alias-05": [
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:45-2019-qh14:2021-01-01#dieu-91",
+        "ver:45-2019-qh14:2021-01-01#dieu-143",
+        "ver:45-2019-qh14:2021-01-01#dieu-219",
+        "ver:45-2019-qh14:2021-01-01#dieu-145"
+      ],
+      "test-alias-06": [
+        "ver:41-2024-qh15:2025-07-01#dieu-58",
+        "ver:41-2024-qh15:2025-07-01#dieu-53",
+        "ver:41-2024-qh15:2025-07-01#dieu-95",
+        "ver:41-2024-qh15:2025-07-01#dieu-87",
+        "ver:41-2024-qh15:2025-07-01#dieu-59"
+      ],
+      "test-alias-07": [
+        "ver:10-2012-qh13:2013-05-01#dieu-173",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-23",
+        "ver:10-2012-qh13:2013-05-01#dieu-174",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-26",
+        "ver:45-2019-qh14:2021-01-01#dieu-155"
+      ],
+      "test-alias-08": [
+        "ver:58-2014-qh13:2016-01-01#dieu-34",
+        "ver:41-2024-qh15:2025-07-01#dieu-53",
+        "ver:58-2014-qh13:2016-01-01#dieu-35",
+        "ver:41-2024-qh15:2025-07-01#dieu-50",
+        "ver:58-2014-qh13:2016-01-01#dieu-39"
+      ],
+      "test-cur-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:41-2024-qh15:2025-07-01#dieu-100",
+        "ver:45-2019-qh14:2021-01-01#dieu-219",
+        "ver:41-2024-qh15:2025-07-01#dieu-68",
+        "ver:41-2024-qh15:2025-07-01#dieu-66"
+      ],
+      "test-cur-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-66",
+        "ver:45-2019-qh14:2021-01-01#dieu-114",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89"
+      ],
+      "test-cur-03": [
+        "ver:41-2024-qh15:2025-07-01#dieu-68",
+        "ver:41-2024-qh15:2025-07-01#dieu-100",
+        "ver:41-2024-qh15:2025-07-01#dieu-66",
+        "ver:41-2024-qh15:2025-07-01#dieu-98",
+        "ver:41-2024-qh15:2025-07-01#dieu-141"
+      ],
+      "test-cur-04": [
+        "ver:41-2024-qh15:2025-07-01#dieu-109",
+        "ver:41-2024-qh15:2025-07-01#dieu-85",
+        "ver:41-2024-qh15:2025-07-01#dieu-90",
+        "ver:41-2024-qh15:2025-07-01#dieu-87",
+        "ver:41-2024-qh15:2025-07-01#dieu-23"
+      ],
+      "test-cur-05": [
+        "ver:41-2024-qh15:2025-07-01#dieu-43",
+        "ver:41-2024-qh15:2025-07-01#dieu-44",
+        "ver:41-2024-qh15:2025-07-01#dieu-46",
+        "ver:41-2024-qh15:2025-07-01#dieu-45",
+        "ver:41-2024-qh15:2025-07-01#dieu-42"
+      ],
+      "test-cur-06": [
+        "ver:45-2019-qh14:2021-01-01#dieu-35",
+        "ver:45-2019-qh14:2021-01-01#dieu-36",
+        "ver:45-2019-qh14:2021-01-01#dieu-115",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89",
+        "ver:45-2019-qh14:2021-01-01#dieu-27"
+      ],
+      "test-cur-07": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55",
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-57",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-56",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89"
+      ],
+      "test-cur-08": [
+        "ver:45-2019-qh14:2021-01-01#dieu-105",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60",
+        "ver:45-2019-qh14:2021-01-01#dieu-107",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-61",
+        "ver:45-2019-qh14:2021-01-01#dieu-111"
+      ],
+      "test-hist-01": [
+        "ver:10-2012-qh13:2013-05-01#dieu-157",
+        "ver:10-2012-qh13:2013-05-01#dieu-155",
+        "ver:10-2012-qh13:2013-05-01#dieu-158",
+        "ver:58-2014-qh13:2016-01-01#dieu-40",
+        "ver:58-2014-qh13:2016-01-01#dieu-41"
+      ],
+      "test-hist-02": [
+        "ver:10-2012-qh13:2013-05-01#dieu-27",
+        "ver:10-2012-qh13:2013-05-01#dieu-29",
+        "ver:10-2012-qh13:2013-05-01#dieu-28",
+        "ver:10-2012-qh13:2013-05-01#dieu-26",
+        "ver:58-2014-qh13:2016-01-01#dieu-26"
+      ],
+      "test-hist-03": [
+        "ver:58-2014-qh13:2016-01-01#dieu-56",
+        "ver:58-2014-qh13:2016-01-01#dieu-55",
+        "ver:10-2012-qh13:2013-05-01#dieu-187",
+        "ver:58-2014-qh13:2016-01-01#dieu-54",
+        "ver:58-2014-qh13:2016-01-01#dieu-74"
+      ],
+      "test-hist-04": [
+        "ver:58-2014-qh13:2016-01-01#dieu-80",
+        "ver:58-2014-qh13:2016-01-01#dieu-66",
+        "ver:58-2014-qh13:2016-01-01#dieu-68",
+        "ver:58-2014-qh13:2016-01-01#dieu-70",
+        "ver:58-2014-qh13:2016-01-01#dieu-46"
+      ],
+      "test-hist-05": [
+        "ver:10-2012-qh13:2013-05-01#dieu-111",
+        "ver:10-2012-qh13:2013-05-01#dieu-114",
+        "ver:10-2012-qh13:2013-05-01#dieu-112",
+        "ver:10-2012-qh13:2013-05-01#dieu-155",
+        "ver:10-2012-qh13:2013-05-01#dieu-110"
+      ],
+      "test-hist-06": [
+        "ver:58-2014-qh13:2016-01-01#dieu-26",
+        "ver:58-2014-qh13:2016-01-01#dieu-27",
+        "ver:58-2014-qh13:2016-01-01#dieu-29",
+        "ver:58-2014-qh13:2016-01-01#dieu-28",
+        "ver:58-2014-qh13:2016-01-01#dieu-25"
+      ],
+      "test-hist-07": [
+        "ver:10-2012-qh13:2013-05-01#dieu-123",
+        "ver:10-2012-qh13:2013-05-01#dieu-128",
+        "ver:10-2012-qh13:2013-05-01#dieu-125",
+        "ver:10-2012-qh13:2013-05-01#dieu-126",
+        "ver:10-2012-qh13:2013-05-01#dieu-124"
+      ],
+      "test-hist-08": [
+        "ver:10-2012-qh13:2013-05-01#dieu-91",
+        "ver:58-2014-qh13:2016-01-01#dieu-56",
+        "ver:58-2014-qh13:2016-01-01#dieu-74",
+        "ver:58-2014-qh13:2016-01-01#dieu-62",
+        "ver:10-2012-qh13:2013-05-01#dieu-98"
+      ],
+      "test-hist-09": [
+        "ver:58-2014-qh13:2016-01-01#dieu-36",
+        "ver:58-2014-qh13:2016-01-01#dieu-31",
+        "ver:58-2014-qh13:2016-01-01#dieu-39",
+        "ver:58-2014-qh13:2016-01-01#dieu-35",
+        "ver:58-2014-qh13:2016-01-01#dieu-34"
+      ],
+      "test-hist-10": [
+        "ver:10-2012-qh13:2013-05-01#dieu-173",
+        "ver:10-2012-qh13:2013-05-01#dieu-174",
+        "ver:10-2012-qh13:2013-05-01#dieu-54",
+        "ver:10-2012-qh13:2013-05-01#dieu-175",
+        "ver:10-2012-qh13:2013-05-01#dieu-171"
+      ],
+      "test-old-01": [
+        "ver:10-2012-qh13:2013-05-01#dieu-48",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-8",
+        "ver:10-2012-qh13:2013-05-01#dieu-49",
+        "ver:45-2019-qh14:2021-01-01#dieu-46",
+        "ver:10-2012-qh13:2013-05-01#dieu-44"
+      ],
+      "test-old-02": [
+        "ver:58-2014-qh13:2016-01-01#dieu-56",
+        "ver:58-2014-qh13:2016-01-01#dieu-74",
+        "ver:58-2014-qh13:2016-01-01#dieu-65",
+        "ver:41-2024-qh15:2025-07-01#dieu-66",
+        "ver:41-2024-qh15:2025-07-01#dieu-99"
+      ],
+      "test-old-03": [
+        "ver:10-2012-qh13:2013-05-01#dieu-116",
+        "ver:45-2019-qh14:2021-01-01#dieu-115",
+        "ver:10-2012-qh13:2013-05-01#dieu-155",
+        "ver:45-2019-qh14:2021-01-01#dieu-140",
+        "ver:10-2012-qh13:2013-05-01#dieu-158"
+      ],
+      "test-old-04": [
+        "ver:58-2014-qh13:2016-01-01#dieu-17",
+        "ver:58-2014-qh13:2016-01-01#dieu-120",
+        "ver:41-2024-qh15:2025-07-01#dieu-9",
+        "ver:41-2024-qh15:2025-07-01#dieu-139",
+        "ver:58-2014-qh13:2016-01-01#dieu-1"
+      ],
+      "test-old-05": [
+        "ver:45-2019-qh14:2021-01-01#dieu-139",
+        "ver:10-2012-qh13:2013-05-01#dieu-155",
+        "ver:10-2012-qh13:2013-05-01#dieu-158",
+        "ver:10-2012-qh13:2013-05-01#dieu-157",
+        "ver:10-2012-qh13:2013-05-01#dieu-159"
+      ],
+      "test-chg-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-53",
+        "ver:45-2019-qh14:2021-01-01#dieu-24",
+        "ver:45-2019-qh14:2021-01-01#dieu-27",
+        "ver:45-2019-qh14:2021-01-01#dieu-25",
+        "ver:45-2019-qh14:2021-01-01#dieu-155"
+      ],
+      "test-chg-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-85",
+        "ver:41-2024-qh15:2025-07-01#dieu-109",
+        "ver:58-2014-qh13:2016-01-01#dieu-66",
+        "ver:41-2024-qh15:2025-07-01#dieu-90",
+        "ver:41-2024-qh15:2025-07-01#dieu-23"
+      ],
+      "test-chg-03": [
+        "ver:41-2024-qh15:2025-07-01#dieu-141",
+        "ver:58-2014-qh13:2016-01-01#dieu-123",
+        "ver:41-2024-qh15:2025-07-01#dieu-66",
+        "ver:41-2024-qh15:2025-07-01#dieu-99",
+        "ver:41-2024-qh15:2025-07-01#dieu-70"
+      ],
+      "test-chg-04": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-66",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-67",
+        "ver:45-2019-qh14:2021-01-01#dieu-112",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60",
+        "ver:10-2012-qh13:2013-05-01#dieu-115"
+      ],
+      "test-chg-05": [
+        "ver:45-2019-qh14:2021-01-01#dieu-105",
+        "ver:45-2019-qh14:2021-01-01#dieu-107",
+        "ver:45-2019-qh14:2021-01-01#dieu-146",
+        "ver:45-2019-qh14:2021-01-01#dieu-116",
+        "ver:45-2019-qh14:2021-01-01#dieu-32"
+      ],
+      "test-rep-01": [
+        "ver:58-2014-qh13:2016-01-01#dieu-98",
+        "ver:58-2014-qh13:2016-01-01#dieu-96",
+        "ver:41-2024-qh15:2025-07-01#dieu-82",
+        "ver:41-2024-qh15:2025-07-01#dieu-140",
+        "ver:58-2014-qh13:2016-01-01#dieu-105"
+      ],
+      "test-rep-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-220",
+        "ver:10-2012-qh13:2013-05-01#dieu-240",
+        "ver:10-2012-qh13:2013-05-01#dieu-76",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-114",
+        "ver:10-2012-qh13:2013-05-01#dieu-122"
+      ],
+      "test-rep-03": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-114",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-2",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-30",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-9",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-101"
+      ],
+      "test-rep-04": [
+        "ver:41-2024-qh15:2025-07-01#dieu-141",
+        "ver:41-2024-qh15:2025-07-01#dieu-115",
+        "ver:41-2024-qh15:2025-07-01#dieu-82",
+        "ver:41-2024-qh15:2025-07-01#dieu-23",
+        "ver:41-2024-qh15:2025-07-01#dieu-75"
+      ],
+      "test-rep-05": [
+        "ver:10-2012-qh13:2013-05-01#dieu-240",
+        "ver:45-2019-qh14:2021-01-01#dieu-220",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-114",
+        "ver:10-2012-qh13:2013-05-01#dieu-122",
+        "ver:10-2012-qh13:2013-05-01#dieu-25"
+      ],
+      "test-def-01": [
+        "ver:41-2024-qh15:2025-07-01#dieu-3",
+        "ver:41-2024-qh15:2025-07-01#dieu-16",
+        "ver:41-2024-qh15:2025-07-01#dieu-18",
+        "ver:41-2024-qh15:2025-07-01#dieu-5",
+        "ver:41-2024-qh15:2025-07-01#dieu-120"
+      ],
+      "test-def-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:45-2019-qh14:2021-01-01#dieu-8",
+        "ver:45-2019-qh14:2021-01-01#dieu-175",
+        "ver:45-2019-qh14:2021-01-01#dieu-179",
+        "ver:45-2019-qh14:2021-01-01#dieu-32"
+      ],
+      "test-def-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-90",
+        "ver:45-2019-qh14:2021-01-01#dieu-1",
+        "ver:45-2019-qh14:2021-01-01#dieu-6",
+        "ver:45-2019-qh14:2021-01-01#dieu-177"
+      ],
+      "test-def-04": [
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:45-2019-qh14:2021-01-01#dieu-8",
+        "ver:45-2019-qh14:2021-01-01#dieu-165",
+        "ver:45-2019-qh14:2021-01-01#dieu-164",
+        "ver:45-2019-qh14:2021-01-01#dieu-179"
+      ],
+      "test-def-05": [
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:45-2019-qh14:2021-01-01#dieu-7",
+        "ver:45-2019-qh14:2021-01-01#dieu-65",
+        "ver:45-2019-qh14:2021-01-01#dieu-2",
+        "ver:45-2019-qh14:2021-01-01#dieu-1"
+      ],
+      "test-multi-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-56",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-57",
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55",
+        "ver:45-2019-qh14:2021-01-01#dieu-95"
+      ],
+      "test-multi-02": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-71",
+        "ver:45-2019-qh14:2021-01-01#dieu-130",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-72",
+        "ver:45-2019-qh14:2021-01-01#dieu-217",
+        "ver:45-2019-qh14:2021-01-01#dieu-129"
+      ],
+      "test-multi-03": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-7",
+        "ver:45-2019-qh14:2021-01-01#dieu-36",
+        "ver:45-2019-qh14:2021-01-01#dieu-35",
+        "ver:45-2019-qh14:2021-01-01#dieu-38",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89"
+      ],
+      "test-multi-04": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-8",
+        "ver:45-2019-qh14:2021-01-01#dieu-47",
+        "ver:45-2019-qh14:2021-01-01#dieu-46",
+        "ver:41-2024-qh15:2025-07-01#dieu-23",
+        "ver:41-2024-qh15:2025-07-01#dieu-89"
+      ],
+      "test-multi-05": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-62",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-61",
+        "ver:45-2019-qh14:2021-01-01#dieu-107",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60"
+      ],
+      "test-noacc-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-105",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60",
+        "ver:45-2019-qh14:2021-01-01#dieu-107",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-61",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55"
+      ],
+      "test-noacc-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-51",
+        "ver:41-2024-qh15:2025-07-01#dieu-55",
+        "ver:41-2024-qh15:2025-07-01#dieu-54",
+        "ver:41-2024-qh15:2025-07-01#dieu-56",
+        "ver:45-2019-qh14:2021-01-01#dieu-139"
+      ],
+      "test-noacc-03": [
+        "ver:41-2024-qh15:2025-07-01#dieu-109",
+        "ver:41-2024-qh15:2025-07-01#dieu-85",
+        "ver:41-2024-qh15:2025-07-01#dieu-90",
+        "ver:41-2024-qh15:2025-07-01#dieu-23",
+        "ver:45-2019-qh14:2021-01-01#dieu-47"
+      ],
+      "test-noacc-04": [
+        "ver:45-2019-qh14:2021-01-01#dieu-124",
+        "ver:45-2019-qh14:2021-01-01#dieu-125",
+        "ver:45-2019-qh14:2021-01-01#dieu-141",
+        "ver:45-2019-qh14:2021-01-01#dieu-122",
+        "ver:45-2019-qh14:2021-01-01#dieu-137"
+      ],
+      "test-noacc-05": [
+        "ver:41-2024-qh15:2025-07-01#dieu-105",
+        "ver:41-2024-qh15:2025-07-01#dieu-101",
+        "ver:41-2024-qh15:2025-07-01#dieu-79",
+        "ver:41-2024-qh15:2025-07-01#dieu-69",
+        "ver:41-2024-qh15:2025-07-01#dieu-75"
+      ],
+      "test-amb-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-113",
+        "ver:41-2024-qh15:2025-07-01#dieu-113",
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-114",
+        "ver:41-2024-qh15:2025-07-01#dieu-107"
+      ],
+      "test-amb-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-24",
+        "ver:45-2019-qh14:2021-01-01#dieu-25",
+        "ver:45-2019-qh14:2021-01-01#dieu-27",
+        "ver:45-2019-qh14:2021-01-01#dieu-93",
+        "ver:45-2019-qh14:2021-01-01#dieu-4"
+      ],
+      "test-amb-03": [
+        "ver:41-2024-qh15:2025-07-01#dieu-110",
+        "ver:41-2024-qh15:2025-07-01#dieu-89",
+        "ver:41-2024-qh15:2025-07-01#dieu-76",
+        "ver:41-2024-qh15:2025-07-01#dieu-115",
+        "ver:41-2024-qh15:2025-07-01#dieu-88"
+      ],
+      "test-amb-04": [
+        "ver:41-2024-qh15:2025-07-01#dieu-2",
+        "ver:41-2024-qh15:2025-07-01#dieu-30",
+        "ver:41-2024-qh15:2025-07-01#dieu-27",
+        "ver:41-2024-qh15:2025-07-01#dieu-70",
+        "ver:41-2024-qh15:2025-07-01#dieu-73"
+      ],
+      "test-none-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-25",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-21",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-27",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-22",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-23"
+      ],
+      "test-none-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-53",
+        "ver:45-2019-qh14:2021-01-01#dieu-78",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-7",
+        "ver:45-2019-qh14:2021-01-01#dieu-107",
+        "ver:41-2024-qh15:2025-07-01#dieu-33"
+      ],
+      "test-none-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-204",
+        "ver:45-2019-qh14:2021-01-01#dieu-207",
+        "ver:45-2019-qh14:2021-01-01#dieu-121",
+        "ver:45-2019-qh14:2021-01-01#dieu-1",
+        "ver:45-2019-qh14:2021-01-01#dieu-199"
+      ],
+      "test-nye-01": [
+        "ver:24-2026-qh16:2027-03-01#dieu-2",
+        "ver:41-2024-qh15:2025-07-01#dieu-140",
+        "ver:24-2026-qh16:2027-03-01#dieu-1",
+        "ver:24-2026-qh16:2027-03-01#dieu-3",
+        "ver:41-2024-qh15:2025-07-01#dieu-121"
+      ],
+      "test-nye-02": [
+        "ver:24-2026-qh16:2027-03-01#dieu-1",
+        "ver:24-2026-qh16:2027-03-01#dieu-2",
+        "ver:24-2026-qh16:2027-03-01#dieu-3",
+        "ver:41-2024-qh15:2025-07-01#dieu-139",
+        "ver:41-2024-qh15:2025-07-01#dieu-121"
+      ]
+    },
+    "R5 +reranking": {
+      "test-sem-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-102",
+        "ver:45-2019-qh14:2021-01-01#dieu-129",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-71",
+        "ver:45-2019-qh14:2021-01-01#dieu-95",
+        "ver:45-2019-qh14:2021-01-01#dieu-168"
+      ],
+      "test-sem-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-99",
+        "ver:45-2019-qh14:2021-01-01#dieu-207",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-113",
+        "ver:45-2019-qh14:2021-01-01#dieu-29",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-8"
+      ],
+      "test-sem-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-101",
+        "ver:45-2019-qh14:2021-01-01#dieu-99",
+        "ver:45-2019-qh14:2021-01-01#dieu-128",
+        "ver:45-2019-qh14:2021-01-01#dieu-97",
+        "ver:45-2019-qh14:2021-01-01#dieu-113"
+      ],
+      "test-sem-04": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-64",
+        "ver:45-2019-qh14:2021-01-01#dieu-109",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-63",
+        "ver:45-2019-qh14:2021-01-01#dieu-110",
+        "ver:45-2019-qh14:2021-01-01#dieu-105"
+      ],
+      "test-sem-05": [
+        "ver:45-2019-qh14:2021-01-01#dieu-14",
+        "ver:45-2019-qh14:2021-01-01#dieu-18",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89",
+        "ver:45-2019-qh14:2021-01-01#dieu-162",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-69"
+      ],
+      "test-sem-06": [
+        "ver:45-2019-qh14:2021-01-01#dieu-137",
+        "ver:45-2019-qh14:2021-01-01#dieu-138",
+        "ver:45-2019-qh14:2021-01-01#dieu-37",
+        "ver:45-2019-qh14:2021-01-01#dieu-35",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89"
+      ],
+      "test-sem-07": [
+        "ver:45-2019-qh14:2021-01-01#dieu-128",
+        "ver:41-2024-qh15:2025-07-01#dieu-37",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-41",
+        "ver:45-2019-qh14:2021-01-01#dieu-101",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-65"
+      ],
+      "test-sem-08": [
+        "ver:41-2024-qh15:2025-07-01#dieu-40",
+        "ver:41-2024-qh15:2025-07-01#dieu-41",
+        "ver:41-2024-qh15:2025-07-01#dieu-35",
+        "ver:41-2024-qh15:2025-07-01#dieu-38",
+        "ver:41-2024-qh15:2025-07-01#dieu-141"
+      ],
+      "test-sem-09": [
+        "ver:41-2024-qh15:2025-07-01#dieu-66",
+        "ver:41-2024-qh15:2025-07-01#dieu-99",
+        "ver:41-2024-qh15:2025-07-01#dieu-76",
+        "ver:41-2024-qh15:2025-07-01#dieu-115",
+        "ver:41-2024-qh15:2025-07-01#dieu-141"
+      ],
+      "test-sem-10": [
+        "ver:41-2024-qh15:2025-07-01#dieu-23",
+        "ver:41-2024-qh15:2025-07-01#dieu-24",
+        "ver:41-2024-qh15:2025-07-01#dieu-21",
+        "ver:41-2024-qh15:2025-07-01#dieu-70",
+        "ver:41-2024-qh15:2025-07-01#dieu-141"
+      ],
+      "test-sem-11": [
+        "ver:41-2024-qh15:2025-07-01#dieu-21",
+        "ver:41-2024-qh15:2025-07-01#dieu-22",
+        "ver:41-2024-qh15:2025-07-01#dieu-23",
+        "ver:41-2024-qh15:2025-07-01#dieu-75",
+        "ver:41-2024-qh15:2025-07-01#dieu-68"
+      ],
+      "test-sem-12": [
+        "ver:45-2019-qh14:2021-01-01#dieu-155",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-5",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-23",
+        "ver:45-2019-qh14:2021-01-01#dieu-154",
+        "ver:45-2019-qh14:2021-01-01#dieu-151"
+      ],
+      "test-sem-13": [
+        "ver:45-2019-qh14:2021-01-01#dieu-209",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-105",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-108",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-106",
+        "ver:45-2019-qh14:2021-01-01#dieu-204"
+      ],
+      "test-sem-14": [
+        "ver:45-2019-qh14:2021-01-01#dieu-19",
+        "ver:45-2019-qh14:2021-01-01#dieu-85",
+        "ver:45-2019-qh14:2021-01-01#dieu-81",
+        "ver:45-2019-qh14:2021-01-01#dieu-84",
+        "ver:45-2019-qh14:2021-01-01#dieu-76"
+      ],
+      "test-sem-15": [
+        "ver:45-2019-qh14:2021-01-01#dieu-104",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-52",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-49"
+      ],
+      "test-cite-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:45-2019-qh14:2021-01-01#dieu-114",
+        "ver:45-2019-qh14:2021-01-01#dieu-123",
+        "ver:45-2019-qh14:2021-01-01#dieu-1",
+        "ver:45-2019-qh14:2021-01-01#dieu-117"
+      ],
+      "test-cite-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:41-2024-qh15:2025-07-01#dieu-64",
+        "ver:41-2024-qh15:2025-07-01#dieu-98",
+        "ver:45-2019-qh14:2021-01-01#dieu-219",
+        "ver:45-2019-qh14:2021-01-01#dieu-148"
+      ],
+      "test-cite-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-35",
+        "ver:45-2019-qh14:2021-01-01#dieu-36",
+        "ver:45-2019-qh14:2021-01-01#dieu-162",
+        "ver:45-2019-qh14:2021-01-01#dieu-27",
+        "ver:45-2019-qh14:2021-01-01#dieu-139"
+      ],
+      "test-cite-04": [
+        "ver:41-2024-qh15:2025-07-01#dieu-7",
+        "ver:41-2024-qh15:2025-07-01#dieu-17",
+        "ver:41-2024-qh15:2025-07-01#dieu-5",
+        "ver:41-2024-qh15:2025-07-01#dieu-33",
+        "ver:41-2024-qh15:2025-07-01#dieu-70"
+      ],
+      "test-cite-05": [
+        "ver:41-2024-qh15:2025-07-01#dieu-64",
+        "ver:41-2024-qh15:2025-07-01#dieu-66",
+        "ver:41-2024-qh15:2025-07-01#dieu-65",
+        "ver:41-2024-qh15:2025-07-01#dieu-3",
+        "ver:41-2024-qh15:2025-07-01#dieu-68"
+      ],
+      "test-cite-06": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-57",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-2",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-47",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-6",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-101"
+      ],
+      "test-cite-07": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-7",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-68",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-1",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-65",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-58"
+      ],
+      "test-cite-08": [
+        "ver:45-2019-qh14:2021-01-01#dieu-124",
+        "ver:45-2019-qh14:2021-01-01#dieu-125",
+        "ver:45-2019-qh14:2021-01-01#dieu-122",
+        "ver:45-2019-qh14:2021-01-01#dieu-127",
+        "ver:45-2019-qh14:2021-01-01#dieu-126"
+      ],
+      "test-cite-09": [
+        "ver:41-2024-qh15:2025-07-01#dieu-85",
+        "ver:41-2024-qh15:2025-07-01#dieu-84",
+        "ver:41-2024-qh15:2025-07-01#dieu-88",
+        "ver:41-2024-qh15:2025-07-01#dieu-23",
+        "ver:41-2024-qh15:2025-07-01#dieu-33"
+      ],
+      "test-cite-10": [
+        "ver:45-2019-qh14:2021-01-01#dieu-107",
+        "ver:45-2019-qh14:2021-01-01#dieu-108",
+        "ver:45-2019-qh14:2021-01-01#dieu-109",
+        "ver:45-2019-qh14:2021-01-01#dieu-193",
+        "ver:45-2019-qh14:2021-01-01#dieu-24"
+      ],
+      "test-num-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-76",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-80",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-87",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-79",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-81"
+      ],
+      "test-num-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-49",
+        "ver:45-2019-qh14:2021-01-01#dieu-51",
+        "ver:45-2019-qh14:2021-01-01#dieu-50",
+        "ver:45-2019-qh14:2021-01-01#dieu-86",
+        "ver:45-2019-qh14:2021-01-01#dieu-88"
+      ],
+      "test-num-03": [
+        "ver:41-2024-qh15:2025-07-01#dieu-41",
+        "ver:41-2024-qh15:2025-07-01#dieu-9",
+        "ver:41-2024-qh15:2025-07-01#dieu-38",
+        "ver:41-2024-qh15:2025-07-01#dieu-40",
+        "ver:41-2024-qh15:2025-07-01#dieu-39"
+      ],
+      "test-num-04": [
+        "ver:58-2014-qh13:2016-01-01#dieu-68",
+        "ver:58-2014-qh13:2016-01-01#dieu-67",
+        "ver:58-2014-qh13:2016-01-01#dieu-81",
+        "ver:58-2014-qh13:2016-01-01#dieu-70",
+        "ver:58-2014-qh13:2016-01-01#dieu-69"
+      ],
+      "test-num-05": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-30",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-13",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-28",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-24",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-21"
+      ],
+      "test-num-06": [
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:45-2019-qh14:2021-01-01#dieu-143",
+        "ver:45-2019-qh14:2021-01-01#dieu-148",
+        "ver:45-2019-qh14:2021-01-01#dieu-145",
+        "ver:45-2019-qh14:2021-01-01#dieu-219"
+      ],
+      "test-alias-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-118",
+        "ver:45-2019-qh14:2021-01-01#dieu-119",
+        "ver:45-2019-qh14:2021-01-01#dieu-121",
+        "ver:45-2019-qh14:2021-01-01#dieu-120",
+        "ver:45-2019-qh14:2021-01-01#dieu-212"
+      ],
+      "test-alias-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-44",
+        "ver:41-2024-qh15:2025-07-01#dieu-42",
+        "ver:41-2024-qh15:2025-07-01#dieu-43",
+        "ver:41-2024-qh15:2025-07-01#dieu-46",
+        "ver:41-2024-qh15:2025-07-01#dieu-53"
+      ],
+      "test-alias-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-106",
+        "ver:45-2019-qh14:2021-01-01#dieu-109",
+        "ver:45-2019-qh14:2021-01-01#dieu-146",
+        "ver:45-2019-qh14:2021-01-01#dieu-105",
+        "ver:45-2019-qh14:2021-01-01#dieu-98"
+      ],
+      "test-alias-04": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-67",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-66",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-65",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-114",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89"
+      ],
+      "test-alias-05": [
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:45-2019-qh14:2021-01-01#dieu-143",
+        "ver:45-2019-qh14:2021-01-01#dieu-145",
+        "ver:45-2019-qh14:2021-01-01#dieu-147",
+        "ver:45-2019-qh14:2021-01-01#dieu-146"
+      ],
+      "test-alias-06": [
+        "ver:41-2024-qh15:2025-07-01#dieu-58",
+        "ver:41-2024-qh15:2025-07-01#dieu-95",
+        "ver:41-2024-qh15:2025-07-01#dieu-59",
+        "ver:41-2024-qh15:2025-07-01#dieu-53",
+        "ver:41-2024-qh15:2025-07-01#dieu-87"
+      ],
+      "test-alias-07": [
+        "ver:10-2012-qh13:2013-05-01#dieu-173",
+        "ver:10-2012-qh13:2013-05-01#dieu-174",
+        "ver:10-2012-qh13:2013-05-01#dieu-172",
+        "ver:10-2012-qh13:2013-05-01#dieu-175",
+        "ver:45-2019-qh14:2021-01-01#dieu-155"
+      ],
+      "test-alias-08": [
+        "ver:58-2014-qh13:2016-01-01#dieu-34",
+        "ver:58-2014-qh13:2016-01-01#dieu-35",
+        "ver:58-2014-qh13:2016-01-01#dieu-39",
+        "ver:58-2014-qh13:2016-01-01#dieu-31",
+        "ver:58-2014-qh13:2016-01-01#dieu-40"
+      ],
+      "test-cur-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-169",
+        "ver:41-2024-qh15:2025-07-01#dieu-100",
+        "ver:41-2024-qh15:2025-07-01#dieu-68",
+        "ver:41-2024-qh15:2025-07-01#dieu-66",
+        "ver:41-2024-qh15:2025-07-01#dieu-141"
+      ],
+      "test-cur-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-66",
+        "ver:41-2024-qh15:2025-07-01#dieu-43",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89",
+        "ver:45-2019-qh14:2021-01-01#dieu-111"
+      ],
+      "test-cur-03": [
+        "ver:41-2024-qh15:2025-07-01#dieu-64",
+        "ver:41-2024-qh15:2025-07-01#dieu-141",
+        "ver:41-2024-qh15:2025-07-01#dieu-65",
+        "ver:41-2024-qh15:2025-07-01#dieu-98",
+        "ver:41-2024-qh15:2025-07-01#dieu-68"
+      ],
+      "test-cur-04": [
+        "ver:41-2024-qh15:2025-07-01#dieu-85",
+        "ver:41-2024-qh15:2025-07-01#dieu-109",
+        "ver:41-2024-qh15:2025-07-01#dieu-141",
+        "ver:41-2024-qh15:2025-07-01#dieu-89",
+        "ver:41-2024-qh15:2025-07-01#dieu-7"
+      ],
+      "test-cur-05": [
+        "ver:41-2024-qh15:2025-07-01#dieu-43",
+        "ver:41-2024-qh15:2025-07-01#dieu-44",
+        "ver:41-2024-qh15:2025-07-01#dieu-46",
+        "ver:41-2024-qh15:2025-07-01#dieu-45",
+        "ver:41-2024-qh15:2025-07-01#dieu-10"
+      ],
+      "test-cur-06": [
+        "ver:45-2019-qh14:2021-01-01#dieu-35",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89",
+        "ver:45-2019-qh14:2021-01-01#dieu-36",
+        "ver:45-2019-qh14:2021-01-01#dieu-115",
+        "ver:45-2019-qh14:2021-01-01#dieu-27"
+      ],
+      "test-cur-07": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55",
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-57",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-56",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60"
+      ],
+      "test-cur-08": [
+        "ver:45-2019-qh14:2021-01-01#dieu-105",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-61",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-60",
+        "ver:45-2019-qh14:2021-01-01#dieu-146",
+        "ver:45-2019-qh14:2021-01-01#dieu-107"
+      ],
+      "test-hist-01": [
+        "ver:10-2012-qh13:2013-05-01#dieu-157",
+        "ver:58-2014-qh13:2016-01-01#dieu-34",
+        "ver:58-2014-qh13:2016-01-01#dieu-33",
+        "ver:58-2014-qh13:2016-01-01#dieu-41",
+        "ver:58-2014-qh13:2016-01-01#dieu-32"
+      ],
+      "test-hist-02": [
+        "ver:10-2012-qh13:2013-05-01#dieu-27",
+        "ver:10-2012-qh13:2013-05-01#dieu-173",
+        "ver:10-2012-qh13:2013-05-01#dieu-26",
+        "ver:10-2012-qh13:2013-05-01#dieu-29",
+        "ver:10-2012-qh13:2013-05-01#dieu-28"
+      ],
+      "test-hist-03": [
+        "ver:58-2014-qh13:2016-01-01#dieu-74",
+        "ver:58-2014-qh13:2016-01-01#dieu-56",
+        "ver:58-2014-qh13:2016-01-01#dieu-55",
+        "ver:10-2012-qh13:2013-05-01#dieu-187",
+        "ver:58-2014-qh13:2016-01-01#dieu-54"
+      ],
+      "test-hist-04": [
+        "ver:58-2014-qh13:2016-01-01#dieu-66",
+        "ver:58-2014-qh13:2016-01-01#dieu-80",
+        "ver:58-2014-qh13:2016-01-01#dieu-51",
+        "ver:58-2014-qh13:2016-01-01#dieu-71",
+        "ver:58-2014-qh13:2016-01-01#dieu-70"
+      ],
+      "test-hist-05": [
+        "ver:10-2012-qh13:2013-05-01#dieu-111",
+        "ver:10-2012-qh13:2013-05-01#dieu-112",
+        "ver:10-2012-qh13:2013-05-01#dieu-155",
+        "ver:10-2012-qh13:2013-05-01#dieu-110",
+        "ver:58-2014-qh13:2016-01-01#dieu-85"
+      ],
+      "test-hist-06": [
+        "ver:58-2014-qh13:2016-01-01#dieu-26",
+        "ver:58-2014-qh13:2016-01-01#dieu-27",
+        "ver:58-2014-qh13:2016-01-01#dieu-29",
+        "ver:58-2014-qh13:2016-01-01#dieu-28",
+        "ver:58-2014-qh13:2016-01-01#dieu-25"
+      ],
+      "test-hist-07": [
+        "ver:10-2012-qh13:2013-05-01#dieu-125",
+        "ver:10-2012-qh13:2013-05-01#dieu-126",
+        "ver:10-2012-qh13:2013-05-01#dieu-128",
+        "ver:10-2012-qh13:2013-05-01#dieu-123",
+        "ver:10-2012-qh13:2013-05-01#dieu-127"
+      ],
+      "test-hist-08": [
+        "ver:10-2012-qh13:2013-05-01#dieu-91",
+        "ver:58-2014-qh13:2016-01-01#dieu-74",
+        "ver:58-2014-qh13:2016-01-01#dieu-56",
+        "ver:10-2012-qh13:2013-05-01#dieu-31",
+        "ver:10-2012-qh13:2013-05-01#dieu-90"
+      ],
+      "test-hist-09": [
+        "ver:58-2014-qh13:2016-01-01#dieu-31",
+        "ver:58-2014-qh13:2016-01-01#dieu-39",
+        "ver:58-2014-qh13:2016-01-01#dieu-35",
+        "ver:58-2014-qh13:2016-01-01#dieu-36",
+        "ver:58-2014-qh13:2016-01-01#dieu-101"
+      ],
+      "test-hist-10": [
+        "ver:10-2012-qh13:2013-05-01#dieu-173",
+        "ver:10-2012-qh13:2013-05-01#dieu-174",
+        "ver:10-2012-qh13:2013-05-01#dieu-172",
+        "ver:10-2012-qh13:2013-05-01#dieu-54",
+        "ver:10-2012-qh13:2013-05-01#dieu-175"
+      ],
+      "test-old-01": [
+        "ver:10-2012-qh13:2013-05-01#dieu-48",
+        "ver:10-2012-qh13:2013-05-01#dieu-44",
+        "ver:10-2012-qh13:2013-05-01#dieu-49",
+        "ver:10-2012-qh13:2013-05-01#dieu-43",
+        "ver:10-2012-qh13:2013-05-01#dieu-42"
+      ],
+      "test-old-02": [
+        "ver:58-2014-qh13:2016-01-01#dieu-74",
+        "ver:58-2014-qh13:2016-01-01#dieu-56",
+        "ver:41-2024-qh15:2025-07-01#dieu-99",
+        "ver:58-2014-qh13:2016-01-01#dieu-65",
+        "ver:58-2014-qh13:2016-01-01#dieu-62"
+      ],
+      "test-old-03": [
+        "ver:10-2012-qh13:2013-05-01#dieu-116",
+        "ver:45-2019-qh14:2021-01-01#dieu-115",
+        "ver:10-2012-qh13:2013-05-01#dieu-155",
+        "ver:45-2019-qh14:2021-01-01#dieu-137",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89"
+      ],
+      "test-old-04": [
+        "ver:58-2014-qh13:2016-01-01#dieu-17",
+        "ver:58-2014-qh13:2016-01-01#dieu-122",
+        "ver:41-2024-qh15:2025-07-01#dieu-9",
+        "ver:58-2014-qh13:2016-01-01#dieu-121",
+        "ver:58-2014-qh13:2016-01-01#dieu-1"
+      ],
+      "test-old-05": [
+        "ver:10-2012-qh13:2013-05-01#dieu-157",
+        "ver:10-2012-qh13:2013-05-01#dieu-155",
+        "ver:45-2019-qh14:2021-01-01#dieu-139",
+        "ver:41-2024-qh15:2025-07-01#dieu-53",
+        "ver:41-2024-qh15:2025-07-01#dieu-54"
+      ],
+      "test-chg-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-25",
+        "ver:45-2019-qh14:2021-01-01#dieu-24",
+        "ver:45-2019-qh14:2021-01-01#dieu-220",
+        "ver:45-2019-qh14:2021-01-01#dieu-27",
+        "ver:45-2019-qh14:2021-01-01#dieu-155"
+      ],
+      "test-chg-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-85",
+        "ver:41-2024-qh15:2025-07-01#dieu-109",
+        "ver:58-2014-qh13:2016-01-01#dieu-66",
+        "ver:58-2014-qh13:2016-01-01#dieu-80",
+        "ver:41-2024-qh15:2025-07-01#dieu-22"
+      ],
+      "test-chg-03": [
+        "ver:41-2024-qh15:2025-07-01#dieu-141",
+        "ver:41-2024-qh15:2025-07-01#dieu-72",
+        "ver:41-2024-qh15:2025-07-01#dieu-66",
+        "ver:41-2024-qh15:2025-07-01#dieu-99",
+        "ver:41-2024-qh15:2025-07-01#dieu-5"
+      ],
+      "test-chg-04": [
+        "ver:45-2019-qh14:2021-01-01#dieu-112",
+        "ver:10-2012-qh13:2013-05-01#dieu-115",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-66",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-67",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-57"
+      ],
+      "test-chg-05": [
+        "ver:45-2019-qh14:2021-01-01#dieu-105",
+        "ver:45-2019-qh14:2021-01-01#dieu-107",
+        "ver:45-2019-qh14:2021-01-01#dieu-146",
+        "ver:45-2019-qh14:2021-01-01#dieu-116",
+        "ver:45-2019-qh14:2021-01-01#dieu-106"
+      ],
+      "test-rep-01": [
+        "ver:58-2014-qh13:2016-01-01#dieu-96",
+        "ver:41-2024-qh15:2025-07-01#dieu-140",
+        "ver:58-2014-qh13:2016-01-01#dieu-104",
+        "ver:58-2014-qh13:2016-01-01#dieu-7",
+        "ver:58-2014-qh13:2016-01-01#dieu-123"
+      ],
+      "test-rep-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-220",
+        "ver:10-2012-qh13:2013-05-01#dieu-240",
+        "ver:10-2012-qh13:2013-05-01#dieu-122",
+        "ver:10-2012-qh13:2013-05-01#dieu-174",
+        "ver:10-2012-qh13:2013-05-01#dieu-25"
+      ],
+      "test-rep-03": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-81",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-115",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-114",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-101",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-105"
+      ],
+      "test-rep-04": [
+        "ver:41-2024-qh15:2025-07-01#dieu-141",
+        "ver:41-2024-qh15:2025-07-01#dieu-115",
+        "ver:41-2024-qh15:2025-07-01#dieu-82",
+        "ver:41-2024-qh15:2025-07-01#dieu-75",
+        "ver:41-2024-qh15:2025-07-01#dieu-79"
+      ],
+      "test-rep-05": [
+        "ver:45-2019-qh14:2021-01-01#dieu-220",
+        "ver:10-2012-qh13:2013-05-01#dieu-240",
+        "ver:10-2012-qh13:2013-05-01#dieu-174",
+        "ver:10-2012-qh13:2013-05-01#dieu-122",
+        "ver:10-2012-qh13:2013-05-01#dieu-76"
+      ],
+      "test-def-01": [
+        "ver:41-2024-qh15:2025-07-01#dieu-3",
+        "ver:41-2024-qh15:2025-07-01#dieu-16",
+        "ver:41-2024-qh15:2025-07-01#dieu-116",
+        "ver:41-2024-qh15:2025-07-01#dieu-6",
+        "ver:41-2024-qh15:2025-07-01#dieu-18"
+      ],
+      "test-def-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:45-2019-qh14:2021-01-01#dieu-175",
+        "ver:45-2019-qh14:2021-01-01#dieu-8",
+        "ver:45-2019-qh14:2021-01-01#dieu-57",
+        "ver:45-2019-qh14:2021-01-01#dieu-179"
+      ],
+      "test-def-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:45-2019-qh14:2021-01-01#dieu-6",
+        "ver:45-2019-qh14:2021-01-01#dieu-163",
+        "ver:45-2019-qh14:2021-01-01#dieu-160",
+        "ver:45-2019-qh14:2021-01-01#dieu-100"
+      ],
+      "test-def-04": [
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:45-2019-qh14:2021-01-01#dieu-8",
+        "ver:45-2019-qh14:2021-01-01#dieu-165",
+        "ver:45-2019-qh14:2021-01-01#dieu-164",
+        "ver:45-2019-qh14:2021-01-01#dieu-5"
+      ],
+      "test-def-05": [
+        "ver:45-2019-qh14:2021-01-01#dieu-3",
+        "ver:45-2019-qh14:2021-01-01#dieu-7",
+        "ver:45-2019-qh14:2021-01-01#dieu-1",
+        "ver:45-2019-qh14:2021-01-01#dieu-179",
+        "ver:45-2019-qh14:2021-01-01#dieu-4"
+      ],
+      "test-multi-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-56",
+        "ver:45-2019-qh14:2021-01-01#dieu-98",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-57",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55",
+        "ver:45-2019-qh14:2021-01-01#dieu-95"
+      ],
+      "test-multi-02": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-71",
+        "ver:45-2019-qh14:2021-01-01#dieu-130",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-72",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-69",
+        "ver:45-2019-qh14:2021-01-01#dieu-129"
+      ],
+      "test-multi-03": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-7",
+        "ver:45-2019-qh14:2021-01-01#dieu-36",
+        "ver:45-2019-qh14:2021-01-01#dieu-35",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-89",
+        "ver:45-2019-qh14:2021-01-01#dieu-162"
+      ],
+      "test-multi-04": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-8",
+        "ver:45-2019-qh14:2021-01-01#dieu-47",
+        "ver:45-2019-qh14:2021-01-01#dieu-46",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-65",
+        "ver:45-2019-qh14:2021-01-01#dieu-41"
+      ],
+      "test-multi-05": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-62",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-61",
+        "ver:45-2019-qh14:2021-01-01#dieu-107",
+        "ver:45-2019-qh14:2021-01-01#dieu-166",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-55"
+      ],
+      "test-noacc-01": [
+        "ver:45-2019-qh14:2021-01-01#dieu-106",
+        "ver:45-2019-qh14:2021-01-01#dieu-108",
+        "ver:45-2019-qh14:2021-01-01#dieu-105",
+        "ver:45-2019-qh14:2021-01-01#dieu-116",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-68"
+      ],
+      "test-noacc-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-139",
+        "ver:41-2024-qh15:2025-07-01#dieu-62",
+        "ver:41-2024-qh15:2025-07-01#dieu-50",
+        "ver:41-2024-qh15:2025-07-01#dieu-55",
+        "ver:41-2024-qh15:2025-07-01#dieu-56"
+      ],
+      "test-noacc-03": [
+        "ver:41-2024-qh15:2025-07-01#dieu-85",
+        "ver:41-2024-qh15:2025-07-01#dieu-22",
+        "ver:41-2024-qh15:2025-07-01#dieu-109",
+        "ver:41-2024-qh15:2025-07-01#dieu-90",
+        "ver:41-2024-qh15:2025-07-01#dieu-23"
+      ],
+      "test-noacc-04": [
+        "ver:45-2019-qh14:2021-01-01#dieu-125",
+        "ver:41-2024-qh15:2025-07-01#dieu-95",
+        "ver:41-2024-qh15:2025-07-01#dieu-59",
+        "ver:45-2019-qh14:2021-01-01#dieu-122",
+        "ver:41-2024-qh15:2025-07-01#dieu-57"
+      ],
+      "test-noacc-05": [
+        "ver:41-2024-qh15:2025-07-01#dieu-101",
+        "ver:41-2024-qh15:2025-07-01#dieu-67",
+        "ver:41-2024-qh15:2025-07-01#dieu-69",
+        "ver:41-2024-qh15:2025-07-01#dieu-105",
+        "ver:41-2024-qh15:2025-07-01#dieu-66"
+      ],
+      "test-amb-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-113",
+        "ver:45-2019-qh14:2021-01-01#dieu-113",
+        "ver:41-2024-qh15:2025-07-01#dieu-113",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-67",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-66"
+      ],
+      "test-amb-02": [
+        "ver:45-2019-qh14:2021-01-01#dieu-25",
+        "ver:45-2019-qh14:2021-01-01#dieu-24",
+        "ver:45-2019-qh14:2021-01-01#dieu-27",
+        "ver:45-2019-qh14:2021-01-01#dieu-26",
+        "ver:45-2019-qh14:2021-01-01#dieu-34"
+      ],
+      "test-amb-03": [
+        "ver:41-2024-qh15:2025-07-01#dieu-76",
+        "ver:41-2024-qh15:2025-07-01#dieu-115",
+        "ver:41-2024-qh15:2025-07-01#dieu-68",
+        "ver:41-2024-qh15:2025-07-01#dieu-100",
+        "ver:41-2024-qh15:2025-07-01#dieu-89"
+      ],
+      "test-amb-04": [
+        "ver:41-2024-qh15:2025-07-01#dieu-2",
+        "ver:41-2024-qh15:2025-07-01#dieu-30",
+        "ver:41-2024-qh15:2025-07-01#dieu-27",
+        "ver:41-2024-qh15:2025-07-01#dieu-28",
+        "ver:41-2024-qh15:2025-07-01#dieu-3"
+      ],
+      "test-none-01": [
+        "ver:145-2020-nd-cp:2021-02-01#dieu-21",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-24",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-27",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-25",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-22"
+      ],
+      "test-none-02": [
+        "ver:41-2024-qh15:2025-07-01#dieu-33",
+        "ver:45-2019-qh14:2021-01-01#dieu-78",
+        "ver:45-2019-qh14:2021-01-01#dieu-53",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-26",
+        "ver:145-2020-nd-cp:2021-02-01#dieu-20"
+      ],
+      "test-none-03": [
+        "ver:45-2019-qh14:2021-01-01#dieu-207",
+        "ver:45-2019-qh14:2021-01-01#dieu-99",
+        "ver:45-2019-qh14:2021-01-01#dieu-1",
+        "ver:45-2019-qh14:2021-01-01#dieu-4",
+        "ver:45-2019-qh14:2021-01-01#dieu-199"
+      ],
+      "test-nye-01": [
+        "ver:24-2026-qh16:2027-03-01#dieu-2",
+        "ver:24-2026-qh16:2027-03-01#dieu-3",
+        "ver:24-2026-qh16:2027-03-01#dieu-1",
+        "ver:41-2024-qh15:2025-07-01#dieu-140",
+        "ver:41-2024-qh15:2025-07-01#dieu-141"
+      ],
+      "test-nye-02": [
+        "ver:24-2026-qh16:2027-03-01#dieu-2",
+        "ver:24-2026-qh16:2027-03-01#dieu-1",
+        "ver:24-2026-qh16:2027-03-01#dieu-3",
+        "ver:41-2024-qh15:2025-07-01#dieu-121",
+        "ver:41-2024-qh15:2025-07-01#dieu-139"
+      ]
+    }
+  }
+}

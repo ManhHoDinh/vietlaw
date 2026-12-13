@@ -1,0 +1,115 @@
+Bộ luật Lao động (work:10-2012-qh13) on 2019-03-15: in_force
+  Version ver:10-2012-qh13:2013-05-01 applies on 2019-03-15 (in force from 2013-05-01, last day 2020-12-31).
+  evidence [effective_date] doc:congbao:10-2012-qh13 dieu-240: Điều 240. Hiệu lực của Bộ luật Lao động 1. Bộ luật này có hiệu lực thi hành từ ngày 01 tháng 5 năm 2013. Bộ luật Lao động ngày 23 tháng 6 năm 1994, Luật sửa đổi, b
+  evidence [replaces] doc:congbao:45-2019-qh14 dieu-220/khoan-1: Bộ luật Lao động số 10/2012/QH13 hết hiệu lực thi hành kể từ ngày Bộ luật này có hiệu lực.
+  successor: work:45-2019-qh14 (replaces from 2021-01-01); applied on 2019-03-15: nothing stored
+  predecessor: work:35-2002-qh10 (repeals from 2013-05-01); applied on 2019-03-15: nothing stored
+  predecessor: work:74-2006-qh11 (repeals from 2013-05-01); applied on 2019-03-15: nothing stored
+  predecessor: work:84-2007-qh11 (repeals from 2013-05-01); applied on 2019-03-15: nothing stored
+
+Bộ luật Lao động (work:45-2019-qh14) on 2019-03-15: not_yet_effective
+  Not yet effective on 2019-03-15; takes effect on 2021-01-01.
+  evidence [effective_date] doc:congbao:45-2019-qh14 dieu-220: Điều 220. Hiệu lực thi hành 1. Bộ luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2021. Bộ luật Lao động số 10/2012/QH13 hết hiệu lực thi hành kể
+  predecessor: work:10-2012-qh13 (replaces from 2021-01-01); applied on 2019-03-15: ver:10-2012-qh13:2013-05-01
+
+MODIFIED: Điều 111 Bộ luật Lao động (10/2012/QH13)  →  Điều 113 Bộ luật Lao động (45/2019/QH14)
+  signal changed_authority: bộ lao động, chính phủ
+  signal changed_condition: điều kiện
+  - 111.
+  + 113.
+  - hàng
+  + hằng
+  - có
+  + làm việc
+  - làm việc
+  +
+  - hàng
+  + hằng
+  -
+  + lao động chưa thành niên, lao động là người khuyết tật, người
+  -
+  + nghề,
+  - hiểm hoặc người làm việc ở những nơi có có điều kiện sinh sống khắc nghiệt theo danh mục do Bộ Lao động - Thương binh và Xã hội chủ trì phối hợp với Bộ Y tế ban hành hoặc lao động chưa thành niên hoặc lao động là người khuyết tật;
+  + hiểm;
+  -
+  + nghề,
+  - hiểm hoặc người
+  + hiểm. 2. Người lao động
+  - ở
+  + chưa đủ 12 tháng cho một người sử dụng lao động thì số ngày nghỉ hằng năm theo tỷ lệ tương ứng với số tháng làm việc. 3. Trường hợp do thôi việc, bị mất việc làm mà chưa nghỉ hằng năm hoặc chưa nghỉ hết số ngày nghỉ hằng năm thì được người sử dụng lao động thanh toán tiền lương cho
+  - nơi có điều kiện sinh sống đặc biệt khắc nghiệt theo danh mục do Bộ Lao động - Thương binh và Xã hội chủ trì phối hợp với Bộ Y tế ban hành. 2.
+  + ngày chưa nghỉ. 4.
+  - quyền
+  + trách nhiệm
+  - hàng
+  + hằng
+  - động. 3.
+  + động biết.
+  - hàng
+  + hằng
+  - 4.
+  + 5. Khi nghỉ hằng năm mà chưa đến kỳ trả lương, người lao động được tạm ứng tiền lương theo quy định tại khoản 3 Điều 101 của Bộ luật này. 6.
+  - hàng
+  + hằng
+  -
+  + 7. Chính phủ quy định chi tiết điều này.
+  MODIFIED: Khoản 1 Điều 111 Bộ luật Lao động (10/2012/QH13)  →  Khoản 1 Điều 113 Bộ luật Lao động (45/2019/QH14)  [similar_text 0.77]
+    signal changed_authority: bộ lao động
+    signal changed_condition: điều kiện
+    IDENTICAL: Điểm a khoản 1 Điều 111 Bộ luật Lao động (10/2012/QH13)  →  Điểm a khoản 1 Điều 113 Bộ luật Lao động (45/2019/QH14)  [identical_text 1.00]
+    MODIFIED: Điểm b khoản 1 Điều 111 Bộ luật Lao động (10/2012/QH13)  →  Điểm b khoản 1 Điều 113 Bộ luật Lao động (45/2019/QH14)  [similar_text 0.64]
+      signal changed_authority: bộ lao động
+      signal changed_condition: điều kiện
+      signal unclear: most of the text was rewritten
+      -
+      + lao động chưa thành niên, lao động là người khuyết tật, người
+      -
+      + nghề,
+      - hiểm hoặc người làm việc ở những nơi có có điều kiện sinh sống khắc nghiệt theo danh mục do Bộ Lao động - Thương binh và Xã hội chủ trì phối hợp với Bộ Y tế ban hành hoặc lao động chưa thành niên hoặc lao động là người khuyết tật;
+      + hiểm;
+    MODIFIED: Điểm c khoản 1 Điều 111 Bộ luật Lao động (10/2012/QH13)  →  Điểm c khoản 1 Điều 113 Bộ luật Lao động (45/2019/QH14)  [similar_text 0.57]
+      signal changed_authority: bộ lao động
+      signal changed_condition: điều kiện
+      -
+      + nghề,
+      - hiểm hoặc người làm việc ở những nơi có điều kiện sinh sống đặc biệt khắc nghiệt theo danh mục do Bộ Lao động - Thương binh và Xã hội chủ trì phối hợp với Bộ Y tế ban hành.
+      + hiểm.
+  REMOVED: Khoản 2 Điều 111 Bộ luật Lao động (10/2012/QH13)  →  —
+    signal removed_obligation: phải
+    signal changed_right: có quyền
+    closest candidate: Khoản 4 Điều 113 Bộ luật Lao động (45/2019/QH14) (0.76)
+    - 2. Người sử dụng lao động có quyền quy định lịch nghỉ hàng năm sau khi tham khảo ý kiến của người lao động và phải thông báo trước cho người lao động.
+    +
+  ADDED: —  →  Khoản 2 Điều 113 Bộ luật Lao động (45/2019/QH14)
+    signal changed_deadline: (none) → 12 tháng
+    closest candidate: Khoản 1 Điều 111 Bộ luật Lao động (10/2012/QH13) (0.45)
+    -
+    + 2. Người lao động làm việc chưa đủ 12 tháng cho một người sử dụng lao động thì số ngày nghỉ hằng năm theo tỷ lệ tương ứng với số tháng làm việc.
+  ADDED: —  →  Khoản 3 Điều 113 Bộ luật Lao động (45/2019/QH14)
+    signal changed_condition: trường hợp
+    closest candidate: Khoản 1 Điều 111 Bộ luật Lao động (10/2012/QH13) (0.35)
+    -
+    + 3. Trường hợp do thôi việc, bị mất việc làm mà chưa nghỉ hằng năm hoặc chưa nghỉ hết số ngày nghỉ hằng năm thì được người sử dụng lao động thanh toán tiền lương cho những ngày chưa nghỉ.
+  MODIFIED: Khoản 3 Điều 111 Bộ luật Lao động (10/2012/QH13)  →  Khoản 4 Điều 113 Bộ luật Lao động (45/2019/QH14)  [similar_text 0.78, CHECK]
+    signal added_obligation: có trách nhiệm, phải
+    - 3.
+    + 4. Người sử dụng lao động có trách nhiệm quy định lịch nghỉ hằng năm sau khi tham khảo ý kiến của người lao động và phải thông báo trước cho người lao động biết.
+    - hàng
+    + hằng
+  ADDED: —  →  Khoản 5 Điều 113 Bộ luật Lao động (45/2019/QH14)
+    signal unclear: no rule matched the changed words
+    closest candidate: Khoản 2 Điều 111 Bộ luật Lao động (10/2012/QH13) (0.22)
+    -
+    + 5. Khi nghỉ hằng năm mà chưa đến kỳ trả lương, người lao động được tạm ứng tiền lương theo quy định tại khoản 3 Điều 101 của Bộ luật này.
+  MODIFIED: Khoản 4 Điều 111 Bộ luật Lao động (10/2012/QH13)  →  Khoản 6 Điều 113 Bộ luật Lao động (45/2019/QH14)  [identical_text 1.00]
+    signal wording_change: spelling, punctuation or capitalisation only
+    - 4.
+    + 6.
+    - hàng
+    + hằng
+  ADDED: —  →  Khoản 7 Điều 113 Bộ luật Lao động (45/2019/QH14)
+    signal changed_authority: chính phủ
+    closest candidate: Khoản 2 Điều 111 Bộ luật Lao động (10/2012/QH13) (0.10)
+    -
+    + 7. Chính phủ quy định chi tiết điều này.
+Signals are keyword hints about the kind of change, not legal conclusions.

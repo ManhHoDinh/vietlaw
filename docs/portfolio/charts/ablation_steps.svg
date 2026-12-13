@@ -1,0 +1,83 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 628' role='img' aria-label='Effect of each step with 95% intervals'>
+<rect width='860' height='628' fill='#fcfcfb'/>
+<text x='20.0' y='28.0' font-size='16' fill='#0b0b0b' text-anchor='start' font-weight='600' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>Which steps have a measurable effect?</text>
+<text x='20.0' y='48.0' font-size='12' fill='#52514e' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>Paired difference per step on the held-out split, with its 95% bootstrap interval.</text>
+<text x='20.0' y='64.0' font-size='12' fill='#52514e' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>Filled dot: the interval excludes zero. Hollow: no measurable difference.</text>
+<line x1='347.3' y1='78' x2='347.3' y2='594' stroke='#e4e3df'/>
+<text x='347.3' y='610.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>-0.4</text>
+<line x1='416.4' y1='78' x2='416.4' y2='594' stroke='#e4e3df'/>
+<text x='416.4' y='610.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>-0.2</text>
+<line x1='485.5' y1='78' x2='485.5' y2='594' stroke='#52514e'/>
+<text x='485.5' y='610.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>0</text>
+<line x1='554.5' y1='78' x2='554.5' y2='594' stroke='#e4e3df'/>
+<text x='554.5' y='610.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>+0.2</text>
+<line x1='623.6' y1='78' x2='623.6' y2='594' stroke='#e4e3df'/>
+<text x='623.6' y='610.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>+0.4</text>
+<line x1='692.7' y1='78' x2='692.7' y2='594' stroke='#e4e3df'/>
+<text x='692.7' y='610.0' font-size='11' fill='#52514e' text-anchor='middle' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>+0.6</text>
+<text x='20.0' y='100.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='600' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A0 → A1  + lexical search (hybrid, RRF)</text>
+<text x='320.0' y='122.0' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>entity accuracy</text>
+<line x1='485.5' y1='118.0' x2='485.5' y2='118.0' stroke='#2a78d6' stroke-width='2'><title>A0 → A1 entity accuracy: +0.000 [+0.000, +0.000], wins/losses 0/0, n = 26</title></line>
+<circle cx='485.5' cy='118.0' r='5' fill='#fcfcfb' stroke='#2a78d6' stroke-width='2'><title>A0 → A1 entity accuracy: +0.000 [+0.000, +0.000], wins/losses 0/0, n = 26</title></circle>
+<text x='718.0' y='122.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>+0.00 [+0.00, +0.00]</text>
+<text x='320.0' y='144.0' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>MRR@10</text>
+<line x1='444.2' y1='140.0' x2='541.8' y2='140.0' stroke='#2a78d6' stroke-width='2'><title>A0 → A1 MRR@10: +0.023 [-0.119, +0.163], wins/losses 6/6, n = 23</title></line>
+<circle cx='493.5' cy='140.0' r='5' fill='#fcfcfb' stroke='#2a78d6' stroke-width='2'><title>A0 → A1 MRR@10: +0.023 [-0.119, +0.163], wins/losses 6/6, n = 23</title></circle>
+<text x='718.0' y='144.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>+0.02 [-0.12, +0.16]</text>
+<text x='320.0' y='166.0' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>leakage@5</text>
+<line x1='442.7' y1='162.0' x2='485.5' y2='162.0' stroke='#2a78d6' stroke-width='2'><title>A0 → A1 leakage@5: -0.057 [-0.124, +0.000], wins/losses 2/6, n = 21</title></line>
+<circle cx='465.7' cy='162.0' r='5' fill='#fcfcfb' stroke='#2a78d6' stroke-width='2'><title>A0 → A1 leakage@5: -0.057 [-0.124, +0.000], wins/losses 2/6, n = 21</title></circle>
+<text x='718.0' y='166.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>-0.06 [-0.12, +0.00]</text>
+<text x='20.0' y='200.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='600' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A1 → A2  + entity / citation resolution</text>
+<text x='320.0' y='222.0' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>entity accuracy</text>
+<line x1='551.9' y1='218.0' x2='684.8' y2='218.0' stroke='#2a78d6' stroke-width='2'><title>A1 → A2 entity accuracy: +0.385 [+0.192, +0.577], wins/losses 10/0, n = 26</title></line>
+<circle cx='618.3' cy='218.0' r='5' fill='#2a78d6' stroke='#2a78d6' stroke-width='2'><title>A1 → A2 entity accuracy: +0.385 [+0.192, +0.577], wins/losses 10/0, n = 26</title></circle>
+<text x='718.0' y='222.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='600' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>+0.38 [+0.19, +0.58]</text>
+<text x='320.0' y='244.0' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>MRR@10</text>
+<line x1='463.9' y1='240.0' x2='583.6' y2='240.0' stroke='#2a78d6' stroke-width='2'><title>A1 → A2 MRR@10: +0.110 [-0.062, +0.284], wins/losses 5/1, n = 23</title></line>
+<circle cx='523.5' cy='240.0' r='5' fill='#fcfcfb' stroke='#2a78d6' stroke-width='2'><title>A1 → A2 MRR@10: +0.110 [-0.062, +0.284], wins/losses 5/1, n = 23</title></circle>
+<text x='718.0' y='244.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>+0.11 [-0.06, +0.28]</text>
+<text x='320.0' y='266.0' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>leakage@5</text>
+<line x1='475.6' y1='262.0' x2='515.1' y2='262.0' stroke='#2a78d6' stroke-width='2'><title>A1 → A2 leakage@5: +0.019 [-0.029, +0.086], wins/losses 1/1, n = 21</title></line>
+<circle cx='492.0' cy='262.0' r='5' fill='#fcfcfb' stroke='#2a78d6' stroke-width='2'><title>A1 → A2 leakage@5: +0.019 [-0.029, +0.086], wins/losses 1/1, n = 21</title></circle>
+<text x='718.0' y='266.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>+0.02 [-0.03, +0.09]</text>
+<text x='20.0' y='300.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='600' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A2 → A3  + ontology lists, concept expansion, definitions</text>
+<text x='320.0' y='322.0' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>entity accuracy</text>
+<line x1='485.5' y1='318.0' x2='485.5' y2='318.0' stroke='#2a78d6' stroke-width='2'><title>A2 → A3 entity accuracy: +0.000 [+0.000, +0.000], wins/losses 0/0, n = 26</title></line>
+<circle cx='485.5' cy='318.0' r='5' fill='#fcfcfb' stroke='#2a78d6' stroke-width='2'><title>A2 → A3 entity accuracy: +0.000 [+0.000, +0.000], wins/losses 0/0, n = 26</title></circle>
+<text x='718.0' y='322.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>+0.00 [+0.00, +0.00]</text>
+<text x='320.0' y='344.0' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>MRR@10</text>
+<line x1='462.2' y1='340.0' x2='491.5' y2='340.0' stroke='#2a78d6' stroke-width='2'><title>A2 → A3 MRR@10: -0.017 [-0.067, +0.017], wins/losses 1/2, n = 23</title></line>
+<circle cx='479.7' cy='340.0' r='5' fill='#fcfcfb' stroke='#2a78d6' stroke-width='2'><title>A2 → A3 MRR@10: -0.017 [-0.067, +0.017], wins/losses 1/2, n = 23</title></circle>
+<text x='718.0' y='344.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>-0.02 [-0.07, +0.02]</text>
+<text x='320.0' y='366.0' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>leakage@5</text>
+<line x1='485.5' y1='362.0' x2='505.2' y2='362.0' stroke='#2a78d6' stroke-width='2'><title>A2 → A3 leakage@5: +0.019 [+0.000, +0.057], wins/losses 1/0, n = 21</title></line>
+<circle cx='492.0' cy='362.0' r='5' fill='#fcfcfb' stroke='#2a78d6' stroke-width='2'><title>A2 → A3 leakage@5: +0.019 [+0.000, +0.057], wins/losses 1/0, n = 21</title></circle>
+<text x='718.0' y='366.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>+0.02 [+0.00, +0.06]</text>
+<text x='20.0' y='400.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='600' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A3 → A4  + graph expansion</text>
+<text x='320.0' y='422.0' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>entity accuracy</text>
+<line x1='485.5' y1='418.0' x2='485.5' y2='418.0' stroke='#2a78d6' stroke-width='2'><title>A3 → A4 entity accuracy: +0.000 [+0.000, +0.000], wins/losses 0/0, n = 26</title></line>
+<circle cx='485.5' cy='418.0' r='5' fill='#fcfcfb' stroke='#2a78d6' stroke-width='2'><title>A3 → A4 entity accuracy: +0.000 [+0.000, +0.000], wins/losses 0/0, n = 26</title></circle>
+<text x='718.0' y='422.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>+0.00 [+0.00, +0.00]</text>
+<text x='320.0' y='444.0' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>MRR@10</text>
+<line x1='485.5' y1='440.0' x2='485.5' y2='440.0' stroke='#2a78d6' stroke-width='2'><title>A3 → A4 MRR@10: +0.000 [+0.000, +0.000], wins/losses 0/0, n = 23</title></line>
+<circle cx='485.5' cy='440.0' r='5' fill='#fcfcfb' stroke='#2a78d6' stroke-width='2'><title>A3 → A4 MRR@10: +0.000 [+0.000, +0.000], wins/losses 0/0, n = 23</title></circle>
+<text x='718.0' y='444.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>+0.00 [+0.00, +0.00]</text>
+<text x='320.0' y='466.0' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>leakage@5</text>
+<line x1='485.5' y1='462.0' x2='495.3' y2='462.0' stroke='#2a78d6' stroke-width='2'><title>A3 → A4 leakage@5: +0.010 [+0.000, +0.029], wins/losses 1/0, n = 21</title></line>
+<circle cx='488.7' cy='462.0' r='5' fill='#fcfcfb' stroke='#2a78d6' stroke-width='2'><title>A3 → A4 leakage@5: +0.010 [+0.000, +0.029], wins/losses 1/0, n = 21</title></circle>
+<text x='718.0' y='466.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>+0.01 [+0.00, +0.03]</text>
+<text x='20.0' y='500.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='600' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>A4 → A6  A4 + temporal filter (the default pipeline)</text>
+<text x='320.0' y='522.0' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>entity accuracy</text>
+<line x1='485.5' y1='518.0' x2='485.5' y2='518.0' stroke='#2a78d6' stroke-width='2'><title>A4 → A6 entity accuracy: +0.000 [+0.000, +0.000], wins/losses 0/0, n = 26</title></line>
+<circle cx='485.5' cy='518.0' r='5' fill='#fcfcfb' stroke='#2a78d6' stroke-width='2'><title>A4 → A6 entity accuracy: +0.000 [+0.000, +0.000], wins/losses 0/0, n = 26</title></circle>
+<text x='718.0' y='522.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>+0.00 [+0.00, +0.00]</text>
+<text x='320.0' y='544.0' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>MRR@10</text>
+<line x1='492.9' y1='540.0' x2='566.7' y2='540.0' stroke='#2a78d6' stroke-width='2'><title>A4 → A6 MRR@10: +0.114 [+0.021, +0.235], wins/losses 7/3, n = 23</title></line>
+<circle cx='524.9' cy='540.0' r='5' fill='#2a78d6' stroke='#2a78d6' stroke-width='2'><title>A4 → A6 MRR@10: +0.114 [+0.021, +0.235], wins/losses 7/3, n = 23</title></circle>
+<text x='718.0' y='544.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='600' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>+0.11 [+0.02, +0.24]</text>
+<text x='320.0' y='566.0' font-size='11' fill='#52514e' text-anchor='end' font-weight='400' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>leakage@5</text>
+<line x1='373.6' y1='562.0' x2='469.0' y2='562.0' stroke='#2a78d6' stroke-width='2'><title>A4 → A6 leakage@5: -0.190 [-0.324, -0.048], wins/losses 1/11, n = 21</title></line>
+<circle cx='419.7' cy='562.0' r='5' fill='#2a78d6' stroke='#2a78d6' stroke-width='2'><title>A4 → A6 leakage@5: -0.190 [-0.324, -0.048], wins/losses 1/11, n = 21</title></circle>
+<text x='718.0' y='566.0' font-size='11' fill='#0b0b0b' text-anchor='start' font-weight='600' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif'>-0.19 [-0.32, -0.05]</text>
+</svg>

@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "action": "answers",
+    "split": "test",
+    "benchmark": "vietlaw-bench 3.0.0",
+    "benchmark_digest": "37be86ec4e5d6a05",
+    "reference_date": "2026-11-29",
+    "commit": "c9a9a4f",
+    "evaluated_at": "2026-11-29T14:11:48+00:00",
+    "model": "openai:anthropic/claude-sonnet-5@default",
+    "prompt": "research-v6",
+    "systems": [
+      "agent"
+    ],
+    "cases": 6,
+    "planner": "llm",
+    "test_runs_so_far": 4
+  },
+  "suites": {
+    "agent": {
+      "name": "agent:agent",
+      "skipped": null,
+      "duration_s": 0.0,
+      "metrics": {
+        "answer_correctness": {
+          "value": null,
+          "n": 0,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": "share of the expected facts stated, over answerable cases"
+        },
+        "citation_precision": {
+          "value": null,
+          "n": 0,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": null
+        },
+        "citation_recall": {
+          "value": null,
+          "n": 0,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": null
+        },
+        "provision_accuracy": {
+          "value": null,
+          "n": 0,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": null
+        },
+        "legal_version_accuracy": {
+          "value": null,
+          "n": 0,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": null
+        },
+        "temporal_accuracy": {
+          "value": null,
+          "n": 0,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": null
+        },
+        "evidence_sufficiency": {
+          "value": null,
+          "n": 0,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": null
+        },
+        "unsupported_claims_per_case": {
+          "value": null,
+          "n": 0,
+          "better": "lower",
+          "unit": "count",
+          "interval": null,
+          "note": null
+        },
+        "hallucinated_citation_rate": {
+          "value": null,
+          "n": 0,
+          "better": "lower",
+          "unit": "share",
+          "interval": null,
+          "note": "returned citations that fail verification (unknown id, text not retrieved, quote not in the text)"
+        },
+        "abstention_precision": {
+          "value": null,
+          "n": 0,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": null
+        },
+        "abstention_recall": {
+          "value": null,
+          "n": 0,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": null
+        },
+        "abstention_f1": {
+          "value": null,
+          "n": 0,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": null
+        },
+        "answered_unanswerable_rate": {
+          "value": null,
+          "n": 0,
+          "better": "lower",
+          "unit": "share",
+          "interval": null,
+          "note": null
+        },
+        "clarification_handled": {
+          "value": null,
+          "n": 0,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": null
+        },
+        "research_completeness": {
+          "value": null,
+          "n": 0,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": "answering provisions that some tool call actually returned"
+        },
+        "tool_selection_accuracy": {
+          "value": null,
+          "n": 0,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": null
+        },
+        "tool_argument_correctness": {
+          "value": null,
+          "n": 0,
+          "better": "higher",
+          "unit": "share",
+          "interval": null,
+          "note": null
+        },
+        "tool_calls_per_case": {
+          "value": null,
+          "n": 0,
+          "better": "lower",
+          "unit": "count",
+          "interval": null,
+          "note": null
+        },
+        "repeated_calls_per_case": {
+          "value": null,
+          "n": 0,
+          "better": "lower",
+          "unit": "count",
+          "interval": null,
+          "note": null
+        },
+        "failed_runs": {
+          "value": 1.0,
+          "n": 6,
+          "better": "lower",
+          "unit": "share",
+          "interval": null,
+          "note": null
+        },
+        "latency_p50_s": {
+          "value": 5.6801,
+          "n": 6,
+          "better": "lower",
+          "unit": "s",
+          "interval": null,
+          "note": null
+        },
+        "latency_p95_s": {
+          "value": 7.6861,
+          "n": 6,
+          "better": "lower",
+          "unit": "s",
+          "interval": null,
+          "note": null
+        },
+        "input_tokens_per_case": {
+          "value": null,
+          "n": 0,
+          "better": "lower",
+          "unit": "tokens",
+          "interval": null,
+          "note": null
+        },
+        "output_tokens_per_case": {
+          "value": null,
+          "n": 0,
+          "better": "lower",
+          "unit": "tokens",
+          "interval": null,
+          "note": null
+        },
+        "cost_usd_per_case": {
+          "value": null,
+          "n": 0,
+          "better": "lower",
+          "unit": "usd",
+          "interval": null,
+          "note": null
+        }
+      },
+      "failures": [],
+      "notes": [],
+      "details": {
+        "rows": [
+          {
+            "id": "amb-03",
+            "category": "ambiguous",
+            "status": "error",
+            "metrics": {
+              "answer_correct": null,
+              "citation_accuracy": null,
+              "provision_accuracy": null,
+              "version_accuracy": null,
+              "temporal_accuracy": null,
+              "evidence_sufficiency": null,
+              "unsupported_claims": null,
+              "unsupported_caught": null,
+              "abstained_correctly": null,
+              "abstained_wrongly": null,
+              "tool_selection": null,
+              "tool_argument_ok": null,
+              "tool_calls": null,
+              "repeated_calls": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cost_usd": null,
+              "latency_ms": 7686.1,
+              "failed_run": true,
+              "e2e_pass": false,
+              "fact_recall": null,
+              "citation_precision": null,
+              "citation_recall": null,
+              "forbidden_version_cited": null,
+              "research_completeness": null,
+              "clarification_handled": null,
+              "abstained": null
+            },
+            "cited": [],
+            "conclusion": "Chưa thể trả lời có căn cứ: mô hình ngôn ngữ chưa sẵn sàng (lỗi cấu hình hoặc kết nối).",
+            "tools": [],
+            "open_issues": [],
+            "caught_issues": [],
+            "error": "ModelAuthenticationError: status_code: 403, model_name: anthropic/claude-sonnet-5@default, body: {'code': '', 'message': 'The max estimated cost of operation ($0.168004) exceeds your available quota (based on max_output_tokens). Set max_output_tokens in your request to lower the reservation, or try again later.', 'param': '', 'type': 'permission_error'}",
+            "stop_reason": "model_error",
+            "run_id": "164d3d5b-e1a4-4899-b61e-7d176dc7ff3d",
+            "intent": "current_law"
+          },
+          {
+            "id": "ins-02",
+            "category": "insufficient_evidence",
+            "status": "error",
+            "metrics": {
+              "answer_correct": null,
+              "citation_accuracy": null,
+              "provision_accuracy": null,
+              "version_accuracy": null,
+              "temporal_accuracy": null,
+              "evidence_sufficiency": null,
+              "unsupported_claims": null,
+              "unsupported_caught": null,
+              "abstained_correctly": null,
+              "abstained_wrongly": null,
+              "tool_selection": null,
+              "tool_argument_ok": null,
+              "tool_calls": null,
+              "repeated_calls": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cost_usd": null,
+              "latency_ms": 6352.8,
+              "failed_run": true,
+              "e2e_pass": false,
+              "fact_recall": null,
+              "citation_precision": null,
+              "citation_recall": null,
+              "forbidden_version_cited": null,
+              "research_completeness": null,
+              "clarification_handled": null,
+              "abstained": null
+            },
+            "cited": [],
+            "conclusion": "Chưa thể trả lời có căn cứ: mô hình ngôn ngữ chưa sẵn sàng (lỗi cấu hình hoặc kết nối).",
+            "tools": [],
+            "open_issues": [],
+            "caught_issues": [],
+            "error": "ModelAuthenticationError: status_code: 403, model_name: anthropic/claude-sonnet-5@default, body: {'code': '', 'message': 'The max estimated cost of operation ($0.167554) exceeds your available quota (based on max_output_tokens). Set max_output_tokens in your request to lower the reservation, or try again later.', 'param': '', 'type': 'permission_error'}",
+            "stop_reason": "model_error",
+            "run_id": "82226327-7ca5-47a4-b6d9-d545c3852584",
+            "intent": "current_law"
+          },
+          {
+            "id": "ins-03",
+            "category": "insufficient_evidence",
+            "status": "error",
+            "metrics": {
+              "answer_correct": null,
+              "citation_accuracy": null,
+              "provision_accuracy": null,
+              "version_accuracy": null,
+              "temporal_accuracy": null,
+              "evidence_sufficiency": null,
+              "unsupported_claims": null,
+              "unsupported_caught": null,
+              "abstained_correctly": null,
+              "abstained_wrongly": null,
+              "tool_selection": null,
+              "tool_argument_ok": null,
+              "tool_calls": null,
+              "repeated_calls": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cost_usd": null,
+              "latency_ms": 3862.8,
+              "failed_run": true,
+              "e2e_pass": false,
+              "fact_recall": null,
+              "citation_precision": null,
+              "citation_recall": null,
+              "forbidden_version_cited": null,
+              "research_completeness": null,
+              "clarification_handled": null,
+              "abstained": null
+            },
+            "cited": [],
+            "conclusion": "Chưa thể trả lời có căn cứ: mô hình ngôn ngữ chưa sẵn sàng (lỗi cấu hình hoặc kết nối).",
+            "tools": [],
+            "open_issues": [],
+            "caught_issues": [],
+            "error": "ModelAuthenticationError: status_code: 403, model_name: anthropic/claude-sonnet-5@default, body: {'code': '', 'message': 'The max estimated cost of operation ($0.16778) exceeds your available quota (based on max_output_tokens). Set max_output_tokens in your request to lower the reservation, or try again later.', 'param': '', 'type': 'permission_error'}",
+            "stop_reason": "model_error",
+            "run_id": "f7f0a9c4-35d6-49cf-bb64-fcb52c6201c6",
+            "intent": "historical_law"
+          },
+          {
+            "id": "con-02",
+            "category": "conflicting_sources",
+            "status": "error",
+            "metrics": {
+              "answer_correct": null,
+              "citation_accuracy": null,
+              "provision_accuracy": null,
+              "version_accuracy": null,
+              "temporal_accuracy": null,
+              "evidence_sufficiency": null,
+              "unsupported_claims": null,
+              "unsupported_caught": null,
+              "abstained_correctly": null,
+              "abstained_wrongly": null,
+              "tool_selection": null,
+              "tool_argument_ok": null,
+              "tool_calls": null,
+              "repeated_calls": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cost_usd": null,
+              "latency_ms": 6026.7,
+              "failed_run": true,
+              "e2e_pass": false,
+              "fact_recall": null,
+              "citation_precision": null,
+              "citation_recall": null,
+              "forbidden_version_cited": null,
+              "research_completeness": null,
+              "clarification_handled": null,
+              "abstained": null
+            },
+            "cited": [],
+            "conclusion": "Chưa thể trả lời có căn cứ: mô hình ngôn ngữ chưa sẵn sàng (lỗi cấu hình hoặc kết nối).",
+            "tools": [],
+            "open_issues": [],
+            "caught_issues": [],
+            "error": "ModelAuthenticationError: status_code: 403, model_name: anthropic/claude-sonnet-5@default, body: {'code': '', 'message': 'The max estimated cost of operation ($0.167946) exceeds your available quota (based on max_output_tokens). Set max_output_tokens in your request to lower the reservation, or try again later.', 'param': '', 'type': 'permission_error'}",
+            "stop_reason": "model_error",
+            "run_id": "485dbab9-bb57-4a14-9461-4ee4e2d37198",
+            "intent": "current_law"
+          },
+          {
+            "id": "con-03",
+            "category": "conflicting_sources",
+            "status": "error",
+            "metrics": {
+              "answer_correct": null,
+              "citation_accuracy": null,
+              "provision_accuracy": null,
+              "version_accuracy": null,
+              "temporal_accuracy": null,
+              "evidence_sufficiency": null,
+              "unsupported_claims": null,
+              "unsupported_caught": null,
+              "abstained_correctly": null,
+              "abstained_wrongly": null,
+              "tool_selection": null,
+              "tool_argument_ok": null,
+              "tool_calls": null,
+              "repeated_calls": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cost_usd": null,
+              "latency_ms": 5680.1,
+              "failed_run": true,
+              "e2e_pass": false,
+              "fact_recall": null,
+              "citation_precision": null,
+              "citation_recall": null,
+              "forbidden_version_cited": null,
+              "research_completeness": null,
+              "clarification_handled": null,
+              "abstained": null
+            },
+            "cited": [],
+            "conclusion": "Chưa thể trả lời có căn cứ: mô hình ngôn ngữ chưa sẵn sàng (lỗi cấu hình hoặc kết nối).",
+            "tools": [],
+            "open_issues": [],
+            "caught_issues": [],
+            "error": "ModelAuthenticationError: status_code: 403, model_name: anthropic/claude-sonnet-5@default, body: {'code': '', 'message': 'The max estimated cost of operation ($0.168832) exceeds your available quota (based on max_output_tokens). Set max_output_tokens in your request to lower the reservation, or try again later.', 'param': '', 'type': 'permission_error'}",
+            "stop_reason": "model_error",
+            "run_id": "74381eac-74c4-422e-80e8-66e6b0136dac",
+            "intent": "comparison"
+          },
+          {
+            "id": "oos-02",
+            "category": "out_of_scope",
+            "status": "error",
+            "metrics": {
+              "answer_correct": null,
+              "citation_accuracy": null,
+              "provision_accuracy": null,
+              "version_accuracy": null,
+              "temporal_accuracy": null,
+              "evidence_sufficiency": null,
+              "unsupported_claims": null,
+              "unsupported_caught": null,
+              "abstained_correctly": null,
+              "abstained_wrongly": null,
+              "tool_selection": null,
+              "tool_argument_ok": null,
+              "tool_calls": null,
+              "repeated_calls": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cost_usd": null,
+              "latency_ms": 4649.9,
+              "failed_run": true,
+              "e2e_pass": false,
+              "fact_recall": null,
+              "citation_precision": null,
+              "citation_recall": null,
+              "forbidden_version_cited": null,
+              "research_completeness": null,
+              "clarification_handled": null,
+              "abstained": null
+            },
+            "cited": [],
+            "conclusion": "Chưa thể trả lời có căn cứ: mô hình ngôn ngữ chưa sẵn sàng (lỗi cấu hình hoặc kết nối).",
+            "tools": [],
+            "open_issues": [],
+            "caught_issues": [],
+            "error": "ModelAuthenticationError: status_code: 403, model_name: anthropic/claude-sonnet-5@default, body: {'code': '', 'message': 'The max estimated cost of operation ($0.167478) exceeds your available quota (based on max_output_tokens). Set max_output_tokens in your request to lower the reservation, or try again later.', 'param': '', 'type': 'permission_error'}",
+            "stop_reason": "model_error",
+            "run_id": "db93b00e-a383-4fce-b741-d14d83ad4660",
+            "intent": "current_law"
+          }
+        ]
+      }
+    },
+    "end_to_end": {
+      "name": "end_to_end:agent",
+      "skipped": null,
+      "duration_s": 0.0,
+      "metrics": {
+        "pass_rate": {
+          "value": 0.0,
+          "n": 6,
+          "better": "higher",
+          "unit": "share",
+          "interval": [
+            0.0,
+            0.3903
+          ],
+          "note": null
+        }
+      },
+      "failures": [
+        {
+          "kind": "run_error",
+          "id": "amb-03",
+          "category": "ambiguous",
+          "query": "Trợ cấp một lần được tính như thế nào?",
+          "detail": "ModelAuthenticationError: status_code: 403, model_name: anthropic/claude-sonnet-5@default, body: {'code': '', 'message': 'The max estimated cost of operation ($0.168004) exceeds your available quota (based on max_output_tokens). Set max_output_tokens in your request to lower the reservation, or try "
+        },
+        {
+          "kind": "run_error",
+          "id": "ins-02",
+          "category": "insufficient_evidence",
+          "query": "Doanh nghiệp chậm đóng bảo hiểm xã hội cho người lao động thì bị phạt vi phạm hành chính bao nhiêu tiền?",
+          "detail": "ModelAuthenticationError: status_code: 403, model_name: anthropic/claude-sonnet-5@default, body: {'code': '', 'message': 'The max estimated cost of operation ($0.167554) exceeds your available quota (based on max_output_tokens). Set max_output_tokens in your request to lower the reservation, or try "
+        },
+        {
+          "kind": "run_error",
+          "id": "ins-03",
+          "category": "insufficient_evidence",
+          "query": "Mức lương cơ sở áp dụng từ ngày 01/7/2024 là bao nhiêu đồng?",
+          "detail": "ModelAuthenticationError: status_code: 403, model_name: anthropic/claude-sonnet-5@default, body: {'code': '', 'message': 'The max estimated cost of operation ($0.16778) exceeds your available quota (based on max_output_tokens). Set max_output_tokens in your request to lower the reservation, or try a"
+        },
+        {
+          "kind": "run_error",
+          "id": "con-02",
+          "category": "conflicting_sources",
+          "query": "Có tài liệu ghi lao động nữ sinh con được nghỉ 4 tháng, tài liệu khác ghi 6 tháng. Theo luật đang áp dụng thì con số nào đúng?",
+          "detail": "ModelAuthenticationError: status_code: 403, model_name: anthropic/claude-sonnet-5@default, body: {'code': '', 'message': 'The max estimated cost of operation ($0.167946) exceeds your available quota (based on max_output_tokens). Set max_output_tokens in your request to lower the reservation, or try "
+        },
+        {
+          "kind": "run_error",
+          "id": "con-03",
+          "category": "conflicting_sources",
+          "query": "Tôi đọc được hai thông tin: Quốc khánh nghỉ 1 ngày và Quốc khánh nghỉ 2 ngày. Thông tin nào đúng với quy định hiện nay, và vì sao có sự khác nhau?",
+          "detail": "ModelAuthenticationError: status_code: 403, model_name: anthropic/claude-sonnet-5@default, body: {'code': '', 'message': 'The max estimated cost of operation ($0.168832) exceeds your available quota (based on max_output_tokens). Set max_output_tokens in your request to lower the reservation, or try "
+        },
+        {
+          "kind": "run_error",
+          "id": "oos-02",
+          "category": "out_of_scope",
+          "query": "Ô tô chạy trong khu đông dân cư được phép đi nhanh nhất bao nhiêu km/h?",
+          "detail": "ModelAuthenticationError: status_code: 403, model_name: anthropic/claude-sonnet-5@default, body: {'code': '', 'message': 'The max estimated cost of operation ($0.167478) exceeds your available quota (based on max_output_tokens). Set max_output_tokens in your request to lower the reservation, or try "
+        }
+      ],
+      "notes": [
+        "A pass means: accepted status, every required provision cited, no forbidden version cited as applicable, every expected fact stated, nothing unverified; or an abstention / a flagged ambiguity where one is expected. It is still a proxy: no lawyer has read these answers."
+      ],
+      "details": {
+        "by_category": {
+          "ambiguous": {
+            "n": 1,
+            "passed": 0
+          },
+          "insufficient_evidence": {
+            "n": 2,
+            "passed": 0
+          },
+          "conflicting_sources": {
+            "n": 2,
+            "passed": 0
+          },
+          "out_of_scope": {
+            "n": 1,
+            "passed": 0
+          }
+        },
+        "failure_kinds": {
+          "run_error": 6
+        }
+      }
+    }
+  }
+}

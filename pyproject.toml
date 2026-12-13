@@ -66,6 +66,8 @@ ignore = ["RUF001", "RUF002", "RUF003"]  # Vietnamese text legitimately contains
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106"]
+"scripts/**" = ["E501"]  # SVG and report strings
+"eval/**" = ["E501", "S101"]  # benchmark generators: long Vietnamese question strings, sanity asserts
 
 [tool.pyright]
 include = ["src", "tests", "migrations"]

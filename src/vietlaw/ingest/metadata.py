@@ -312,7 +312,7 @@ def _whole_document_ceases(sentence: str, location: str, own: str | None, title:
 def _provision_level_changes(sentence: str, location: str, own: str | None, meta: DocumentMetadata) -> None:
     """'Bãi bỏ khoản 2 Điều 17 của Luật ... số X' / 'Sửa đổi, bổ sung khoản 1 Điều 2 của Luật ... số X'."""
     for pattern, kind in (
-        (_PROVISION_REPEAL, RelationshipType.REPEALS),
+        (_PROVISION_REPEAL, RelationshipType.PARTIALLY_REPEALS),
         (_PROVISION_AMEND, RelationshipType.AMENDS),
     ):
         for match in pattern.finditer(sentence):

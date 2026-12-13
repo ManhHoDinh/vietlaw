@@ -12,8 +12,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from vietlaw import __version__
-from vietlaw.api import chat, compare, demo, documents, health, search, updates
+from vietlaw.api import chat, compare, demo, documents, grounding, health, ontology, search, updates
 from vietlaw.api import eval as eval_api
+from vietlaw.api import feedback as feedback_api
+from vietlaw.api import research as research_api
+from vietlaw.api import retrieve as retrieve_api
+from vietlaw.api import traces as traces_api
+from vietlaw.api.security import AccessGuard, install_security
 from vietlaw.config import Settings, get_settings
 from vietlaw.logs import configure_logging, get_logger
 from vietlaw.observability import setup_tracing
@@ -52,6 +57,9 @@ def create_app(
         allow_headers=["*"],
     )
 
+    # Registered first so that the request-id middleware below wraps it: rejections carry a request id too.
+    install_security(app, settings)
+
     @app.middleware("http")
     async def request_context(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
         incoming = request.headers.get(REQUEST_ID_HEADER, "")
@@ -74,10 +82,16 @@ def create_app(
     app.include_router(compare.router)
     app.include_router(documents.router)
     app.include_router(search.router)
-    app.include_router(chat.router)
+    app.include_router(retrieve_api.router)
+    app.include_router(chat.router, dependencies=[AccessGuard])
     app.include_router(updates.router)
     app.include_router(eval_api.router)
-    app.include_router(demo.router)
+    app.include_router(demo.router, dependencies=[AccessGuard])
+    app.include_router(research_api.router, dependencies=[AccessGuard])
+    app.include_router(ontology.router)
+    app.include_router(grounding.router)
+    app.include_router(traces_api.router, dependencies=[AccessGuard])
+    app.include_router(feedback_api.router)
     setup_tracing(settings, app)
     return app
 
@@ -86,4 +100,12 @@ def run() -> None:
     settings = get_settings()
     configure_logging(settings.log_level, json=settings.log_json)
     log.info("api_starting", host=settings.api_host, port=settings.api_port, env=settings.env.value)
-    uvicorn.run(create_app(settings), host=settings.api_host, port=settings.api_port, log_config=None)
+    uvicorn.run(
+        create_app(settings),
+        host=settings.api_host,
+        port=settings.api_port,
+        log_config=None,
+        proxy_headers=True,
+        forwarded_allow_ips=settings.forwarded_allow_ips,
+        timeout_graceful_shutdown=settings.shutdown_grace_seconds,
+    )

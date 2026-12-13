@@ -1,0 +1,327 @@
+{
+  "meta": {
+    "model": "openai:anthropic/claude-sonnet-5@default",
+    "agent_prompt": "research-v6",
+    "baseline": "rag-baseline-v2",
+    "planner": "llm",
+    "max_tool_calls": 8,
+    "cases": 5,
+    "today": "2026-11-29",
+    "cases_file": "C:\\Users\\DINHMA~1\\AppData\\Local\\Temp\\claude\\2a3321cbfbb10f8a\\535d0861-9e7e-4311-9daf-55a491bcb67e\\scratchpad\\rerun.jsonl"
+  },
+  "summary": {
+    "agent": {
+      "cases": 5,
+      "answer_correct": 0.8,
+      "answer_correct__n": 5,
+      "citation_accuracy": 1.0,
+      "citation_accuracy__n": 3,
+      "provision_accuracy": 0.75,
+      "provision_accuracy__n": 4,
+      "version_accuracy": 1.0,
+      "version_accuracy__n": 3,
+      "temporal_accuracy": 1.0,
+      "temporal_accuracy__n": 3,
+      "evidence_sufficiency": 1.0,
+      "evidence_sufficiency__n": 3,
+      "unsupported_claims": 0.0,
+      "unsupported_claims__n": 5,
+      "unsupported_caught": 0.0,
+      "unsupported_caught__n": 5,
+      "abstained_correctly": 1.0,
+      "abstained_correctly__n": 1,
+      "abstained_wrongly": 0.25,
+      "abstained_wrongly__n": 4,
+      "tool_selection": 1.0,
+      "tool_selection__n": 4,
+      "tool_argument_ok": 1.0,
+      "tool_argument_ok__n": 4,
+      "tool_calls": 4.4,
+      "tool_calls__n": 5,
+      "repeated_calls": 0.0,
+      "repeated_calls__n": 5,
+      "latency_ms": 72991.5,
+      "latency_ms__n": 5,
+      "input_tokens": 42746.2,
+      "input_tokens__n": 5,
+      "output_tokens": 3747.0,
+      "output_tokens__n": 5,
+      "cost_usd": null,
+      "cost_usd__n": 0,
+      "failed_run": 0.0,
+      "failed_run__n": 5,
+      "latency_ms_p50": 50262.3,
+      "latency_ms_max": 134152.7
+    }
+  },
+  "by_category": {
+    "exact_citation": {
+      "agent": {
+        "cases": 1,
+        "answer_correct": 1.0,
+        "failed_runs": 0,
+        "tool_calls": 0.0
+      }
+    },
+    "historical": {
+      "agent": {
+        "cases": 1,
+        "answer_correct": 1.0,
+        "failed_runs": 0,
+        "tool_calls": 5.0
+      }
+    },
+    "comparison": {
+      "agent": {
+        "cases": 2,
+        "answer_correct": 0.5,
+        "failed_runs": 0,
+        "tool_calls": 4.0
+      }
+    },
+    "insufficient_evidence": {
+      "agent": {
+        "cases": 1,
+        "answer_correct": 1.0,
+        "failed_runs": 0,
+        "tool_calls": 9.0
+      }
+    }
+  },
+  "results": {
+    "agent": [
+      {
+        "id": "dev-cite-01",
+        "category": "exact_citation",
+        "status": "answered",
+        "metrics": {
+          "answer_correct": true,
+          "citation_accuracy": 1.0,
+          "provision_accuracy": 1.0,
+          "version_accuracy": true,
+          "temporal_accuracy": true,
+          "evidence_sufficiency": true,
+          "unsupported_claims": 0,
+          "unsupported_caught": 0,
+          "abstained_correctly": null,
+          "abstained_wrongly": false,
+          "tool_selection": null,
+          "tool_argument_ok": null,
+          "tool_calls": 0,
+          "repeated_calls": 0,
+          "latency_ms": 19582.3,
+          "input_tokens": 8270,
+          "output_tokens": 2046,
+          "cost_usd": null,
+          "failed_run": false
+        },
+        "cited": [
+          "ver:45-2019-qh14:2021-01-01#dieu-113"
+        ],
+        "conclusion": "Điều 113 Bộ luật Lao động 2019 (số 45/2019/QH14) quy định về chế độ nghỉ hằng năm (nghỉ phép năm) của người lao động, vẫn đang có hiệu lực tính đến ngày 29/11/2026.",
+        "tools": [],
+        "open_issues": [],
+        "caught_issues": [],
+        "error": null,
+        "run_id": "ab29bde3-2918-4f6b-8e70-92b6b0d03d35",
+        "intent": "citation_lookup",
+        "plan_source": "model",
+        "stop_reason": null,
+        "evidence": "inferred",
+        "rounds": 1
+      },
+      {
+        "id": "dev-hist-02",
+        "category": "historical",
+        "status": "answered",
+        "metrics": {
+          "answer_correct": true,
+          "citation_accuracy": 1.0,
+          "provision_accuracy": 1.0,
+          "version_accuracy": true,
+          "temporal_accuracy": true,
+          "evidence_sufficiency": true,
+          "unsupported_claims": 0,
+          "unsupported_caught": 0,
+          "abstained_correctly": null,
+          "abstained_wrongly": false,
+          "tool_selection": true,
+          "tool_argument_ok": 1.0,
+          "tool_calls": 5,
+          "repeated_calls": 0,
+          "latency_ms": 111976.3,
+          "input_tokens": 88013,
+          "output_tokens": 9612,
+          "cost_usd": null,
+          "failed_run": false
+        },
+        "cited": [
+          "ver:58-2014-qh13:2016-01-01#dieu-54",
+          "ver:58-2014-qh13:2016-01-01#dieu-55",
+          "ver:10-2012-qh13:2013-05-01#dieu-187"
+        ],
+        "conclusion": "Vào ngày 01/01/2020, điều kiện hưởng lương hưu đối với người lao động tham gia bảo hiểm xã hội bắt buộc được quy định tại Điều 54 (điều kiện chung) và Điều 55 (điều kiện khi suy giảm khả năng lao động) Luật Bảo hiểm xã hội số 58/2014/QH13. Về cơ bản, người lao động (thuộc các điểm a, b, c, d, g, h, i khoản 1 Điều 2) khi nghỉ việc phải có đủ 20 năm đóng BHXH trở lên và đáp ứng điều kiện về tuổi (nam đủ 60 tuổi, nữ đủ 55 tuổi theo điểm a khoản 1 Điều 54), hoặc các trường hợp nghỉ hưu sớm hơn do làm công việc nặng nhọc/độc hại/nguy hiểm, làm việc ở nơi có phụ cấp khu vực cao, khai thác than hầm lò, nhiễm HIV/AIDS do tai nạn rủi ro nghề nghiệp, hoặc bị suy giảm khả năng lao động (Điều 55). Riêng lao động nữ hoạt động chuyên trách/không chuyên trách cấp xã có từ đủ 15 đến dưới 20 năm đóng BHXH và đủ 55 tuổi cũng được hưởng lương hưu (khoản 3 Điều 54).",
+        "tools": [
+          "hybrid_search_legal",
+          "get_provision",
+          "resolve_citation",
+          "hybrid_search_legal",
+          "get_provision"
+        ],
+        "open_issues": [],
+        "caught_issues": [],
+        "error": null,
+        "run_id": "22b1ef6c-d783-47fb-a691-c6af73f8eee8",
+        "intent": "historical_law",
+        "plan_source": "model",
+        "stop_reason": null,
+        "evidence": "inferred",
+        "rounds": 1
+      },
+      {
+        "id": "dev-cmp-01",
+        "category": "comparison",
+        "status": "answered",
+        "metrics": {
+          "answer_correct": true,
+          "citation_accuracy": 1.0,
+          "provision_accuracy": 1.0,
+          "version_accuracy": true,
+          "temporal_accuracy": true,
+          "evidence_sufficiency": true,
+          "unsupported_claims": 0,
+          "unsupported_caught": 0,
+          "abstained_correctly": null,
+          "abstained_wrongly": false,
+          "tool_selection": true,
+          "tool_argument_ok": 1.0,
+          "tool_calls": 1,
+          "repeated_calls": 0,
+          "latency_ms": 50262.3,
+          "input_tokens": 21268,
+          "output_tokens": 4558,
+          "cost_usd": null,
+          "failed_run": false
+        },
+        "cited": [
+          "ver:45-2019-qh14:2021-01-01#dieu-113",
+          "ver:45-2019-qh14:2021-01-01#dieu-113",
+          "ver:45-2019-qh14:2021-01-01#dieu-113",
+          "ver:45-2019-qh14:2021-01-01#dieu-113",
+          "ver:45-2019-qh14:2021-01-01#dieu-113",
+          "ver:45-2019-qh14:2021-01-01#dieu-113",
+          "ver:10-2012-qh13:2013-05-01#dieu-111",
+          "ver:10-2012-qh13:2013-05-01#dieu-111",
+          "ver:10-2012-qh13:2013-05-01#dieu-111"
+        ],
+        "conclusion": "Quy định về nghỉ hằng năm trong BLLĐ 2019 (Điều 113) kế thừa cơ bản số ngày nghỉ hằng năm theo điều kiện làm việc như Điều 111 BLLĐ 2012, nhưng đã bổ sung nhiều quy định mới có lợi hơn cho người lao động: quy định rõ tỷ lệ nghỉ khi chưa làm đủ 12 tháng, quyền được thanh toán tiền lương cho ngày chưa nghỉ khi thôi việc/mất việc, quyền tạm ứng lương khi nghỉ phép, đồng thời chuyển việc lập lịch nghỉ hằng năm từ \"quyền\" của người sử dụng lao động (NSDLĐ) thành \"trách nhiệm\", và bỏ tiêu chí phân loại theo \"nơi có điều kiện sinh sống khắc nghiệt\" do Bộ LĐ-TB&XH quy định, thay bằng cách diễn đạt theo \"nghề, công việc nặng nhọc, độc hại, nguy hiểm\". Luật 2019 cũng giao Chính phủ quy định chi tiết (khoản 7, Điều 113) – điều mà luật 2012 không có.",
+        "tools": [
+          "compare_provisions"
+        ],
+        "open_issues": [],
+        "caught_issues": [],
+        "error": null,
+        "run_id": "9ff32014-3b3f-4177-87a8-eca8cac07a63",
+        "intent": "comparison",
+        "plan_source": "model",
+        "stop_reason": null,
+        "evidence": "inferred",
+        "rounds": 1
+      },
+      {
+        "id": "dev-cmp-02",
+        "category": "comparison",
+        "status": "abstained_unverified",
+        "metrics": {
+          "answer_correct": false,
+          "citation_accuracy": null,
+          "provision_accuracy": 0.0,
+          "version_accuracy": null,
+          "temporal_accuracy": null,
+          "evidence_sufficiency": null,
+          "unsupported_claims": 0,
+          "unsupported_caught": 0,
+          "abstained_correctly": null,
+          "abstained_wrongly": true,
+          "tool_selection": true,
+          "tool_argument_ok": 1.0,
+          "tool_calls": 7,
+          "repeated_calls": 0,
+          "latency_ms": 134152.7,
+          "input_tokens": 1834,
+          "output_tokens": 564,
+          "cost_usd": null,
+          "failed_run": false
+        },
+        "cited": [],
+        "conclusion": "Chưa thể trả lời có căn cứ: câu trả lời dự thảo không vượt qua kiểm tra trích dẫn.",
+        "tools": [
+          "get_legal_work",
+          "get_legal_work",
+          "hybrid_search_legal",
+          "get_legal_work",
+          "compare_provisions",
+          "resolve_citation",
+          "get_provision"
+        ],
+        "open_issues": [],
+        "caught_issues": [],
+        "error": "Invalid response from openai chat completions endpoint: 1 validation error for ChatCompletion\nchoices.0.message\n  Input should be a valid dictionary or instance of _ChatCompletionMessage [type=model_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/model_type | cause: 1 validation error for ChatCompletion\nchoices.0.message\n  Input should be a valid dictionary or instance of _ChatCompletionMessage [type=model_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/model_type",
+        "run_id": "e234cf4a-2d2f-44d0-b9cd-3e34cbc1849c",
+        "intent": "comparison",
+        "plan_source": "model",
+        "stop_reason": "answer_format_retries_spent",
+        "evidence": "unknown",
+        "rounds": 0
+      },
+      {
+        "id": "dev-insuff-01",
+        "category": "insufficient_evidence",
+        "status": "abstained",
+        "metrics": {
+          "answer_correct": true,
+          "citation_accuracy": null,
+          "provision_accuracy": null,
+          "version_accuracy": null,
+          "temporal_accuracy": null,
+          "evidence_sufficiency": null,
+          "unsupported_claims": 0,
+          "unsupported_caught": 0,
+          "abstained_correctly": true,
+          "abstained_wrongly": null,
+          "tool_selection": true,
+          "tool_argument_ok": 1.0,
+          "tool_calls": 9,
+          "repeated_calls": 0,
+          "latency_ms": 48983.9,
+          "input_tokens": 94346,
+          "output_tokens": 1955,
+          "cost_usd": null,
+          "failed_run": false
+        },
+        "cited": [],
+        "conclusion": "Không thể xác nhận và trích dẫn mức thuế suất thuế thu nhập doanh nghiệp phổ thông hiện hành vì kho dữ liệu pháp luật được cấp phép tra cứu không chứa Luật Thuế thu nhập doanh nghiệp (hay văn bản sửa đổi/hợp nhất liên quan).",
+        "tools": [
+          "hybrid_search_legal",
+          "resolve_citation",
+          "hybrid_search_legal",
+          "get_legal_work",
+          "hybrid_search_legal",
+          "get_legal_work",
+          "get_legal_work",
+          "hybrid_search_legal",
+          "get_legal_work"
+        ],
+        "open_issues": [],
+        "caught_issues": [],
+        "error": null,
+        "run_id": "2bd013d6-3aa2-4769-ae8c-b9222a5d4355",
+        "intent": "current_law",
+        "plan_source": "model",
+        "stop_reason": "tool_budget_spent",
+        "evidence": "unknown",
+        "rounds": 1
+      }
+    ]
+  }
+}

@@ -47,3 +47,17 @@ flowchart TB
 ## 4. Latency budget (CPU, single query)
 
 Current p95 for hybrid + citations: 438–790 ms. Target with all stages: **p95 < 1.5 s** without a reranker, **< 2.5 s** with one. Each stage's time is recorded in the response and in OTel spans.
+
+## 5. As built in M4, and where it deviates
+
+Implemented in `retrieval/pipeline.py` and its stage modules (see [../RETRIEVAL.md](../RETRIEVAL.md)); measured in [../eval/M4_retrieval_ablation.md](../eval/M4_retrieval_ablation.md).
+
+| Planned (brief / §1) | Built | Why |
+| --- | --- | --- |
+| Query analysis → entity resolution → temporal scope | Analysis → **temporal scope → entities** | A shared title ("Bộ luật Lao động") is decided by the date, so the date must be known first. |
+| Ontology filtering as a stage after retrieval | Filters **pushed into the retrieval runs** (PG `WHERE`, Qdrant payload filter), as extra scoped lists (`soft`) or replacing the unscoped ones (`hard`) | Post-filtering a top-100 list loses candidates that a filtered search would have found. |
+| Temporal filter in stage 4 | Same, plus **named-version widening** | A question that names a replaced or not-yet-effective law must still find it; its items are labelled with their status instead of being hidden. |
+| One run per date for change questions | **One run over the union** of versions applicable on any date | Per-date runs gave law in force on both dates two votes in RRF (found on dev). |
+| Graph expansion: DEFINES, REFERENCES, IMPLEMENTS, AMENDS, lineage | `defines`, `cites`, `cited_by`, `amended_by`, `lineage` | IMPLEMENTS is reached through the decree's citations of the law article (`cited_by`), which is article-level; the work-level edge is used in entity resolution instead. |
+| Evidence pack incl. `applicability_rule` items | Not added | `applicability_rules` has no rows yet; `ontology/services.version_as_of` already surfaces them. |
+| `entity_unconfirmed` fallback marker | `hard` mode falls back to unscoped runs and records `fallback` in the trace | Same effect, visible in the trace. |

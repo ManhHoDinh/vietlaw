@@ -8,10 +8,12 @@ references at least one valid legal basis item. An answered status needs at leas
 
 from __future__ import annotations
 
+import datetime as dt
 import re
 from dataclasses import dataclass
 from enum import StrEnum
 
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from vietlaw.agent.injection import instruction_sentences
@@ -37,6 +39,14 @@ class IssueCode(StrEnum):
     POINT_WITHOUT_BASIS = "key_point_without_basis"
     BAD_BASIS_INDEX = "bad_basis_index"
     NO_APPLICABLE_BASIS = "answered_without_applicable_basis"
+    # Checks added with the research workflow (agent/sufficiency.py).
+    UNSUPPORTED_FIGURE = "figure_not_in_cited_text"
+    WRONG_DATE = "answer_not_about_the_planned_date"
+    WRONG_DOCUMENT = "citation_names_another_document"
+    WRONG_CLAUSE = "wrong_clause_in_citation"
+    MISSING_COMPARISON_SIDE = "comparison_without_both_versions"
+    CITED_TARGET_MISSING = "asked_provision_not_cited"
+    UNDECLARED_CONFLICT = "status_conflict_not_reported"
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,9 +54,13 @@ class VerificationIssue:
     code: IssueCode
     message: str
     basis_index: int | None = None
+    point_index: int | None = None  # the key point this is about, when it is about one
 
     def as_dict(self) -> dict[str, object]:
-        return {"code": self.code.value, "message": self.message, "basis_index": self.basis_index}
+        return {
+            "code": self.code.value, "message": self.message, "basis_index": self.basis_index,
+            "point_index": self.point_index,
+        }  # fmt: skip
 
 
 _REPEATED_WORD = re.compile(r"\b(\w+)(?: \1\b)+")
@@ -212,7 +226,7 @@ def verify_answer(answer: LegalAnswer, ledger: EvidenceLedger, session: Session)
     applicable = {
         i for i, basis in enumerate(answer.legal_basis) if basis.role is BasisRole.APPLICABLE and i in valid_basis
     }
-    for point in answer.key_points:
+    for point_index, point in enumerate(answer.key_points):
         bad = [i for i in point.basis if i < 0 or i >= len(answer.legal_basis)]
         if bad:
             valid = f"0-{len(answer.legal_basis) - 1}" if answer.legal_basis else "none: legal_basis is empty"
@@ -220,6 +234,7 @@ def verify_answer(answer: LegalAnswer, ledger: EvidenceLedger, session: Session)
                 VerificationIssue(
                     IssueCode.BAD_BASIS_INDEX,
                     f"key point cites basis index {bad}, but legal_basis indexes are 0-based (valid: {valid})",
+                    point_index=point_index,
                 )
             )
         elif not point.basis:
@@ -228,13 +243,16 @@ def verify_answer(answer: LegalAnswer, ledger: EvidenceLedger, session: Session)
                     IssueCode.POINT_WITHOUT_BASIS,
                     f"key point has no basis: {point.statement[:80]!r}. Statements about what is unknown or missing "
                     "belong in uncertainties, not key_points",
+                    point_index=point_index,
                 )
             )
         elif not any(i in valid_basis for i in point.basis):
             # Every basis this point cites failed verification: the point itself is unsupported.
             issues.append(
                 VerificationIssue(
-                    IssueCode.POINT_WITHOUT_BASIS, f"key point rests only on unverified basis: {point.statement[:80]!r}"
+                    IssueCode.POINT_WITHOUT_BASIS,
+                    f"key point rests only on unverified basis: {point.statement[:80]!r}",
+                    point_index=point_index,
                 )
             )
 
@@ -253,3 +271,110 @@ def verify_answer(answer: LegalAnswer, ledger: EvidenceLedger, session: Session)
                 VerificationIssue(IssueCode.NO_APPLICABLE_BASIS, "no key point rests on a verified applicable basis")
             )
     return issues
+
+
+# --- figures: numbers in a claim must come from the cited text ------------------------------------------------
+
+_FIGURE = re.compile(r"\d+(?:[.,]\d+)*")
+_UNITS = {"khong": 0, "mot": 1, "hai": 2, "ba": 3, "bon": 4, "tu": 4, "nam": 5, "lam": 5, "sau": 6, "bay": 7,
+          "tam": 8, "chin": 9}  # fmt: skip
+
+
+def _canonical(number: str) -> str:
+    """Digits with separators removed, so '1.000.000' and '1000000' compare equal."""
+    return number.replace(".", "").replace(",", "").lstrip("0") or "0"
+
+
+def _spelled_numbers(plain: str) -> set[str]:
+    """Numbers below 1000 written in Vietnamese words ("mười hai", "ba mươi") in accent-stripped text.
+
+    Laws often spell small numbers out; an answer may write them as digits. Reading too many numbers here only
+    makes the check more lenient, never stricter ("năm" as "year" adds a harmless 5).
+    """
+    words = plain.replace(",", " ").replace(".", " ").split()
+    found: set[str] = set()
+    for index, word in enumerate(words):
+        following = words[index + 1] if index + 1 < len(words) else ""
+        after = words[index + 2] if index + 2 < len(words) else ""
+        if word == "muoi":
+            if (words[index - 1] if index else "") not in _UNITS:  # "mười", "mười hai"
+                found.add("10")
+                if following in _UNITS:
+                    found.add(str(10 + _UNITS[following]))
+        elif word in _UNITS:
+            found.add(str(_UNITS[word]))
+            if following == "muoi":  # "hai mươi", "hai mươi lăm"
+                found.add(str(_UNITS[word] * 10))
+                if after in _UNITS or after == "mot":
+                    found.add(str(_UNITS[word] * 10 + _UNITS.get(after, 1)))
+            elif following == "tram":
+                found.add(str(_UNITS[word] * 100))
+    return found
+
+
+def figures(text: str) -> set[str]:
+    """Every number in a text, as canonical digit strings, including small numbers spelled in Vietnamese."""
+    plain = strip_accents(text.lower())
+    return {_canonical(n) for n in _FIGURE.findall(plain)} | _spelled_numbers(plain)
+
+
+def digit_figures(text: str) -> set[str]:
+    """Only the numbers written as digits: what a claim asserts."""
+    return {_canonical(n) for n in _FIGURE.findall(text)}
+
+
+# --- one citation, checked on request (the verify_claim_against_provision tool) -------------------------------
+
+
+class ClaimCheck(BaseModel):
+    provision_id: str
+    provision_exists: bool
+    retrieved_in_this_run: bool = False
+    quote_verbatim: bool = False
+    quote_problem: str | None = None
+    quote_from_instruction_like_text: bool = False
+    as_of: dt.date
+    applies_on_date: bool = False
+    applies_from: dt.date | None = None
+    applies_to: dt.date | None = None
+    figures_not_in_provision: list[str] = []
+    passes: bool = False
+    note: str = (
+        "Mechanical checks only: wording, dates, numbers. Whether the provision supports the claim's meaning is "
+        "your interpretation; mark such a statement is_interpretation."
+    )
+
+
+def check_claim(
+    session: Session, ledger: EvidenceLedger, provision_id: str, quote: str, claim: str, day: dt.date
+) -> ClaimCheck:
+    """The verifier's checks for one (provision, quote, claim) on one date."""
+    provision = session.get(m.LegalProvision, provision_id)
+    if provision is None:
+        return ClaimCheck(provision_id=provision_id, provision_exists=False, as_of=day)
+    version = session.get(m.LegalVersion, provision.legal_version_id)
+    squashed = _squash(quote)
+    problem: str | None
+    if len(squashed) < _MIN_QUOTE_CHARS:
+        problem = "the quote is too short to verify"
+    else:
+        problem = quote_problem(squashed, _squash(provision.exact_text))
+    planted = problem is None and _quotes_instructions(squashed, provision.exact_text)
+    start, end = provision_window(provision, version) if version else (None, None)
+    applies = bool(version and provision_applies(provision, version, day))
+    missing = sorted(digit_figures(claim) - figures(provision.exact_text), key=lambda n: (len(n), n)) if claim else []
+    retrieved = bool(ledger.covering(provision_id))
+    return ClaimCheck(
+        provision_id=provision_id,
+        provision_exists=True,
+        retrieved_in_this_run=retrieved,
+        quote_verbatim=problem is None,
+        quote_problem=problem,
+        quote_from_instruction_like_text=planted,
+        as_of=day,
+        applies_on_date=applies,
+        applies_from=start,
+        applies_to=end,
+        figures_not_in_provision=missing,
+        passes=problem is None and not planted and applies and retrieved and not missing,
+    )

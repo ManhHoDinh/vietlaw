@@ -10,7 +10,7 @@ Order is by risk: first protect what exists, then fix correctness gaps, then wid
 
 | # | Milestone | Why now | Exit criteria |
 | --- | --- | --- | --- |
-| R0 ✅ | **Land the consolidation work** (uncommitted amendment → consolidated version) | It changes `resolve_version`, which every temporal answer uses; other temporal work would conflict with it. | Reviewed, full suite green, committed on its own. `docs/COMPARISON.md` / `docs/UPDATE.md` describe it. |
+| R0 ✅ | **Land the consolidation work** (uncommitted amendment → consolidated version) | It changes `resolve_version`, which every temporal answer uses; other temporal work would conflict with it. | Reviewed, full suite green, committed on its own. `docs/COMPARISON.md` / `docs/UPDATE_PIPELINE.md` describe it. |
 | R1 ◐ | **Safety net**: git remote + CI (ruff, pyright, unit tests; integration tests with Postgres/Qdrant service containers) | Today no check runs unless someone runs it. | CI green on a PR. |
 | R2 ✅ | **Missing required tests** from master prompt §16 | Cheap, and they protect R3/R4. | Deterministic tests for: prompt injection inside a source document (agent must not follow it, must not cite it as applicable); LLM timeout → `timeout` run recorded; Qdrant down at query time → lexical-only with `degraded`; conflicting sources reach the answer. |
 | R3 ✅ | **Answer taxonomy** (decision D-012) | Master prompt §12: separate confirmed facts, inference, assumptions, conflicts. | Per-claim `support`, answer-level `conflicts`; verifier checks `confirmed` claims; UI shows them; agent eval scores them. Needs sign-off on D-012 first. |

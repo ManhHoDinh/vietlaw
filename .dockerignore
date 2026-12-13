@@ -1,11 +1,21 @@
 .git
+.github
 .venv
 .env
+.env.*
+!.env.example
 .omc
+.claude
 **/__pycache__
 .pytest_cache
 .ruff_cache
-data
 docs
 tests
-frontend
+npm-cache
+web
+deploy
+scripts
+# data/ holds the raw store (large, local). Only the seed and sample manifests go into the image.
+data/*
+!data/seed
+!data/sample

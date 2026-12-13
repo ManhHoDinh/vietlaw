@@ -1,0 +1,101 @@
+{
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "pass_rate": 1.0
+  },
+  "cases": [
+    {
+      "name": "new_document_staged_and_published",
+      "passed": true,
+      "detail": "status=released, encoded=3 (3 new articles)"
+    },
+    {
+      "name": "duplicate_event_same_job",
+      "passed": true,
+      "detail": "same_job=True, jobs=1, new_embeddings=0"
+    },
+    {
+      "name": "duplicate_source_unchanged_text",
+      "passed": true,
+      "detail": "change_kind=duplicate_document, status=skipped_duplicate, embeddings=0"
+    },
+    {
+      "name": "metadata_only_zero_reembed",
+      "passed": true,
+      "detail": "change_kind=metadata_only, embeddings=0"
+    },
+    {
+      "name": "changed_provision_detected",
+      "passed": true,
+      "detail": "status=proposed, changed=[('dieu-1', 'modified')]"
+    },
+    {
+      "name": "replacement_incremental_index",
+      "passed": true,
+      "detail": "old=replaced, index={'unchanged': 0, 'payload_updated': 2, 'added_reused': 0, 'added_encoded': 2}, encoded=2"
+    },
+    {
+      "name": "partial_amendment_amended",
+      "passed": true,
+      "detail": "old=amended, provisions=[('dieu-1', 'modified')]"
+    },
+    {
+      "name": "repeal_repealed",
+      "passed": true,
+      "detail": "version level=repealed"
+    },
+    {
+      "name": "parsing_failure_permanent",
+      "passed": true,
+      "detail": "status=failed, code=parse_failed, attempts=1"
+    },
+    {
+      "name": "grounding_failure_held",
+      "passed": true,
+      "detail": "code=grounding_failed"
+    },
+    {
+      "name": "embedding_failure_retried",
+      "passed": true,
+      "detail": "status=awaiting_approval, retries=1, cache_rows=4"
+    },
+    {
+      "name": "index_failure_dead_letter_and_resume",
+      "passed": true,
+      "detail": "dead_lettered=True, resumed=awaiting_approval, encoded_total=2, parse_runs=1"
+    },
+    {
+      "name": "stale_plan_restaged_before_publish",
+      "passed": true,
+      "detail": "restaged=True, final=released"
+    },
+    {
+      "name": "rollback_restores_state",
+      "passed": true,
+      "detail": "index_restored=True, old_valid_to=None, new_status=draft"
+    },
+    {
+      "name": "removed_from_source_not_repeal",
+      "passed": true,
+      "detail": "removed=['a.txt'], versions_untouched=True"
+    }
+  ],
+  "efficiency": {
+    "replacement": {
+      "chunks_in_index": 4,
+      "embeddings_generated": 2,
+      "vectors_copied_from_parent": 2,
+      "changes": {
+        "unchanged": 0,
+        "payload_updated": 2,
+        "added_reused": 0,
+        "added_encoded": 2
+      },
+      "full_rebuild_would_encode_without_cache": 4
+    }
+  },
+  "meta": {
+    "evaluated_at": "20261129T070815"
+  }
+}
